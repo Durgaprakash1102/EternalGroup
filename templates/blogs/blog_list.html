@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}Blogs & Insights | Eternal Group{% endblock %}
@@ -10,41 +9,44 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 {% block content %}
 
 <style>
-/* ================================
-   BLOG PAGE
-================================ */
+/* =========================================
+   ETERNAL GROUP BLOG PAGE
+========================================= */
 
 .blog-page {
-    --blog-blue: #173db8;
-    --blog-navy: #10244a;
-    --blog-text: #243047;
-    --blog-muted: #778399;
-    --blog-border: #e8edf4;
+    --eg-navy: #06192d;
+    --eg-red: #C82E28;
+    --eg-red-dark: #A9211D;
+    --eg-text: #263548;
+    --eg-muted: #758194;
+    --eg-border: #e8ebef;
+    --eg-light: #f6f7f9;
+
     max-width: 1320px;
     margin: auto;
     padding: 75px 25px 90px;
-    color: var(--blog-text);
+    color: var(--eg-text);
     font-family: inherit;
 }
 
-/* ================================
-   HEADING
-================================ */
+/* =========================================
+   PAGE HEADING
+========================================= */
 
 .blog-heading {
+    max-width: 780px;
+    margin: 0 auto 48px;
     text-align: center;
-    max-width: 720px;
-    margin: 0 auto 42px;
 }
 
 .blog-eyebrow {
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    color: var(--blog-blue);
-    font-size: 12px;
+    gap: 10px;
+    color: var(--eg-red);
+    font-size: 11px;
     font-weight: 800;
-    letter-spacing: 2px;
+    letter-spacing: 2.5px;
     text-transform: uppercase;
     margin-bottom: 17px;
 }
@@ -52,59 +54,72 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 .blog-eyebrow::before,
 .blog-eyebrow::after {
     content: "";
-    width: 24px;
-    height: 1px;
-    background: var(--blog-blue);
+    width: 25px;
+    height: 2px;
+    background: var(--eg-red);
 }
 
 .blog-heading h1 {
-    color: var(--blog-navy);
+    color: var(--eg-navy);
     font-size: clamp(36px, 5vw, 55px);
-    font-weight: 800;
-    line-height: 1.12;
+    line-height: 1.14;
     letter-spacing: -1.8px;
-    margin: 0 0 16px;
+    font-weight: 850;
+    margin: 0 0 17px;
 }
 
 .blog-heading h1 span {
-    color: var(--blog-blue);
+    color: var(--eg-red);
 }
 
 .blog-heading p {
-    color: var(--blog-muted);
-    font-size: 16px;
-    line-height: 1.8;
-    margin: 0;
+    max-width: 690px;
+    margin: auto;
+    color: var(--eg-muted);
+    font-size: 15px;
+    line-height: 1.9;
 }
 
-/* ================================
+/* =========================================
    FEATURED ARTICLE
-================================ */
+========================================= */
 
 .blog-featured {
     display: grid;
-    grid-template-columns: 1.12fr 0.88fr;
-    min-height: 420px;
-    background: #f3f6fc;
-    border: 1px solid #e9eef7;
-    border-radius: 20px;
+    grid-template-columns: 1.12fr .88fr;
+    min-height: 430px;
+    background: var(--eg-navy);
+    border-radius: 17px;
     overflow: hidden;
-    margin-bottom: 65px;
+    margin-bottom: 70px;
+    box-shadow: 0 18px 45px rgba(6,25,45,.12);
 }
 
 .blog-featured-image {
-    position: relative;
-    min-height: 420px;
+    min-height: 430px;
     overflow: hidden;
-    background: #dfe6f2;
+    position: relative;
+    background: #e5e8ed;
+}
+
+.blog-featured-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        90deg,
+        transparent 65%,
+        rgba(6,25,45,.12)
+    );
+    pointer-events: none;
 }
 
 .blog-featured-image img {
     width: 100%;
     height: 100%;
-    min-height: 420px;
-    object-fit: cover;
+    min-height: 430px;
     display: block;
+    object-fit: cover;
     transition: transform .7s ease;
 }
 
@@ -116,83 +131,103 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     display: flex;
     flex-direction: column;
     justify-content: center;
+    align-items: flex-start;
     padding: 48px 45px;
+    position: relative;
+    overflow: hidden;
+}
+
+.blog-featured-content::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: -120px;
+    top: -130px;
+    pointer-events: none;
 }
 
 .blog-featured-label {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    color: var(--blog-blue);
-    font-size: 11px;
+    gap: 9px;
+    color: #ff8580;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: 1.6px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    margin-bottom: 22px;
+    margin-bottom: 23px;
 }
 
 .blog-featured-label::before {
     content: "";
     width: 25px;
     height: 2px;
-    background: var(--blog-blue);
+    background: var(--eg-red);
 }
 
 .blog-category {
     display: inline-block;
-    color: var(--blog-blue);
-    background: #e8edff;
-    padding: 7px 12px;
-    border-radius: 5px;
-    font-size: 11px;
+    color: var(--eg-red);
+    background: #fff0ef;
+    padding: 8px 13px;
+    border-radius: 4px;
+    font-size: 10px;
     font-weight: 800;
-    letter-spacing: .7px;
+    letter-spacing: .8px;
     text-transform: uppercase;
     margin-bottom: 17px;
     width: fit-content;
 }
 
 .blog-featured h2 {
-    color: var(--blog-navy);
-    font-size: clamp(25px, 3vw, 34px);
+    position: relative;
+    color: #fff;
+    font-size: clamp(25px, 3vw, 35px);
     line-height: 1.3;
-    letter-spacing: -.7px;
     font-weight: 800;
+    letter-spacing: -.6px;
     margin: 0 0 16px;
 }
 
 .blog-featured-content p {
-    color: var(--blog-muted);
-    font-size: 14px;
-    line-height: 1.9;
+    position: relative;
+    color: #c2ccd7;
+    font-size: 13px;
+    line-height: 1.95;
     margin: 0;
 }
 
 .blog-read {
+    position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 20px;
-    width: fit-content;
-    margin-top: 27px;
+    gap: 22px;
+    margin-top: 28px;
     padding: 14px 21px;
-    background: var(--blog-blue);
+    background: var(--eg-red);
     color: #fff !important;
-    border-radius: 7px;
-    font-size: 13px;
-    font-weight: 700;
+    border: 1px solid var(--eg-red);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
     text-decoration: none;
-    transition: background .25s, transform .25s;
+    transition: .25s ease;
 }
 
 .blog-read:hover {
-    background: var(--blog-navy);
-    transform: translateY(-2px);
+    background: #fff;
+    color: var(--eg-navy) !important;
+    border-color: #fff;
+    transform: translateY(-3px);
 }
 
-/* ================================
-   SEARCH AREA
-================================ */
+/* =========================================
+   ARTICLE TOOLBAR
+========================================= */
 
 .blog-toolbar {
     display: flex;
@@ -203,14 +238,27 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 }
 
 .blog-toolbar-title h2 {
-    color: var(--blog-navy);
-    font-size: 25px;
-    font-weight: 800;
-    margin: 0 0 6px;
+    position: relative;
+    color: var(--eg-navy);
+    font-size: 26px;
+    font-weight: 850;
+    margin: 0 0 8px;
+    padding-left: 14px;
+}
+
+.blog-toolbar-title h2::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 4px;
+    bottom: 4px;
+    width: 4px;
+    background: var(--eg-red);
+    border-radius: 3px;
 }
 
 .blog-toolbar-title p {
-    color: var(--blog-muted);
+    color: var(--eg-muted);
     font-size: 13px;
     margin: 0;
 }
@@ -218,19 +266,24 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 .blog-search-form {
     display: flex;
     align-items: center;
-    gap: 9px;
-    width: min(100%, 440px);
+    gap: 8px;
+    width: min(100%, 430px);
     padding: 6px;
     background: #fff;
-    border: 1px solid var(--blog-border);
-    border-radius: 9px;
-    box-shadow: 0 5px 20px rgba(20, 42, 85, .035);
+    border: 1px solid var(--eg-border);
+    border-radius: 6px;
+    box-shadow: 0 5px 18px rgba(6,25,45,.035);
+    transition: border-color .25s;
+}
+
+.blog-search-form:focus-within {
+    border-color: var(--eg-red);
 }
 
 .blog-search-icon {
     padding-left: 12px;
-    color: #8995a8;
-    font-size: 18px;
+    color: var(--eg-red);
+    font-size: 19px;
 }
 
 .blog-search-form input {
@@ -240,61 +293,74 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     outline: none;
     background: transparent;
     padding: 11px 7px;
-    color: var(--blog-text);
+    color: var(--eg-text);
     font-size: 13px;
 }
 
 .blog-search-form input::placeholder {
-    color: #9aa4b4;
+    color: #9ba4b1;
 }
 
 .blog-search-form button {
     border: none;
-    border-radius: 6px;
-    padding: 12px 19px;
-    background: var(--blog-blue);
+    border-radius: 4px;
+    padding: 12px 20px;
+    background: var(--eg-red);
     color: #fff;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 800;
     cursor: pointer;
-    transition: background .25s;
+    transition: .25s;
 }
 
 .blog-search-form button:hover {
-    background: var(--blog-navy);
+    background: var(--eg-navy);
 }
 
-/* ================================
+/* =========================================
    BLOG GRID
-================================ */
+========================================= */
 
 .blog-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 27px;
+    gap: 26px;
 }
 
 .blog-card {
     display: flex;
     flex-direction: column;
     background: #fff;
-    border: 1px solid var(--blog-border);
-    border-radius: 13px;
+    border: 1px solid var(--eg-border);
+    border-radius: 9px;
     overflow: hidden;
-    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+    transition: transform .3s ease, box-shadow .3s ease,
+                border-color .3s ease;
 }
 
 .blog-card:hover {
     transform: translateY(-6px);
-    border-color: #d7e0f5;
-    box-shadow: 0 16px 38px rgba(19, 42, 87, .09);
+    border-color: #e7b7b4;
+    box-shadow: 0 17px 38px rgba(6,25,45,.09);
 }
 
 .blog-card-image {
     position: relative;
     height: 235px;
     overflow: hidden;
-    background: #edf1f7;
+    background: #edf0f3;
+}
+
+.blog-card-image::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        0deg,
+        rgba(6,25,45,.12),
+        transparent 55%
+    );
+    pointer-events: none;
 }
 
 .blog-card-image img {
@@ -314,7 +380,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     flex: 1;
     flex-direction: column;
     align-items: flex-start;
-    padding: 23px 23px 25px;
+    padding: 23px 23px 24px;
 }
 
 .blog-card .blog-category {
@@ -322,23 +388,23 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 }
 
 .blog-card h3 {
-    color: var(--blog-navy);
-    font-size: 19px;
-    line-height: 1.45;
-    font-weight: 750;
+    color: var(--eg-navy);
+    font-size: 18px;
+    line-height: 1.5;
+    font-weight: 800;
     letter-spacing: -.3px;
     margin: 0 0 12px;
     transition: color .25s;
 }
 
 .blog-card:hover h3 {
-    color: var(--blog-blue);
+    color: var(--eg-red);
 }
 
 .blog-card p {
-    color: var(--blog-muted);
+    color: var(--eg-muted);
     font-size: 13px;
-    line-height: 1.8;
+    line-height: 1.85;
     margin: 0 0 20px;
 }
 
@@ -350,61 +416,66 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     width: 100%;
     margin-top: auto;
     padding-top: 17px;
-    border-top: 1px solid #edf0f5;
+    border-top: 1px solid #edf0f3;
 }
 
 .blog-date {
     display: flex;
     align-items: center;
     gap: 7px;
-    color: #8994a6;
+    color: #8994a3;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 650;
 }
 
-.blog-card a {
+.blog-date span {
+    color: var(--eg-red);
+}
+
+.blog-card-footer a {
     display: inline-flex;
     align-items: center;
     gap: 7px;
-    color: var(--blog-blue);
+    color: var(--eg-red);
     font-size: 12px;
     font-weight: 800;
     text-decoration: none;
-    transition: gap .25s;
+    transition: gap .25s, color .25s;
 }
 
-.blog-card a:hover {
+.blog-card-footer a:hover {
     gap: 12px;
+    color: var(--eg-navy);
 }
 
-/* ================================
+/* =========================================
    EMPTY STATE
-================================ */
+========================================= */
 
 .blog-empty {
     grid-column: 1 / -1;
     text-align: center;
-    padding: 65px 20px;
-    background: #f7f9fc;
-    border: 1px dashed #d9e1ed;
-    border-radius: 13px;
+    padding: 70px 20px;
+    background: var(--eg-light);
+    border: 1px dashed #d7dce3;
+    border-radius: 9px;
 }
 
 .blog-empty h3 {
-    color: var(--blog-navy);
+    color: var(--eg-navy);
     font-size: 21px;
-    margin: 0 0 9px;
+    margin: 0 0 10px;
 }
 
 .blog-empty p {
-    color: var(--blog-muted);
+    color: var(--eg-muted);
     font-size: 14px;
     margin: 0;
 }
 
-/* ================================
+/* =========================================
    PAGINATION
-================================ */
+========================================= */
 
 .blog-pagination {
     display: flex;
@@ -422,30 +493,30 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     min-width: 42px;
     min-height: 42px;
     padding: 0 14px;
-    border: 1px solid var(--blog-border);
-    border-radius: 7px;
-    color: var(--blog-text);
+    border: 1px solid var(--eg-border);
+    border-radius: 5px;
+    color: var(--eg-text);
     background: #fff;
     font-size: 12px;
-    font-weight: 700;
+    font-weight: 750;
     text-decoration: none;
     transition: .25s;
 }
 
 .blog-pagination a:hover {
-    color: var(--blog-blue);
-    border-color: var(--blog-blue);
+    color: var(--eg-red);
+    border-color: var(--eg-red);
 }
 
 .blog-pagination .current {
-    background: var(--blog-blue);
+    background: var(--eg-red);
     color: #fff;
-    border-color: var(--blog-blue);
+    border-color: var(--eg-red);
 }
 
-/* ================================
+/* =========================================
    RESPONSIVE
-================================ */
+========================================= */
 
 @media(max-width: 1000px) {
     .blog-featured-content {
@@ -464,7 +535,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 
     .blog-featured {
         grid-template-columns: 1fr;
-        margin-bottom: 45px;
+        margin-bottom: 48px;
     }
 
     .blog-featured-image,
@@ -474,7 +545,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
     }
 
     .blog-featured-content {
-        padding: 28px 25px 32px;
+        padding: 30px 25px 34px;
     }
 
     .blog-toolbar {
@@ -490,7 +561,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 
 @media(max-width: 520px) {
     .blog-heading {
-        margin-bottom: 30px;
+        margin-bottom: 32px;
     }
 
     .blog-heading h1 {
@@ -527,13 +598,18 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 }
 </style>
 
+
 <section class="blog-page">
 
     <!-- PAGE HEADING -->
     <header class="blog-heading">
-        <div class="blog-eyebrow">Ideas & Perspectives</div>
 
-        <h1>Stories That Inspire.<br>
+        <div class="blog-eyebrow">
+            Ideas & Perspectives
+        </div>
+
+        <h1>
+            Stories That Inspire.<br>
             <span>Insights That Matter.</span>
         </h1>
 
@@ -541,9 +617,11 @@ Explore the latest insights, updates, news and articles from Eternal Group.
             Discover the latest ideas, industry perspectives, company updates
             and stories shaping the future of Eternal Group.
         </p>
+
     </header>
 
-    <!-- FEATURED BLOG -->
+
+    <!-- FEATURED ARTICLE -->
     {% if featured_blog and not request.GET.q and not request.GET.category %}
 
     <section class="blog-featured">
@@ -584,6 +662,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 
     {% endif %}
 
+
     <!-- BLOG TOOLBAR -->
     <div class="blog-toolbar">
 
@@ -616,6 +695,7 @@ Explore the latest insights, updates, news and articles from Eternal Group.
         </form>
 
     </div>
+
 
     <!-- BLOG CARDS -->
     <div class="blog-grid">
@@ -671,12 +751,16 @@ Explore the latest insights, updates, news and articles from Eternal Group.
 
             <div class="blog-empty">
                 <h3>No articles found</h3>
-                <p>There are currently no blog articles available. Please check back soon.</p>
+                <p>
+                    There are currently no blog articles available.
+                    Please check back soon.
+                </p>
             </div>
 
         {% endfor %}
 
     </div>
+
 
     <!-- PAGINATION -->
     {% if page_obj.has_other_pages %}

@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 
 {% block title %}
@@ -12,56 +11,63 @@
 {% block content %}
 
 <style>
-/* =====================================
-   BLOG DETAIL PAGE
-===================================== */
+/* =========================================
+   ETERNAL GROUP BLOG DETAIL
+========================================= */
 
 .blog-detail-page {
-    --bd-blue: #173db8;
-    --bd-navy: #10244a;
-    --bd-text: #26354e;
-    --bd-muted: #78859a;
-    --bd-border: #e8edf4;
+    --eg-navy: #06192d;
+    --eg-red: #C82E28;
+    --eg-red-dark: #A9211D;
+    --eg-text: #29384b;
+    --eg-muted: #788495;
+    --eg-border: #e8ebef;
+    --eg-light: #f6f7f9;
 
-    color: var(--bd-text);
-    padding: 65px 22px 90px;
+    color: var(--eg-text);
+    padding: 55px 22px 90px;
 }
 
 .blog-detail-container {
-    max-width: 1120px;
+    max-width: 1160px;
     margin: auto;
 }
 
-/* =====================================
+/* =========================================
    BREADCRUMB
-===================================== */
+========================================= */
 
 .blog-breadcrumb {
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 11px;
     margin-bottom: 38px;
-    color: #8995a8;
+    color: #929cab;
     font-size: 12px;
-    font-weight: 600;
+    font-weight: 650;
 }
 
 .blog-breadcrumb a {
-    color: var(--bd-blue);
+    color: var(--eg-red);
     text-decoration: none;
+    transition: color .2s;
+}
+
+.blog-breadcrumb a:hover {
+    color: var(--eg-navy);
 }
 
 .blog-breadcrumb span {
-    color: #b3bdcb;
+    color: #b6bec8;
 }
 
-/* =====================================
+/* =========================================
    ARTICLE HEADER
-===================================== */
+========================================= */
 
 .blog-detail-header {
-    max-width: 900px;
+    max-width: 920px;
     margin: 0 auto 35px;
     text-align: center;
 }
@@ -70,32 +76,33 @@
     display: inline-flex;
     align-items: center;
     gap: 9px;
-    padding: 8px 15px;
-    margin-bottom: 22px;
-    color: var(--bd-blue);
-    background: #edf1ff;
-    border-radius: 5px;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.3px;
+    padding: 9px 16px;
+    margin-bottom: 23px;
+    color: var(--eg-red);
+    background: #fff0ef;
+    border: 1px solid #f4d6d4;
+    border-radius: 4px;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
 }
 
 .blog-detail-category::before {
     content: "";
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
-    background: var(--bd-blue);
+    background: var(--eg-red);
 }
 
 .blog-detail-header h1 {
-    color: var(--bd-navy);
-    font-size: clamp(32px, 5vw, 52px);
-    line-height: 1.2;
-    font-weight: 800;
+    color: var(--eg-navy);
+    font-size: clamp(32px, 5vw, 51px);
+    line-height: 1.22;
+    font-weight: 850;
     letter-spacing: -1.5px;
-    margin: 0 0 23px;
+    margin: 0 0 24px;
 }
 
 .blog-detail-meta {
@@ -103,54 +110,66 @@
     align-items: center;
     justify-content: center;
     flex-wrap: wrap;
-    gap: 13px;
-    color: var(--bd-muted);
-    font-size: 13px;
+    gap: 14px;
+    color: var(--eg-muted);
+    font-size: 12px;
+    font-weight: 600;
 }
 
 .blog-meta-item {
     display: inline-flex;
     align-items: center;
-    gap: 7px;
+    gap: 8px;
+}
+
+.blog-meta-item i {
+    color: var(--eg-red);
+    font-size: 12px;
 }
 
 .blog-meta-dot {
     width: 4px;
     height: 4px;
-    background: #aab4c3;
+    background: var(--eg-red);
     border-radius: 50%;
 }
 
-/* =====================================
-   HERO IMAGE
-===================================== */
+/* =========================================
+   FEATURED IMAGE
+========================================= */
 
 .blog-detail-image-wrap {
     position: relative;
     width: 100%;
-    margin: 42px 0 50px;
+    margin: 42px 0 55px;
     overflow: hidden;
-    border-radius: 17px;
-    background: #edf1f7;
+    border-radius: 12px;
+    background: #edf0f3;
+    box-shadow: 0 15px 40px rgba(6,25,45,.09);
 }
 
 .blog-detail-image {
     display: block;
     width: 100%;
-    height: 520px;
+    height: 510px;
     object-fit: cover;
+    transition: transform .6s ease;
 }
 
-/* =====================================
+.blog-detail-image-wrap:hover .blog-detail-image {
+    transform: scale(1.015);
+}
+
+/* =========================================
    ARTICLE LAYOUT
-===================================== */
+========================================= */
 
 .blog-article-layout {
     display: grid;
-    grid-template-columns: minmax(0, 760px) 250px;
+    grid-template-columns: minmax(0, 760px) 270px;
     justify-content: space-between;
     gap: 55px;
-    max-width: 1065px;
+    max-width: 1090px;
     margin: auto;
 }
 
@@ -158,27 +177,29 @@
     min-width: 0;
 }
 
-/* Short description */
+/* SHORT DESCRIPTION */
 
 .blog-article-intro {
-    padding: 0 0 28px;
+    position: relative;
+    padding: 0 0 28px 22px;
     margin-bottom: 30px;
-    border-bottom: 1px solid var(--bd-border);
+    border-bottom: 1px solid var(--eg-border);
+    border-left: 4px solid var(--eg-red);
 }
 
 .blog-article-intro p {
-    color: #4e5d76;
-    font-size: 19px;
+    color: #4e5d70;
+    font-size: 18px;
     line-height: 1.85;
-    font-weight: 500;
+    font-weight: 550;
     margin: 0;
 }
 
-/* Article body */
+/* ARTICLE BODY */
 
 .blog-detail-content {
-    color: #4c5a71;
-    font-size: 16px;
+    color: #4c5b6e;
+    font-size: 15px;
     line-height: 1.95;
     overflow-wrap: anywhere;
     white-space: normal;
@@ -192,18 +213,31 @@
 .blog-detail-content h2,
 .blog-detail-content h3,
 .blog-detail-content h4 {
-    color: var(--bd-navy);
+    color: var(--eg-navy);
     line-height: 1.4;
-    font-weight: 800;
+    font-weight: 850;
     margin: 35px 0 16px;
 }
 
 .blog-detail-content h2 {
     font-size: 27px;
+    position: relative;
+    padding-left: 15px;
+}
+
+.blog-detail-content h2::before {
+    content: "";
+    position: absolute;
+    top: 5px;
+    bottom: 5px;
+    left: 0;
+    width: 4px;
+    border-radius: 3px;
+    background: var(--eg-red);
 }
 
 .blog-detail-content h3 {
-    font-size: 22px;
+    font-size: 21px;
 }
 
 .blog-detail-content ul,
@@ -217,9 +251,19 @@
     margin-bottom: 10px;
 }
 
+.blog-detail-content li::marker {
+    color: var(--eg-red);
+}
+
 .blog-detail-content a {
-    color: var(--bd-blue);
-    font-weight: 600;
+    color: var(--eg-red);
+    font-weight: 650;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+.blog-detail-content a:hover {
+    color: var(--eg-navy);
 }
 
 .blog-detail-content img {
@@ -227,37 +271,41 @@
     max-width: 100%;
     height: auto;
     margin: 28px auto;
-    border-radius: 10px;
+    border-radius: 9px;
 }
 
 .blog-detail-content blockquote {
     margin: 30px 0;
-    padding: 22px 27px;
-    border-left: 4px solid var(--bd-blue);
-    background: #f4f7fc;
-    color: var(--bd-navy);
-    font-size: 18px;
-    font-weight: 600;
-    border-radius: 0 8px 8px 0;
+    padding: 24px 27px;
+    border-left: 4px solid var(--eg-red);
+    background: #f7f8fa;
+    color: var(--eg-navy);
+    font-size: 17px;
+    font-weight: 650;
+    border-radius: 0 7px 7px 0;
 }
 
 .blog-detail-content table {
     width: 100%;
     border-collapse: collapse;
     margin: 25px 0;
-    overflow-x: auto;
 }
 
 .blog-detail-content th,
 .blog-detail-content td {
-    border: 1px solid var(--bd-border);
+    border: 1px solid var(--eg-border);
     padding: 12px;
     text-align: left;
 }
 
-/* =====================================
-   ARTICLE SIDEBAR
-===================================== */
+.blog-detail-content th {
+    color: #fff;
+    background: var(--eg-navy);
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
 
 .blog-article-sidebar {
     align-self: start;
@@ -266,54 +314,81 @@
 }
 
 .blog-sidebar-card {
-    padding: 25px;
-    background: #f4f7fc;
-    border: 1px solid #e8edf5;
-    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    padding: 29px 25px;
+    background: var(--eg-navy);
+    border-radius: 9px;
+}
+
+.blog-sidebar-card::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    right: -100px;
+    bottom: -100px;
+    pointer-events: none;
 }
 
 .blog-sidebar-line {
-    width: 32px;
+    width: 37px;
     height: 3px;
-    background: var(--bd-blue);
-    margin-bottom: 17px;
+    background: var(--eg-red);
+    margin-bottom: 20px;
 }
 
 .blog-sidebar-card h3 {
-    color: var(--bd-navy);
-    font-size: 17px;
+    position: relative;
+    color: #fff;
+    font-size: 20px;
     line-height: 1.4;
-    font-weight: 800;
-    margin: 0 0 12px;
+    font-weight: 850;
+    margin: 0 0 14px;
 }
 
 .blog-sidebar-card p {
-    color: var(--bd-muted);
-    font-size: 13px;
-    line-height: 1.8;
+    position: relative;
+    color: #bdc9d5;
+    font-size: 12px;
+    line-height: 1.9;
     margin: 0;
 }
 
 .blog-sidebar-link {
+    position: relative;
     display: inline-flex;
     align-items: center;
-    gap: 9px;
-    margin-top: 20px;
-    color: var(--bd-blue);
-    font-size: 12px;
+    gap: 10px;
+    margin-top: 23px;
+    padding: 12px 15px;
+    background: var(--eg-red);
+    border: 1px solid var(--eg-red);
+    border-radius: 4px;
+    color: #fff;
+    font-size: 11px;
     font-weight: 800;
     text-decoration: none;
+    transition: .25s;
 }
 
-/* =====================================
+.blog-sidebar-link:hover {
+    background: #fff;
+    border-color: #fff;
+    color: var(--eg-navy);
+}
+
+/* =========================================
    RELATED ARTICLES
-===================================== */
+========================================= */
 
 .related-blogs {
-    max-width: 1120px;
+    max-width: 1160px;
     margin: 90px auto 0;
     padding-top: 50px;
-    border-top: 1px solid var(--bd-border);
+    border-top: 1px solid var(--eg-border);
 }
 
 .related-heading {
@@ -326,18 +401,18 @@
 
 .related-heading-label {
     display: block;
-    color: var(--bd-blue);
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 1.5px;
+    color: var(--eg-red);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
     text-transform: uppercase;
     margin-bottom: 10px;
 }
 
 .related-heading h2 {
-    color: var(--bd-navy);
+    color: var(--eg-navy);
     font-size: clamp(26px, 4vw, 34px);
-    font-weight: 800;
+    font-weight: 850;
     letter-spacing: -.7px;
     margin: 0;
 }
@@ -353,39 +428,44 @@
     flex-direction: column;
     min-width: 0;
     padding: 25px;
-    border: 1px solid var(--bd-border);
-    border-radius: 12px;
+    border: 1px solid var(--eg-border);
+    border-radius: 8px;
     background: #fff;
     transition: .3s ease;
 }
 
 .related-card:hover {
     transform: translateY(-5px);
-    border-color: #d6dff4;
-    box-shadow: 0 12px 30px rgba(16, 36, 74, .07);
+    border-color: #e7b7b4;
+    box-shadow: 0 12px 30px rgba(6,25,45,.07);
 }
 
 .related-card-category {
-    color: var(--bd-blue);
+    color: var(--eg-red);
     font-size: 10px;
-    font-weight: 800;
+    font-weight: 850;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 14px;
 }
 
 .related-card h3 {
-    color: var(--bd-navy);
-    font-size: 18px;
+    color: var(--eg-navy);
+    font-size: 17px;
     line-height: 1.5;
-    font-weight: 750;
+    font-weight: 800;
     margin: 0 0 12px;
+    transition: color .25s;
+}
+
+.related-card:hover h3 {
+    color: var(--eg-red);
 }
 
 .related-card p {
-    color: var(--bd-muted);
-    font-size: 13px;
-    line-height: 1.8;
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.85;
     margin: 0 0 20px;
 }
 
@@ -395,20 +475,21 @@
     gap: 8px;
     width: fit-content;
     margin-top: auto;
-    color: var(--bd-blue);
-    font-size: 12px;
-    font-weight: 800;
+    color: var(--eg-red);
+    font-size: 11px;
+    font-weight: 850;
     text-decoration: none;
-    transition: gap .25s;
+    transition: gap .25s, color .25s;
 }
 
 .related-card a:hover {
     gap: 13px;
+    color: var(--eg-navy);
 }
 
-/* =====================================
+/* =========================================
    RESPONSIVE
-===================================== */
+========================================= */
 
 @media(max-width: 950px) {
     .blog-article-layout {
@@ -431,7 +512,7 @@
     }
 
     .blog-detail-image-wrap {
-        margin: 30px 0 35px;
+        margin: 30px 0 38px;
     }
 
     .blog-detail-image {
@@ -466,7 +547,7 @@
     }
 
     .blog-detail-content {
-        font-size: 15px;
+        font-size: 14px;
         line-height: 1.85;
     }
 
@@ -484,18 +565,26 @@
 }
 </style>
 
+
 <section class="blog-detail-page">
 
     <div class="blog-detail-container">
 
         <!-- BREADCRUMB -->
         <nav class="blog-breadcrumb" aria-label="Breadcrumb">
-            <a href="/">Home</a>
+
+            <a href="{% url 'main:home' %}">Home</a>
+
             <span>›</span>
+
             <a href="{% url 'main:blog_list' %}">Blogs</a>
+
             <span>›</span>
+
             <span>{{ blog.title|truncatewords:6 }}</span>
+
         </nav>
+
 
         <!-- ARTICLE HEADER -->
         <header class="blog-detail-header">
@@ -509,14 +598,18 @@
             <div class="blog-detail-meta">
 
                 {% if blog.author %}
+
                     <span class="blog-meta-item">
+                        <i class="fa-regular fa-user"></i>
                         By {{ blog.author.get_full_name|default:blog.author.username }}
                     </span>
 
                     <span class="blog-meta-dot"></span>
+
                 {% endif %}
 
                 <span class="blog-meta-item">
+                    <i class="fa-regular fa-calendar"></i>
                     {{ blog.published_at|date:"d F Y" }}
                 </span>
 
@@ -524,16 +617,22 @@
 
         </header>
 
+
         <!-- FEATURED IMAGE -->
         {% if blog.featured_image %}
+
             <div class="blog-detail-image-wrap">
+
                 <img
                     src="{{ blog.featured_image.url }}"
                     alt="{{ blog.title }}"
                     class="blog-detail-image"
                 >
+
             </div>
+
         {% endif %}
+
 
         <!-- ARTICLE CONTENT -->
         <div class="blog-article-layout">
@@ -541,16 +640,24 @@
             <main class="blog-article-main">
 
                 {% if blog.short_description %}
+
                     <div class="blog-article-intro">
+
                         <p>{{ blog.short_description }}</p>
+
                     </div>
+
                 {% endif %}
 
+
                 <div class="blog-detail-content">
+
                     {{ blog.content|linebreaks }}
+
                 </div>
 
             </main>
+
 
             <!-- SIDEBAR -->
             <aside class="blog-article-sidebar">
@@ -567,7 +674,7 @@
                         across industries.
                     </p>
 
-                    <a href="/" class="blog-sidebar-link">
+                    <a href="{% url 'main:home' %}" class="blog-sidebar-link">
                         Explore Our Group <span>↗</span>
                     </a>
 
@@ -577,6 +684,7 @@
 
         </div>
 
+
         <!-- RELATED ARTICLES -->
         {% if related_blogs %}
 
@@ -585,14 +693,17 @@
                 <div class="related-heading">
 
                     <div>
+
                         <span class="related-heading-label">
                             Keep Exploring
                         </span>
 
                         <h2>Related Articles</h2>
+
                     </div>
 
                 </div>
+
 
                 <div class="related-grid">
 
