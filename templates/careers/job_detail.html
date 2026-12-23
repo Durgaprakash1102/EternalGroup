@@ -1,0 +1,812 @@
+
+{% extends "base.html" %}
+{% block title %}{{ job.title }} | Careers at Eternal Group{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --jd-red: #C82E28;
+    --jd-red-dark: #A9211D;
+    --jd-red-light: #FCEDEA;
+    --jd-navy: #06192D;
+    --jd-muted: #68717C;
+    --jd-border: #E8E8E8;
+    --jd-ivory: #F8F7F4;
+}
+
+.job-page,
+.job-page * {
+    box-sizing: border-box;
+}
+
+.job-page {
+    background: #fff;
+    color: var(--jd-navy);
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.jd-container {
+    width: min(1120px,92%);
+    margin: auto;
+}
+
+/* BREADCRUMB */
+
+.jd-breadcrumb {
+    padding: 22px 0;
+    background: var(--jd-ivory);
+    border-bottom: 1px solid var(--jd-border);
+}
+
+.jd-breadcrumb-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+    color: var(--jd-muted);
+    font-size: 11px;
+}
+
+.jd-breadcrumb a {
+    color: var(--jd-muted);
+    text-decoration: none;
+    font-weight: 750;
+}
+
+.jd-breadcrumb a:hover {
+    color: var(--jd-red);
+}
+
+.jd-breadcrumb span:last-child {
+    color: var(--jd-red);
+    font-weight: 850;
+}
+
+/* HERO */
+
+.jd-hero {
+    padding: 65px 0 55px;
+    background: var(--jd-navy);
+    position: relative;
+    overflow: hidden;
+}
+
+.jd-hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -140px;
+    top: -250px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    box-shadow: 0 0 0 55px rgba(255,255,255,.025),
+                0 0 0 110px rgba(255,255,255,.02);
+}
+
+.jd-hero-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.jd-company {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 27px;
+}
+
+.jd-company-logo {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    padding: 7px;
+    background: #fff;
+    border-radius: 9px;
+}
+
+.jd-company-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.jd-company-fallback {
+    color: var(--jd-red);
+    font-size: 25px;
+    font-weight: 950;
+}
+
+.jd-company-info strong {
+    display: block;
+    color: white;
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.jd-company-info small {
+    display: block;
+    color: rgba(255,255,255,.6);
+    font-size: 11px;
+    margin-top: 6px;
+}
+
+.jd-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #FF928B;
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+}
+
+.jd-eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: #FF928B;
+}
+
+.jd-hero h1 {
+    max-width: 850px;
+    color: white;
+    font-size: clamp(35px,5vw,55px);
+    line-height: 1.13;
+    letter-spacing: -1.8px;
+    font-weight: 950;
+    margin: 0 0 20px;
+}
+
+.jd-hero-location {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    color: rgba(255,255,255,.75);
+    font-size: 12px;
+}
+
+.jd-hero-location span {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.jd-hero-location svg {
+    width: 16px;
+    height: 16px;
+    color: #FF928B;
+}
+
+/* MAIN LAYOUT */
+
+.jd-main {
+    padding: 60px 0 85px;
+    background: var(--jd-ivory);
+}
+
+.jd-layout {
+    display: grid;
+    grid-template-columns: minmax(0,1fr) 310px;
+    gap: 28px;
+    align-items: start;
+}
+
+.jd-content {
+    min-width: 0;
+    display: grid;
+    gap: 20px;
+}
+
+/* OVERVIEW */
+
+.jd-overview {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+    padding: 23px;
+    background: white;
+    border: 1px solid var(--jd-border);
+    border-radius: 9px;
+}
+
+.jd-overview-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding: 13px;
+    background: var(--jd-ivory);
+    border-radius: 7px;
+}
+
+.jd-overview-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--jd-red);
+    background: var(--jd-red-light);
+    border-radius: 8px;
+}
+
+.jd-overview-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.jd-overview-item small {
+    display: block;
+    color: var(--jd-muted);
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.jd-overview-item strong {
+    display: block;
+    color: var(--jd-navy);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+/* DETAIL CARDS */
+
+.jd-section {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--jd-border);
+    border-radius: 9px;
+}
+
+.jd-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.jd-section-icon {
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: var(--jd-red);
+    background: var(--jd-red-light);
+    border-radius: 8px;
+}
+
+.jd-section-icon svg {
+    width: 21px;
+    height: 21px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.jd-section h2 {
+    color: var(--jd-navy);
+    font-size: 19px;
+    font-weight: 950;
+    margin: 0;
+}
+
+.jd-section-body {
+    color: #5D6877;
+    font-size: 13px;
+    line-height: 1.95;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.jd-section-body p {
+    margin: 0;
+}
+
+/* SKILLS */
+
+.jd-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.jd-skill {
+    padding: 9px 14px;
+    color: var(--jd-red);
+    background: var(--jd-red-light);
+    border: 1px solid #F4D9D6;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+/* SIDEBAR */
+
+.jd-sidebar {
+    position: sticky;
+    top: 25px;
+    display: grid;
+    gap: 17px;
+}
+
+.jd-apply-card {
+    padding: 27px;
+    background: white;
+    border: 1px solid var(--jd-border);
+    border-top: 4px solid var(--jd-red);
+    border-radius: 9px;
+    box-shadow: 0 12px 32px rgba(6,25,45,.05);
+}
+
+.jd-apply-card h3 {
+    color: var(--jd-navy);
+    font-size: 19px;
+    font-weight: 950;
+    margin: 0 0 10px;
+}
+
+.jd-apply-card > p {
+    color: var(--jd-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 22px;
+}
+
+.jd-apply-button {
+    width: 100%;
+    min-height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: white;
+    background: var(--jd-red);
+    border: 1px solid var(--jd-red);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: .3s ease;
+}
+
+.jd-apply-button:hover {
+    color: white;
+    background: var(--jd-red-dark);
+    border-color: var(--jd-red-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(200,46,40,.2);
+}
+
+.jd-apply-note {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    margin-top: 15px;
+    color: var(--jd-muted);
+    font-size: 10px;
+}
+
+.jd-apply-note svg {
+    width: 15px;
+    height: 15px;
+    color: #31845B;
+}
+
+/* DEADLINE */
+
+.jd-deadline {
+    padding: 22px;
+    background: var(--jd-navy);
+    border-radius: 8px;
+}
+
+.jd-deadline small {
+    display: block;
+    color: rgba(255,255,255,.6);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 9px;
+}
+
+.jd-deadline strong {
+    display: block;
+    color: white;
+    font-size: 17px;
+    font-weight: 900;
+}
+
+/* BACK LINK */
+
+.jd-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--jd-navy);
+    font-size: 11px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: .25s ease;
+}
+
+.jd-back:hover {
+    color: var(--jd-red);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:850px) {
+    .jd-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .jd-sidebar {
+        position: static;
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+    }
+
+    .jd-apply-card {
+        grid-column: 1/-1;
+    }
+}
+
+@media(max-width:560px) {
+    .jd-hero {
+        padding: 45px 0;
+    }
+
+    .jd-hero h1 {
+        font-size: 37px;
+    }
+
+    .jd-main {
+        padding: 35px 0 55px;
+    }
+
+    .jd-overview {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .jd-section {
+        padding: 21px;
+    }
+
+    .jd-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .jd-apply-card {
+        grid-column: auto;
+    }
+}
+/* CENTERED JOB HERO */
+
+.jd-hero-inner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.jd-company {
+    justify-content: center;
+    margin-bottom: 25px;
+}
+
+.jd-hero h1 {
+    max-width: 900px;
+    margin: 0 auto 20px;
+    text-align: center;
+}
+
+.jd-eyebrow {
+    justify-content: center;
+}
+
+.jd-hero-location {
+    justify-content: center;
+    margin-top: 5px;
+    text-align: center;
+}
+
+.jd-hero-location span {
+    justify-content: center;
+}
+</style>
+
+<div class="job-page">
+
+    <!-- BREADCRUMB -->
+    <div class="jd-breadcrumb">
+        <div class="jd-container jd-breadcrumb-inner">
+            <a href="/">Home</a>
+            <span>›</span>
+            <a href="{% url 'main:careers' %}">Careers</a>
+            <span>›</span>
+            <span>{{ job.title }}</span>
+        </div>
+    </div>
+
+    <!-- JOB HERO -->
+    <section class="jd-hero">
+        <div class="jd-container jd-hero-inner">
+
+            <div class="jd-company">
+
+                <div class="jd-company-logo">
+                    {% if job.company.logo %}
+                        <img src="{{ job.company.logo.url }}"
+                             alt="{{ job.company.name }}">
+                    {% else %}
+                        <span class="jd-company-fallback">
+                            {{ job.company.name|slice:":1"|upper }}
+                        </span>
+                    {% endif %}
+                </div>
+
+                <div class="jd-company-info">
+                    <strong>{{ job.company.name }}</strong>
+                    <small>ETERNAL GROUP</small>
+                </div>
+
+            </div>
+
+            <span class="jd-eyebrow">CAREER OPPORTUNITY</span>
+
+            <h1>{{ job.title }}</h1>
+
+            <div class="jd-hero-location">
+
+                <span>
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="1.8">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                    {{ job.location }}
+                </span>
+
+                <span>•</span>
+
+                <span>{{ job.get_job_type_display }}</span>
+
+                <span>•</span>
+
+                <span>{{ job.get_experience_level_display }}</span>
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- MAIN CONTENT -->
+    <section class="jd-main">
+        <div class="jd-container">
+
+            <div class="jd-layout">
+
+                <main class="jd-content">
+
+                    <!-- JOB OVERVIEW -->
+                    <div class="jd-overview">
+
+                        <div class="jd-overview-item">
+                            <div class="jd-overview-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>Employment Type</small>
+                                <strong>{{ job.get_job_type_display }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="jd-overview-item">
+                            <div class="jd-overview-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v5l3 2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>Experience Level</small>
+                                <strong>{{ job.get_experience_level_display }}</strong>
+                            </div>
+                        </div>
+
+                        <div class="jd-overview-item">
+                            <div class="jd-overview-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="12" cy="12" r="9"/>
+                                    <path d="M12 7v10M15 9H10a2 2 0 0 0 0 4h4a2 2 0 0 1 0 4H9"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>Salary Range</small>
+                                <strong>
+                                    {% if job.salary_range %}
+                                        {{ job.salary_range }}
+                                    {% else %}
+                                        Not specified
+                                    {% endif %}
+                                </strong>
+                            </div>
+                        </div>
+
+                        <div class="jd-overview-item">
+                            <div class="jd-overview-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <circle cx="9" cy="8" r="4"/>
+                                    <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                                    <path d="M16 11a4 4 0 1 0 0-8"/>
+                                    <path d="M18 14a6 6 0 0 1 4 5v2"/>
+                                </svg>
+                            </div>
+                            <div>
+                                <small>Available Vacancies</small>
+                                <strong>{{ job.vacancies }}</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- DESCRIPTION -->
+                    <section class="jd-section">
+
+                        <div class="jd-section-heading">
+                            <div class="jd-section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M4 4h16v16H4z"/>
+                                    <path d="M8 9h8M8 13h8M8 17h5"/>
+                                </svg>
+                            </div>
+
+                            <h2>Job Description</h2>
+                        </div>
+
+                        <div class="jd-section-body">
+                            {{ job.description }}
+                        </div>
+
+                    </section>
+
+                    <!-- RESPONSIBILITIES -->
+                    {% if job.responsibilities %}
+                    <section class="jd-section">
+
+                        <div class="jd-section-heading">
+                            <div class="jd-section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m5 12 4 4L19 6"/>
+                                    <path d="M21 12a9 9 0 1 1-5-8"/>
+                                </svg>
+                            </div>
+
+                            <h2>Key Responsibilities</h2>
+                        </div>
+
+                        <div class="jd-section-body">
+                            {{ job.responsibilities }}
+                        </div>
+
+                    </section>
+                    {% endif %}
+
+                    <!-- REQUIREMENTS -->
+                    {% if job.requirements %}
+                    <section class="jd-section">
+
+                        <div class="jd-section-heading">
+                            <div class="jd-section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                                    <path d="m3 12 9 5 9-5"/>
+                                    <path d="m3 16 9 5 9-5"/>
+                                </svg>
+                            </div>
+
+                            <h2>Requirements</h2>
+                        </div>
+
+                        <div class="jd-section-body">
+                            {{ job.requirements }}
+                        </div>
+
+                    </section>
+                    {% endif %}
+
+                    <!-- SKILLS -->
+                    {% if job.skills %}
+                    <section class="jd-section">
+
+                        <div class="jd-section-heading">
+                            <div class="jd-section-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="m12 3 2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"/>
+                                    <path d="m19 14 1.5 3 2.5 1-2.5 1L19 22l-1.5-3-2.5-1 2.5-1 1.5-3Z"/>
+                                </svg>
+                            </div>
+
+                            <h2>Required Skills</h2>
+                        </div>
+
+                        <div class="jd-section-body">
+                            {{ job.skills }}
+                        </div>
+
+                    </section>
+                    {% endif %}
+
+                    <a class="jd-back" href="{% url 'main:careers' %}">
+                        ← Back to All Opportunities
+                    </a>
+
+                </main>
+
+                <!-- SIDEBAR -->
+                <aside class="jd-sidebar">
+
+                    <div class="jd-apply-card">
+
+                        <h3>Interested in This Role?</h3>
+
+                        <p>
+                            Take the next step in your career.
+                            Submit your application and let our
+                            recruitment team review your profile.
+                        </p>
+
+                        <a href="{% url 'main:apply_job' job.slug %}"
+                           class="jd-apply-button">
+                            Apply for This Job <span>↗</span>
+                        </a>
+
+                        <div class="jd-apply-note">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="2">
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                            Your application details are handled securely.
+                        </div>
+
+                    </div>
+
+                    {% if job.application_deadline %}
+                    <div class="jd-deadline">
+                        <small>Application Deadline</small>
+                        <strong>{{ job.application_deadline }}</strong>
+                    </div>
+                    {% endif %}
+
+                </aside>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

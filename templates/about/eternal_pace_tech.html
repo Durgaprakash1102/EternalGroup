@@ -1,0 +1,1868 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load company_sections %}
+{% block title %}About Eternalpace Technologies | IT Staffing & Technology Solutions{% endblock %}
+
+{% block meta_description %}
+Discover Eternalpace Technologies Private Limited, your IT staffing and recruitment partner for permanent, freelance and temporary placements, specialized technical recruitment and workforce support.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --ep-red: #C82E28;
+    --ep-red-dark: #A9211D;
+    --ep-red-light: #FCEDEA;
+    --ep-navy: #06192D;
+    --ep-navy-light: #102B46;
+    --ep-ivory: #F8F7F4;
+    --ep-white: #fff;
+    --ep-text: black;
+    --ep-muted: black;
+    --ep-border: #E8E8E8;
+    --ep-shadow: 0 20px 55px rgba(6,25,45,.09);
+    --ep-transition: .4s cubic-bezier(.22,.7,.2,1);
+}
+
+.ep-page,
+.ep-page * {
+    box-sizing: border-box;
+}
+
+.ep-page {
+    width: 100%;
+    overflow: clip;
+    background: white;
+    color: var(--ep-text);
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.ep-container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.ep-section {
+    padding: 76px 0;
+}
+
+.ep-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ep-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.ep-eyebrow::before {
+    content: "";
+    width: 29px;
+    height: 2px;
+    background: var(--ep-red);
+}
+
+.ep-heading {
+    color: var(--ep-navy);
+    font-size: clamp(34px,4.2vw,53px);
+    line-height: 1.13;
+    font-weight: 950;
+    letter-spacing: -1.7px;
+    margin: 0 0 23px;
+}
+
+.ep-heading span {
+    color: var(--ep-red);
+}
+
+.ep-text {
+    color: var(--ep-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 16px;
+}
+
+.ep-btn {
+    min-height: 53px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    color: white;
+    background: var(--ep-red);
+    border: 1px solid var(--ep-red);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: var(--ep-transition);
+}
+
+.ep-btn:hover {
+    background: var(--ep-red-dark);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(200,46,40,.22);
+}
+
+.ep-section-heading {
+    max-width: 780px;
+    margin-bottom: 34px;
+}
+
+/* BRAND MARK */
+
+.ep-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+}
+
+.ep-brand-symbol {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--ep-red);
+    color: white;
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 950;
+    letter-spacing: -2px;
+    box-shadow: 0 8px 22px rgba(200,46,40,.2);
+}
+
+.ep-brand-name {
+    color: var(--ep-navy);
+    font-size: 21px;
+    font-weight: 950;
+    letter-spacing: -.7px;
+}
+
+.ep-brand-name span {
+    color: var(--ep-red);
+}
+
+.ep-brand-caption {
+    display: block;
+    color: var(--ep-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+/* HERO */
+.ep-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid #f0eeee;
+}
+.ep-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -230px;
+    top: -280px;
+    border: 1px solid rgba(200,46,40,.10);
+    border-radius: 50%;
+    box-shadow: 0 0 0 55px rgba(200,46,40,.025), 0 0 0 110px rgba(200,46,40,.018);
+    pointer-events: none;
+}
+.ep-hero-inner {
+    width: min(1240px,92%);
+    margin: auto;
+    padding: 76px 0 82px;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+.ep-hero-content { max-width: 650px; animation: epHeroIn .8s ease both; }
+.ep-hero-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    background: #fff;
+    padding: 9px 14px 9px 9px;
+    border: 1px solid #f0e5e4;
+    border-radius: 8px;
+    margin-bottom: 27px;
+    box-shadow: 0 8px 24px rgba(6,25,45,.045);
+}
+.ep-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ep-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+.ep-hero-label::before { content:""; width:27px; height:2px; background:var(--ep-red); }
+.ep-hero h1 {
+    color: var(--ep-navy);
+    font-size: clamp(39px,4.8vw,64px);
+    font-weight: 950;
+    line-height: 1.1;
+    letter-spacing: -2.4px;
+    margin: 0 0 20px;
+}
+.ep-hero h1 span { display: block; color: var(--ep-red); }
+.ep-hero p {
+    max-width: 620px;
+    color: var(--ep-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+}
+.ep-hero-actions { display:flex; flex-wrap:wrap; gap:12px; }
+.ep-hero .ep-btn-outline {
+    color: var(--ep-navy);
+    background: #fff;
+    border-color: #d8dce1;
+}
+.ep-hero .ep-btn-outline:hover { color:#fff; background:var(--ep-navy); border-color:var(--ep-navy); }
+.ep-hero-trust { display:flex; flex-wrap:wrap; gap:18px; margin-top:25px; }
+.ep-hero-trust span { display:flex; align-items:center; gap:7px; color:var(--ep-muted); font-size:11px; font-weight:750; }
+.ep-hero-trust i {
+    width:18px; height:18px; display:grid; place-items:center;
+    border-radius:50%; background:var(--ep-red-light); color:var(--ep-red);
+    font-size:10px; font-style:normal; font-weight:900;
+}
+.ep-hero-art {
+    position:relative;
+    min-width:0;
+    padding:16px;
+    background:#fff;
+    border:1px solid #eee9e8;
+    border-radius:12px;
+    box-shadow:0 22px 60px rgba(6,25,45,.08);
+}
+.ep-hero-art-frame {
+    width:100%;
+    min-height:360px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+    background:#fff;
+    border-radius:8px;
+}
+.ep-hero-art-frame img {
+    display:block;
+    width:100%;
+    height:100%;
+    max-height:470px;
+    object-fit:contain;
+    object-position:center;
+    background:#fff;
+}
+.ep-hero-art-note {
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px 16px;
+    margin-top:12px;
+    border-radius:7px;
+    background:#fbf7f6;
+    border:1px solid #f2e7e5;
+}
+.ep-note-icon {
+    width:38px; height:38px; flex:0 0 38px; display:grid; place-items:center;
+    color:#fff; background:var(--ep-red); border-radius:9px; font-size:18px;
+}
+.ep-hero-art-note strong { display:block; color:var(--ep-navy); font-size:12px; font-weight:900; }
+.ep-hero-art-note small { display:block; color:var(--ep-muted); font-size:10px; margin-top:4px; }
+
+/* ABOUT */
+
+.ep-about {
+    padding: 78px 0;
+    background: white;
+}
+
+.ep-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.ep-about-image-wrap {
+    padding: 0 25px 25px 0;
+    position: relative;
+}
+
+.ep-about-image {
+    height: 475px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--ep-ivory);
+}
+
+.ep-about-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.ep-about-image-wrap:hover img {
+    transform: scale(1.06);
+}
+
+.ep-about-frame {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 55%;
+    border-right: 7px solid var(--ep-red);
+    border-bottom: 7px solid var(--ep-red);
+    pointer-events: none;
+}
+
+/* STAFFING */
+
+.ep-staffing {
+    background: var(--ep-ivory);
+}
+
+.ep-staffing-grid {
+    display: grid;
+    grid-template-columns: 1fr .85fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.ep-staffing-image {
+    min-height: 390px;
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--ep-navy);
+}
+
+.ep-staffing-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+.ep-check-list {
+    display: grid;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.ep-check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ep-check {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--ep-red);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.ep-check-item p {
+    color: var(--ep-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* SERVICES */
+
+.ep-services {
+    background: white;
+}
+
+.ep-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.ep-service-card {
+    min-height: 285px;
+    padding: 29px;
+    background: var(--ep-ivory);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: var(--ep-transition);
+}
+
+.ep-service-card:hover {
+    background: white;
+    border-color: rgba(200,46,40,.25);
+    transform: translateY(-7px);
+    box-shadow: var(--ep-shadow);
+}
+
+.ep-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    color: var(--ep-red);
+    background: var(--ep-red-light);
+    border-radius: 14px;
+    margin-bottom: 23px;
+    transition: var(--ep-transition);
+}
+
+.ep-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ep-service-card:hover .ep-icon {
+    background: var(--ep-red);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.ep-service-card h3 {
+    color: var(--ep-navy);
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.ep-service-card p {
+    color: var(--ep-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0 0 20px;
+}
+
+.ep-read-more {
+    color: var(--ep-red);
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.ep-read-more span {
+    display: inline-block;
+    margin-left: 7px;
+    transition: transform .3s ease;
+}
+
+.ep-read-more:hover span {
+    transform: translateX(5px);
+}
+
+/* WHY CHOOSE US */
+
+.ep-why {
+    background: var(--ep-navy);
+}
+
+.ep-why .ep-heading {
+    color: white;
+}
+
+.ep-why .ep-text {
+    color: rgba(255,255,255,.7);
+}
+
+.ep-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.ep-why-card {
+    min-height: 210px;
+    padding: 27px;
+    background: #ffffff;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    transition: var(--ep-transition);
+}
+
+.ep-why-card:hover {
+    transform: translateY(-7px);
+    background: #ffffff;
+    border-color: rgba(200,46,40,.35);
+    box-shadow: 0 20px 42px rgba(0,0,0,.2);
+}
+
+.ep-why-card .ep-icon {
+    background: var(--ep-red-light);
+    color: var(--ep-red);
+}
+
+.ep-why-card h3 {
+    color: var(--ep-navy);
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.ep-why-card p {
+    color: var(--ep-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* STATS */
+
+.ep-stats {
+    padding: 72px 0;
+    background: var(--ep-ivory);
+}
+
+.ep-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+}
+
+.ep-stat {
+    min-height: 155px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 18px;
+    background: #ffffff;
+    border: 1px solid var(--ep-border);
+    border-bottom: 4px solid var(--ep-red);
+    border-radius: 9px;
+    box-shadow: 0 10px 28px rgba(6,25,45,.06);
+    transition: var(--ep-transition);
+}
+
+.ep-stat:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(6,25,45,.11);
+}
+
+.ep-stat h3 {
+    color: var(--ep-red);
+    font-size: clamp(36px,4vw,50px);
+    font-weight: 950;
+    line-height: 1;
+    margin: 0 0 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.ep-stat p {
+    color: var(--ep-navy);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* INDUSTRIES */
+
+.ep-industries {
+    background: var(--ep-ivory);
+}
+
+.ep-industries-grid {
+    display: grid;
+    grid-template-columns: repeat(5,minmax(0,1fr));
+    gap: 14px;
+}
+
+.ep-industry {
+    min-height: 185px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--ep-border);
+    border-radius: 5px;
+    transition: var(--ep-transition);
+}
+
+.ep-industry:hover {
+    transform: translateY(-7px);
+    border-color: rgba(200,46,40,.35);
+    box-shadow: var(--ep-shadow);
+}
+
+.ep-industry .ep-icon {
+    margin-bottom: 17px;
+}
+
+.ep-industry h3 {
+    color: var(--ep-navy);
+    font-size: 14px;
+    font-weight: 900;
+    margin: 0;
+}
+
+/* VISION MISSION */
+
+.ep-purpose {
+    background: white;
+}
+
+.ep-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.ep-purpose-card {
+    min-height: 295px;
+    padding: 40px;
+    background: var(--ep-navy);
+    border-radius: 6px;
+    transition: var(--ep-transition);
+}
+
+.ep-purpose-card:nth-child(2) {
+    background: var(--ep-red);
+}
+
+.ep-purpose-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--ep-shadow);
+}
+
+.ep-purpose-card .ep-icon {
+    color: white;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.ep-purpose-card h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0 0 15px;
+}
+
+.ep-purpose-card p {
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* TEAM */
+
+.ep-team {
+    background: var(--ep-ivory);
+}
+
+.ep-team-box {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.ep-team-visual {
+    min-height: 340px;
+    background: var(--ep-navy);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.ep-team-visual img {
+    width: 100%;
+    height: 100%;
+    min-height: 340px;
+    object-fit: cover;
+    display: block;
+}
+
+.ep-team-points {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.ep-team-point {
+    padding: 15px;
+    background: white;
+    border-left: 3px solid var(--ep-red);
+    color: var(--ep-navy);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+/* TESTIMONIALS */
+
+.ep-testimonials {
+    background: white;
+}
+
+.ep-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.ep-testimonial {
+    padding: 30px;
+    background: var(--ep-ivory);
+    border: 1px solid var(--ep-border);
+    border-radius: 5px;
+    transition: var(--ep-transition);
+}
+
+.ep-testimonial:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--ep-shadow);
+}
+
+.ep-stars {
+    color: #E6A735;
+    letter-spacing: 3px;
+    font-size: 15px;
+    margin-bottom: 19px;
+}
+
+.ep-testimonial p {
+    color: var(--ep-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 23px;
+}
+
+.ep-testimonial strong {
+    display: block;
+    color: var(--ep-navy);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.ep-testimonial span {
+    display: block;
+    color: var(--ep-red);
+    font-size: 10px;
+    font-weight: 850;
+    margin-top: 6px;
+}
+
+/* CTA */
+
+.ep-cta {
+    padding: 85px 0;
+    background: var(--ep-navy);
+}
+
+.ep-cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.ep-cta .ep-heading {
+    color: white;
+}
+
+.ep-cta .ep-text {
+    max-width: 700px;
+    color: rgba(255,255,255,.72);
+}
+
+/* CONTACT */
+
+.ep-contact {
+    padding: 66px 0;
+    background: var(--ep-ivory);
+}
+
+.ep-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+}
+
+.ep-contact-info {
+    display: grid;
+    gap: 22px;
+}
+
+.ep-contact-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+}
+
+.ep-contact-item .ep-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ep-contact-item strong {
+    display: block;
+    color: var(--ep-navy);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.ep-contact-item span,
+.ep-contact-item a {
+    display: block;
+    color: var(--ep-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration: none;
+}
+
+.ep-contact-item a:hover {
+    color: var(--ep-red);
+}
+
+/* ANIMATIONS */
+
+@keyframes epHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes epRotate {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+.ep-page.motion-ready .ep-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .7s ease var(--delay,0ms),
+        transform .7s cubic-bezier(.2,.7,.2,1) var(--delay,0ms);
+}
+
+.ep-page.motion-ready .ep-reveal.ep-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px) {
+    .ep-about-grid,
+    .ep-staffing-grid,
+    .ep-team-box {
+        gap: 40px;
+    }
+
+    .ep-industries-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+
+    .ep-why-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+    .ep-section {
+        padding: 58px 0;
+    }
+
+    .ep-about-grid,
+    .ep-staffing-grid,
+    .ep-team-box,
+    .ep-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .ep-services-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ep-cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:560px) {
+    .ep-container {
+        width: 90%;
+    }
+
+    .ep-hero-inner {
+        padding: 58px 0;
+    }
+
+    .ep-hero h1 {
+        font-size: 43px;
+        letter-spacing: -1.5px;
+    }
+
+    .ep-hero p {
+        font-size: 13px;
+    }
+
+    .ep-hero-actions {
+        flex-direction: column;
+    }
+
+    .ep-hero-actions .ep-btn {
+        width: 100%;
+    }
+
+    .ep-about-image {
+        height: 300px;
+    }
+
+    .ep-staffing-image,
+    .ep-staffing-image img {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .ep-services-grid,
+    .ep-why-grid,
+    .ep-purpose-grid,
+    .ep-testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ep-service-card,
+    .ep-why-card {
+        min-height: 0;
+    }
+
+    .ep-stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 15px;
+    }
+
+
+    .ep-industries-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ep-purpose-card {
+        min-height: 0;
+        padding: 30px;
+    }
+
+    .ep-team-points {
+        grid-template-columns: 1fr;
+    }
+
+    .ep-cta .ep-btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ep-page *,
+    .ep-page *::before,
+    .ep-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ep-page.motion-ready .ep-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ETERNALPACE VISUAL REFINEMENTS */
+.ep-section-heading { margin-bottom: 34px; }
+.ep-service-card, .ep-why-card, .ep-industry, .ep-testimonial, .ep-purpose-card {
+    border-radius: 9px;
+}
+.ep-service-card {
+    background:#fff;
+    border:1px solid #ececec;
+    box-shadow:0 8px 25px rgba(6,25,45,.035);
+}
+.ep-service-card:hover {
+    border-color:rgba(200,46,40,.28);
+    box-shadow:0 18px 38px rgba(6,25,45,.09);
+}
+.ep-icon {
+    border:1px solid rgba(200,46,40,.09);
+    box-shadow:0 5px 14px rgba(200,46,40,.06);
+}
+.ep-why-card { border-radius:9px; }
+.ep-industry { box-shadow:0 5px 18px rgba(6,25,45,.025); }
+.ep-purpose-card { box-shadow:0 12px 30px rgba(6,25,45,.08); }
+.ep-team-visual, .ep-about-image, .ep-staffing-image { border-radius:9px; }
+.ep-contact-item {
+    padding:17px;
+    background:#fff;
+    border:1px solid #ececec;
+    border-radius:9px;
+    box-shadow:0 5px 18px rgba(6,25,45,.025);
+}
+.ep-contact-info { gap:13px; }
+.ep-btn { border-radius:6px; }
+.ep-page a { transition:var(--ep-transition); }
+
+@media(max-width:900px) {
+    .ep-hero-inner { grid-template-columns:1fr; gap:35px; padding:62px 0 68px; }
+    .ep-hero-content { max-width:760px; }
+    .ep-hero-art { max-width:760px; width:100%; margin:auto; }
+    .ep-hero-art-frame { min-height:280px; }
+}
+@media(max-width:560px) {
+    .ep-hero-inner { width:90%; padding:48px 0 54px; gap:25px; }
+    .ep-hero h1 { font-size:39px; letter-spacing:-1.6px; }
+    .ep-hero p { font-size:13px; }
+    .ep-hero-brand { margin-bottom:22px; }
+    .ep-hero-art { padding:9px; border-radius:9px; }
+    .ep-hero-art-frame { min-height:190px; }
+    .ep-hero-art-frame img { max-height:300px; }
+    .ep-hero-trust { gap:10px; flex-direction:column; }
+    .ep-hero-actions { flex-direction:column; }
+    .ep-hero-actions .ep-btn { width:100%; }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="ep-page">
+
+    <!-- 1. HERO -->
+    <section class="ep-hero">
+        <div class="ep-hero-inner">
+            <div class="ep-hero-content">
+                <div class="ep-hero-brand">
+                    <div class="ep-brand-symbol">EP</div>
+                    <div>
+                        <div class="ep-brand-name">Eternal<span>pace</span></div>
+                        <span class="ep-brand-caption">Technologies Private Limited</span>
+                    </div>
+                </div>
+                <span class="ep-hero-label">WELCOME TO ETERNALPACE TECHNOLOGIES</span>
+                <h1>Empowering Businesses <span>with Cutting-Edge IT Solutions.</span></h1>
+                <p>
+                    Streamlining Your IT Workforce: Expert staffing solutions for permanent,
+                    freelance, and temporary placements, including specialized technical
+                    recruitment and IT leadership. Comprehensive services from onboarding
+                    to compliance management, ensuring your business stays ahead.
+                </p>
+                <div class="ep-hero-actions">
+                    <a href="#ep-services" class="ep-btn">Explore Our Services <span>↗</span></a>
+                    <a href="#ep-contact" class="ep-btn ep-btn-outline">Contact Us <span>↗</span></a>
+                </div>
+                <div class="ep-hero-trust">
+                    <span><i>✓</i> Talent-focused solutions</span>
+                    <span><i>✓</i> End-to-end workforce support</span>
+                </div>
+            </div>
+            <div class="ep-hero-art ep-reveal">
+                <div class="ep-hero-art-frame">
+                    <img src="{% static 'images/eternalpace.png' %}"
+                         alt="Eternalpace Technologies IT staffing and technology solutions"
+                         fetchpriority="high">
+                </div>
+                <div class="ep-hero-art-note">
+                    <span class="ep-note-icon">✦</span>
+                    <span><strong>People. Technology. Progress.</strong><small>Building stronger teams for a smarter future.</small></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 2. ABOUT US -->
+    <section class="ep-about">
+        <div class="ep-container">
+
+            <div class="ep-about-grid">
+
+                <div class="ep-about-image-wrap ep-reveal">
+                    <div class="ep-about-image">
+                        <img
+                            src="{% static 'images/aboutdigi.png' %}"
+                            alt="Eternalpace Technologies"
+                            loading="lazy">
+                    </div>
+                    <div class="ep-about-frame"></div>
+                </div>
+
+                <div class="ep-reveal">
+                    <span class="ep-eyebrow">ABOUT US</span>
+
+                    <h2 class="ep-heading">
+                        Your Partner in
+                        <span>IT Staffing.</span>
+                    </h2>
+
+                    <p class="ep-text">
+                        Eternalpace Technologies Private Limited is a
+                        leading provider of comprehensive IT staffing
+                        solutions, dedicated to empowering businesses
+                        across various industries.
+                    </p>
+
+                    <p class="ep-text">
+                        With a strong commitment to quality and
+                        excellence, we connect organizations with
+                        top-tier IT talent, ensuring that your teams
+                        are equipped with the skills needed to thrive
+                        in today's competitive landscape.
+                    </p>
+
+                    <p class="ep-text">
+                        We are a leading provider of IT staffing
+                        solutions for the Healthcare, Finance, Retail,
+                        and Technology sectors. With a deep understanding
+                        of these industries' unique demands, we specialize
+                        in delivering top-tier talent that drives
+                        success and innovation.
+                    </p>
+
+                    <p class="ep-text">
+                        At Eternalpace Technologies Pvt Ltd, we pride
+                        ourselves on our commitment to excellence,
+                        integrity, and personalized service.
+                    </p>
+
+                    <a href="#ep-contact" class="ep-btn">
+                        Connect With Our Team <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 3. STAFFING SOLUTIONS -->
+    <section class="ep-section ep-staffing">
+        <div class="ep-container">
+
+            <div class="ep-staffing-grid">
+
+                <div class="ep-reveal">
+                    <span class="ep-eyebrow">OUR EXPERTISE</span>
+
+                    <h2 class="ep-heading">
+                        End-to-End IT Staffing
+                        <span>Services.</span>
+                    </h2>
+
+                    <p class="ep-text">
+                        At Eternalpace, we offer a wide range of IT
+                        staffing services tailored to meet the unique
+                        needs of our clients.
+                    </p>
+
+                    <p class="ep-text">
+                        From permanent placements to specialized
+                        technical recruitment, we focus on aligning
+                        the right talent with your business needs.
+                    </p>
+
+                    <div class="ep-check-list">
+
+                        <div class="ep-check-item">
+                            <span class="ep-check">✓</span>
+                            <p>Permanent staffing solutions.</p>
+                        </div>
+
+                        <div class="ep-check-item">
+                            <span class="ep-check">✓</span>
+                            <p>Freelance and temporary placements.</p>
+                        </div>
+
+                        <div class="ep-check-item">
+                            <span class="ep-check">✓</span>
+                            <p>Specialized technical recruitment.</p>
+                        </div>
+
+                        <div class="ep-check-item">
+                            <span class="ep-check">✓</span>
+                            <p>IT leadership recruitment.</p>
+                        </div>
+
+                        <div class="ep-check-item">
+                            <span class="ep-check">✓</span>
+                            <p>Employee onboarding and compliance support.</p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="ep-staffing-image ep-reveal">
+                    <img
+                        src="{% static 'images/expertise.png' %}"
+                        alt="IT staffing and recruitment solutions"
+                        loading="lazy">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. SERVICES -->
+    <section class="ep-section ep-services" id="ep-services">
+        <div class="ep-container">
+
+            <div class="ep-section-heading ep-reveal">
+                <span class="ep-eyebrow">OUR SERVICES</span>
+
+                <h2 class="ep-heading">
+                    Comprehensive IT Staffing
+                    <span>& Support Services.</span>
+                </h2>
+
+                <p class="ep-text">
+                    We provide end-to-end staffing and workforce
+                    support services to help businesses identify,
+                    recruit and manage the talent they need.
+                </p>
+            </div>
+
+            <div class="ep-services-grid">
+
+                <article class="ep-service-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M16 4a4 4 0 0 1 0 8"/>
+                            <path d="M19 14a5 5 0 0 1 3 5v2"/>
+                        </svg>
+                    </div>
+                    <h3>IT Staffing</h3>
+                    <p>
+                        At Eternalpace, we offer a wide range of IT
+                        staffing services tailored to meet the
+                        unique needs of our clients.
+                    </p>
+                    <a href="#ep-contact" class="ep-read-more">
+                        Read More <span>↗</span>
+                    </a>
+                </article>
+
+                <article class="ep-service-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20"/>
+                            <path d="M2 12h20"/>
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="m8 8 8 8"/>
+                        </svg>
+                    </div>
+                    <h3>Specialized Staffing</h3>
+                    <p>
+                        We specialize in targeted recruitment for
+                        technical positions, such as developers and
+                        engineers, and also focus on placing IT leaders,
+                        including CIOs and CTOs.
+                    </p>
+                    <a href="#ep-contact" class="ep-read-more">
+                        Read More <span>↗</span>
+                    </a>
+                </article>
+
+                <article class="ep-service-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Additional Service Support</h3>
+                    <p>
+                        We provide crucial support services, such as
+                        background checks, skills assessments,
+                        employee onboarding, payroll and compliance
+                        management, to guarantee a smooth staffing experience.
+                    </p>
+                    <a href="#ep-contact" class="ep-read-more">
+                        Read More <span>↗</span>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. WHY CHOOSE US -->
+    <section class="ep-section ep-why">
+        <div class="ep-container">
+
+            <div class="ep-section-heading ep-reveal">
+                <span class="ep-eyebrow">WHY CHOOSE US</span>
+
+                <h2 class="ep-heading">
+                    Your Trusted
+                    <span>IT Staffing Partner.</span>
+                </h2>
+
+                <p class="ep-text">
+                    At Eternalpace Technologies Pvt Ltd, we pride
+                    ourselves on being more than just a staffing
+                    provider—we are your strategic partner in
+                    workforce success.
+                </p>
+            </div>
+
+            <div class="ep-why-grid">
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Industry Expertise</h3>
+                    <p>
+                        Understanding the requirements of different
+                        industries and their IT workforce needs.
+                    </p>
+                </article>
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="18" rx="3"/>
+                            <path d="m7 12 3 3 7-7"/>
+                        </svg>
+                    </div>
+                    <h3>Comprehensive Solutions</h3>
+                    <p>
+                        Staffing and workforce support solutions
+                        covering recruitment and employee management.
+                    </p>
+                </article>
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Quality Background Check</h3>
+                    <p>
+                        Background checks and skills assessments
+                        as part of the staffing support process.
+                    </p>
+                </article>
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="8" r="4"/>
+                            <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                        </svg>
+                    </div>
+                    <h3>Personalized Service</h3>
+                    <p>
+                        Staffing solutions aligned with individual
+                        client requirements and business goals.
+                    </p>
+                </article>
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>24/7 Support Service</h3>
+                    <p>
+                        Support-focused service to help address
+                        staffing and workforce requirements.
+                    </p>
+                </article>
+
+                <article class="ep-why-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8M8 12h8M8 16h5"/>
+                        </svg>
+                    </div>
+                    <h3>End-to-End Solutions</h3>
+                    <p>
+                        Support from sourcing and recruitment
+                        through onboarding and compliance management.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. STATISTICS -->
+    <section class="ep-stats">
+        <div class="ep-container">
+
+            <div class="ep-stats-grid">
+
+                <div class="ep-stat ep-reveal">
+                    <h3 class="ep-counter" data-target="986" data-suffix="+">0</h3>
+                    <p>Finished Projects</p>
+                </div>
+
+                <div class="ep-stat ep-reveal">
+                    <h3 class="ep-counter" data-target="896" data-suffix="+">0</h3>
+                    <p>Happy Clients</p>
+                </div>
+
+                <div class="ep-stat ep-reveal">
+                    <h3 class="ep-counter" data-target="396" data-suffix="+">0</h3>
+                    <p>Skilled Experts</p>
+                </div>
+
+                <div class="ep-stat ep-reveal">
+                    <h3 class="ep-counter" data-target="496" data-suffix="+">0</h3>
+                    <p>Honorable Awards</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. INDUSTRIES -->
+    <section class="ep-section ep-industries">
+        <div class="ep-container">
+
+            <div class="ep-section-heading ep-reveal">
+                <span class="ep-eyebrow">INDUSTRIES WE SERVE</span>
+
+                <h2 class="ep-heading">
+                    Talent Solutions Across
+                    <span>Multiple Industries.</span>
+                </h2>
+
+                <p class="ep-text">
+                    We provide IT staffing solutions for businesses
+                    across sectors with different operational and
+                    technical requirements.
+                </p>
+            </div>
+
+            <div class="ep-industries-grid">
+
+                <article class="ep-industry ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="18" height="14" rx="2"/>
+                            <path d="M8 21h8M12 17v4"/>
+                        </svg>
+                    </div>
+                    <h3>Technology</h3>
+                </article>
+
+                <article class="ep-industry ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 10h2M9 14h2M14 10h2M14 14h2"/>
+                        </svg>
+                    </div>
+                    <h3>Construction</h3>
+                </article>
+
+                <article class="ep-industry ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3h18v18H3z"/>
+                            <path d="M3 9h18M9 3v18"/>
+                        </svg>
+                    </div>
+                    <h3>E-Commerce</h3>
+                </article>
+
+                <article class="ep-industry ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="M12 7v10M7 12h10"/>
+                        </svg>
+                    </div>
+                    <h3>Healthcare</h3>
+                </article>
+
+                <article class="ep-industry ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="5" width="18" height="14" rx="2"/>
+                            <path d="M3 10h18M8 15h3"/>
+                        </svg>
+                    </div>
+                    <h3>Finance & Banking</h3>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8. VISION AND MISSION -->
+    <section class="ep-section ep-purpose">
+        <div class="ep-container">
+
+            <div class="ep-section-heading ep-reveal">
+                <span class="ep-eyebrow">OUR PURPOSE</span>
+
+                <h2 class="ep-heading">
+                    Our Vision & <span>Our Mission.</span>
+                </h2>
+            </div>
+
+            <div class="ep-purpose-grid">
+
+                <article class="ep-purpose-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        Our vision is to be a trusted partner in digital
+                        transformation, delivering innovative technology
+                        services that empower businesses to thrive in an
+                        ever-evolving digital landscape. We aim to lead
+                        the way in IT staffing and consulting, helping
+                        our clients achieve excellence through
+                        cutting-edge solutions.
+                    </p>
+                </article>
+
+                <article class="ep-purpose-card ep-reveal">
+                    <div class="ep-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                            <path d="m3 16 9 5 9-5"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        At Eternalpace Technologies Private Limited,
+                        our mission is to provide clients with tailored
+                        IT solutions that drive success. We focus on
+                        aligning the right talent with your business
+                        needs, ensuring that each placement supports
+                        your strategic goals and fosters long-term growth.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9. TEAM AND LEADERSHIP -->
+    <section class="ep-section ep-team">
+        <div class="ep-container">
+
+            <div class="ep-team-box">
+
+                <div class="ep-team-visual ep-reveal">
+                    <img
+                        src="{% static 'images/team.png' %}"
+                        alt="Eternalpace Technologies team"
+                        loading="lazy">
+                </div>
+
+                <div class="ep-reveal">
+                    <span class="ep-eyebrow">TEAM & LEADERSHIP</span>
+
+                    <h2 class="ep-heading">
+                        Driven by Expertise.
+                        <span>Focused on Your Success.</span>
+                    </h2>
+
+                    <p class="ep-text">
+                        Our team of experts brings extensive experience
+                        in IT staffing, consulting, and data services.
+                        Led by seasoned professionals, our leadership
+                        combines deep industry knowledge with a passion
+                        for innovation, ensuring that our clients receive
+                        the best solutions and guidance at every step.
+                    </p>
+
+                    <p class="ep-text">
+                        From sourcing top talent to managing complex
+                        IT projects, we are committed to driving
+                        success for your business.
+                    </p>
+
+                    <div class="ep-team-points">
+                        <div class="ep-team-point">IT Staffing Expertise</div>
+                        <div class="ep-team-point">Industry Knowledge</div>
+                        <div class="ep-team-point">Talent Acquisition</div>
+                        <div class="ep-team-point">Client-Focused Service</div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    {% show_clients "eternalpace" %}
+
+{% show_testimonials "eternalpace" %}
+
+    
+    <!-- 12. CONTACT DETAILS -->
+    <section class="ep-section ep-contact" id="ep-contact">
+        <div class="ep-container">
+
+            <div class="ep-contact-grid">
+
+                <div class="ep-reveal">
+                    <span class="ep-eyebrow">GET IN TOUCH</span>
+
+                    <h2 class="ep-heading">
+                        Let's Build Your
+                        <span>Future Workforce.</span>
+                    </h2>
+
+                    <p class="ep-text">
+                        Have staffing requirements or want to
+                        understand how our recruitment and
+                        workforce solutions can help your business?
+                        Contact us today.
+                    </p>
+
+                    <a href="mailto:info@eternalpacetech.com" class="ep-btn">
+                        Email Us <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="ep-contact-info ep-reveal">
+
+                    <div class="ep-contact-item">
+                        <div class="ep-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Company</strong>
+                            <span>Eternalpace Technologies Private Limited</span>
+                        </div>
+                    </div>
+
+                    <div class="ep-contact-item">
+                        <div class="ep-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                                19.8 19.8 0 0 1-8.6-3.1
+                                19.4 19.4 0 0 1-6-6
+                                19.8 19.8 0 0 1-3.1-8.6
+                                A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Call Us On</strong>
+                            <a href="tel:+914029314545">040 29314545</a>
+                            <a href="tel:+919075423456">+91-9075423456</a>
+                        </div>
+                    </div>
+
+                    <div class="ep-contact-item">
+                        <div class="ep-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-10 6L2 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Quick Mail Us</strong>
+                            <a href="mailto:info@eternalpacetech.com">
+                                info@eternalpacetech.com
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".ep-page");
+
+    if (!page) return;
+
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduceMotion) {
+        page.querySelectorAll(".ep-counter").forEach(function (counter) {
+            const target = Number(counter.dataset.target || 0);
+            const suffix = counter.dataset.suffix || "";
+            counter.textContent = target.toLocaleString() + suffix;
+        });
+        return;
+    }
+
+    const elements = page.querySelectorAll(".ep-reveal");
+
+    page.classList.add("motion-ready");
+
+    elements.forEach(function (element, index) {
+        element.style.setProperty(
+            "--delay",
+            (index % 4) * 80 + "ms"
+        );
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(function (element) {
+            element.classList.add("ep-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries, observerInstance) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("ep-visible");
+                    observerInstance.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    elements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+    /* Count-up animation for the statistics cards */
+    const counters = page.querySelectorAll(".ep-counter");
+    let countersStarted = false;
+
+    function animateCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+
+        counters.forEach(function (counter) {
+            const target = Number(counter.dataset.target || 0);
+            const suffix = counter.dataset.suffix || "";
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const progress = Math.min((currentTime - startTime) / duration, 1);
+                const easedProgress = 1 - Math.pow(1 - progress, 4);
+                const currentValue = Math.floor(target * easedProgress);
+
+                counter.textContent = currentValue.toLocaleString() + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    counter.textContent = target.toLocaleString() + suffix;
+                }
+            }
+
+            requestAnimationFrame(updateCounter);
+        });
+    }
+
+    const statsSection = page.querySelector(".ep-stats");
+
+    if (statsSection && "IntersectionObserver" in window) {
+        const statsObserver = new IntersectionObserver(function (entries, observerInstance) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    animateCounters();
+                    observerInstance.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.25 });
+
+        statsObserver.observe(statsSection);
+    } else if (statsSection) {
+        animateCounters();
+    }
+
+});
+</script>
+{% endblock %}

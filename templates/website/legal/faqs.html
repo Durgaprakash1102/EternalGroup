@@ -1,0 +1,599 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Frequently Asked Questions | Eternal Group{% endblock %}
+{% block meta_description %}Find answers to common questions about Eternal Group, Eternal Digi, Eternal Pace Tech and Eternal Homes Infra & Realty.{% endblock %}
+
+{% block content %}
+<style>
+/* ================= FAQ PAGE ================= */
+.faq-page {
+    background: #f7f8fa;
+    padding: 65px 20px 85px;
+    color: #526174;
+}
+
+.faq-container {
+    max-width: 1150px;
+    margin: auto;
+}
+
+/* HERO */
+.faq-hero {
+    position: relative;
+    overflow: hidden;
+    background: #06192d;
+    padding: 65px 30px;
+    border-radius: 14px;
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.faq-hero::before,
+.faq-hero::after {
+    content: "";
+    position: absolute;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.faq-hero::before {
+    width: 300px;
+    height: 300px;
+    top: -170px;
+    left: -90px;
+}
+
+.faq-hero::after {
+    width: 350px;
+    height: 350px;
+    bottom: -230px;
+    right: -100px;
+}
+
+.faq-eyebrow {
+    display: inline-block;
+    color: #f16a63;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    margin-bottom: 13px;
+}
+
+.faq-hero h1 {
+    color: #fff;
+    font-size: clamp(32px, 5vw, 46px);
+    font-weight: 800;
+    margin: 0 0 14px;
+}
+
+.faq-hero p {
+    max-width: 680px;
+    margin: auto;
+    color: #c1ccd8;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* BREADCRUMB */
+.faq-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 12px;
+    color: #8a96a5;
+    margin-bottom: 30px;
+}
+
+.faq-breadcrumb a {
+    color: #c82e28;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* MAIN LAYOUT */
+.faq-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+}
+
+/* SIDEBAR */
+.faq-sidebar {
+    background: #fff;
+    border: 1px solid #e8ecf1;
+    border-radius: 12px;
+    padding: 23px 18px;
+    position: sticky;
+    top: 25px;
+}
+
+.faq-sidebar h3 {
+    color: #06192d;
+    font-size: 15px;
+    font-weight: 800;
+    margin: 0 0 16px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #c82e28;
+}
+
+.faq-sidebar a {
+    display: block;
+    padding: 11px 12px;
+    color: #68758a;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    border-radius: 6px;
+    margin-bottom: 4px;
+    transition: .25s ease;
+}
+
+.faq-sidebar a:hover,
+.faq-sidebar a.active {
+    color: #c82e28;
+    background: #fff3f2;
+}
+
+/* FAQ CONTENT */
+.faq-content {
+    min-width: 0;
+}
+
+.faq-intro {
+    background: #fff;
+    border: 1px solid #e8ecf1;
+    border-radius: 12px;
+    padding: 25px 27px;
+    margin-bottom: 25px;
+}
+
+.faq-intro h2 {
+    color: #06192d;
+    font-size: 21px;
+    font-weight: 800;
+    margin: 0 0 9px;
+}
+
+.faq-intro p {
+    color: #68758a;
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* SECTION */
+.faq-section {
+    background: #fff;
+    border: 1px solid #e8ecf1;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 20px;
+    scroll-margin-top: 25px;
+}
+
+.faq-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 18px;
+    margin-bottom: 18px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.faq-section-number {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff1f0;
+    color: #c82e28;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.faq-section-heading h2 {
+    color: #06192d;
+    font-size: 18px;
+    font-weight: 800;
+    margin: 0;
+}
+
+/* ACCORDION */
+.faq-item {
+    border: 1px solid #e8ecf1;
+    border-radius: 8px;
+    margin-bottom: 11px;
+    background: #fff;
+    overflow: hidden;
+    transition: border-color .25s ease, box-shadow .25s ease;
+}
+
+.faq-item:last-child {
+    margin-bottom: 0;
+}
+
+.faq-item[open] {
+    border-color: #e9b4b1;
+    box-shadow: 0 5px 18px rgba(6,25,45,.045);
+}
+
+.faq-item summary {
+    position: relative;
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    padding: 17px 19px;
+    color: #172b43;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.6;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    width: 25px;
+    height: 25px;
+    flex-shrink: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #fff1f0;
+    color: #c82e28;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: 500;
+    transition: .25s ease;
+}
+
+.faq-item[open] summary::after {
+    content: "−";
+    background: #c82e28;
+    color: #fff;
+}
+
+.faq-item summary:hover {
+    color: #c82e28;
+}
+
+.faq-answer {
+    padding: 0 19px 19px;
+}
+
+.faq-answer p {
+    border-top: 1px solid #f0f2f5;
+    padding-top: 14px;
+    margin: 0;
+    color: #68758a;
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+/* CONTACT */
+.faq-contact {
+    position: relative;
+    overflow: hidden;
+    background: #06192d;
+    border-radius: 12px;
+    padding: 35px 30px;
+    margin-top: 28px;
+    text-align: center;
+}
+
+.faq-contact::after {
+    content: "EG";
+    position: absolute;
+    right: 20px;
+    bottom: -38px;
+    color: rgba(255,255,255,.035);
+    font-size: 125px;
+    font-weight: 900;
+    pointer-events: none;
+}
+
+.faq-contact h2 {
+    color: #fff;
+    font-size: 23px;
+    font-weight: 800;
+    margin: 0 0 10px;
+}
+
+.faq-contact p {
+    color: #bdc9d6;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.faq-contact a {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 22px;
+    background: #c82e28;
+    color: #fff;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .25s ease;
+}
+
+.faq-contact a:hover {
+    background: #a9211d;
+    transform: translateY(-2px);
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .faq-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .faq-sidebar {
+        position: static;
+    }
+
+    .faq-sidebar-links {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 3px 8px;
+    }
+}
+
+@media(max-width: 600px) {
+    .faq-page {
+        padding: 40px 14px 60px;
+    }
+
+    .faq-hero {
+        padding: 45px 18px;
+        margin-bottom: 30px;
+    }
+
+    .faq-section {
+        padding: 19px 15px;
+    }
+
+    .faq-section-heading h2 {
+        font-size: 16px;
+    }
+
+    .faq-item summary {
+        padding: 15px;
+        font-size: 12px;
+    }
+
+    .faq-answer {
+        padding: 0 15px 15px;
+    }
+
+    .faq-intro {
+        padding: 20px;
+    }
+
+    .faq-contact {
+        padding: 30px 18px;
+    }
+
+    .faq-sidebar-links {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+
+<section class="faq-page">
+<div class="faq-container">
+
+    <!-- HERO -->
+    <header class="faq-hero">
+        <span class="faq-eyebrow">ETERNAL GROUP · SUPPORT</span>
+        <h1>Frequently Asked Questions</h1>
+        <p>
+            Everything you need to know about Eternal Group, our businesses,
+            services, opportunities and general enquiries.
+        </p>
+    </header>
+
+    <!-- BREADCRUMB -->
+    <div class="faq-breadcrumb">
+        <a href="{% url 'main:home' %}">Home</a>
+        <span>/</span>
+        <span>Frequently Asked Questions</span>
+    </div>
+
+    <div class="faq-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="faq-sidebar">
+            <h3>FAQ Categories</h3>
+            <div class="faq-sidebar-links">
+                <a href="#about-group" class="active">About Eternal Group</a>
+                <a href="#eternal-digi">Eternal Digi</a>
+                <a href="#eternal-pace">Eternal Pace Tech</a>
+                <a href="#eternal-infra">Eternal Homes Infra & Realty</a>
+                <a href="#general-support">Website & General Support</a>
+            </div>
+        </aside>
+
+        <!-- FAQ CONTENT -->
+        <main class="faq-content">
+
+            <div class="faq-intro">
+                <h2>How Can We Help You?</h2>
+                <p>
+                    Browse the categories below to find answers to frequently
+                    asked questions. If you cannot find the information you
+                    need, our team will be happy to assist you.
+                </p>
+            </div>
+
+            <!-- ABOUT GROUP -->
+            <section class="faq-section" id="about-group">
+                <div class="faq-section-heading">
+                    <div class="faq-section-number">01</div>
+                    <h2>About Eternal Group</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>What is Eternal Group?</summary>
+                    <div class="faq-answer">
+                        <p>Eternal Group is a group of businesses operating across digital marketing, technology and IT staffing, and real estate and infrastructure services.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Which companies are part of Eternal Group?</summary>
+                    <div class="faq-answer">
+                        <p>The group includes Eternal Digi, Eternal Pace Tech and Eternal Homes Infra & Realty.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I contact Eternal Group?</summary>
+                    <div class="faq-answer">
+                        <p>You can contact us through the Contact Us page. Select the relevant business and provide your enquiry details.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ETERNAL DIGI -->
+            <section class="faq-section" id="eternal-digi">
+                <div class="faq-section-heading">
+                    <div class="faq-section-number">02</div>
+                    <h2>Eternal Digi</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>What services does Eternal Digi provide?</summary>
+                    <div class="faq-answer">
+                        <p>Eternal Digi provides digital marketing, website design and development, graphic design, social media marketing, SEO and other digital promotional services.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can Eternal Digi help promote my business online?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. You can contact the team to discuss your business, marketing goals, target audience and the services suitable for your requirements.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can I request a custom website?</summary>
+                    <div class="faq-answer">
+                        <p>You can submit a website development enquiry with your preferred features, design requirements and business objectives.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ETERNAL PACE -->
+            <section class="faq-section" id="eternal-pace">
+                <div class="faq-section-heading">
+                    <div class="faq-section-number">03</div>
+                    <h2>Eternal Pace Tech</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>What services does Eternal Pace Tech provide?</summary>
+                    <div class="faq-answer">
+                        <p>Eternal Pace Tech focuses on IT staffing, recruitment, permanent and contract placement, technical talent acquisition and related workforce services.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I apply for job opportunities?</summary>
+                    <div class="faq-answer">
+                        <p>Visit the Careers section, review available openings and submit your application with the requested information and resume.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Can companies request staffing support?</summary>
+                    <div class="faq-answer">
+                        <p>Yes. Businesses can submit staffing enquiries with role descriptions, required skills, experience levels and hiring requirements.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- ETERNAL INFRA -->
+            <section class="faq-section" id="eternal-infra">
+                <div class="faq-section-heading">
+                    <div class="faq-section-number">04</div>
+                    <h2>Eternal Homes Infra & Realty</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>What services does Eternal Infra provide?</summary>
+                    <div class="faq-answer">
+                        <p>Eternal Homes Infra & Realty provides real estate, property-related and infrastructure services. Contact the team for current offerings and availability.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I enquire about a property?</summary>
+                    <div class="faq-answer">
+                        <p>Submit a property enquiry through the website with your contact information and the property details you are interested in.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- GENERAL SUPPORT -->
+            <section class="faq-section" id="general-support">
+                <div class="faq-section-heading">
+                    <div class="faq-section-number">05</div>
+                    <h2>Website & General Support</h2>
+                </div>
+
+                <details class="faq-item">
+                    <summary>How is my personal information handled?</summary>
+                    <div class="faq-answer">
+                        <p>Personal information is handled in accordance with our Privacy Policy. Please review that page for details about information collection and usage.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>How can I report a website issue?</summary>
+                    <div class="faq-answer">
+                        <p>Contact us through the official contact details available on our website and describe the issue.</p>
+                    </div>
+                </details>
+
+                <details class="faq-item">
+                    <summary>Where can I find your website policies?</summary>
+                    <div class="faq-answer">
+                        <p>You can access our Privacy Policy, Terms and Conditions, Cookie Policy, Disclaimer and other policy pages through the website footer.</p>
+                    </div>
+                </details>
+            </section>
+
+            <!-- CONTACT -->
+            <div class="faq-contact">
+                <h2>Still Have Questions?</h2>
+                <p>
+                    Couldn't find the answer you were looking for?
+                    Get in touch with our team and we'll be happy to assist.
+                </p>
+                <a href="{% url 'main:contact' %}">
+                    Contact Our Team <span>↗</span>
+                </a>
+            </div>
+
+        </main>
+    </div>
+</div>
+</section>
+{% endblock %}

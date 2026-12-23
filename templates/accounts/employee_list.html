@@ -1,0 +1,180 @@
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}Employees | Eternal Group{% endblock %}
+
+{% block page_title %}Employee Management{% endblock %}
+
+{% block content %}
+
+<div class="page-heading">
+
+    <h2>Employees</h2>
+
+    <p>
+        Create employee accounts and manage employee information.
+    </p>
+
+</div>
+
+
+<div class="admin-card">
+
+    <div style="
+        display:flex;
+        justify-content:space-between;
+        align-items:center;
+        flex-wrap:wrap;
+        gap:15px;
+        margin-bottom:20px;
+    ">
+
+        <form method="GET" class="search-form">
+
+            <input
+                type="text"
+                name="search"
+                value="{{ search }}"
+                placeholder="Search employee..."
+            >
+
+            <button class="admin-button" type="submit">
+                <i class="fas fa-search"></i>
+                Search
+            </button>
+
+        </form>
+
+        <a href="{% url 'accounts:employee_create' %}"
+           class="admin-button">
+
+            <i class="fas fa-plus"></i>
+            Add Employee
+
+        </a>
+
+    </div>
+
+
+    <div class="table-wrapper">
+
+        <table class="admin-table">
+
+            <thead>
+
+                <tr>
+                    <th>Employee</th>
+                    <th>Email</th>
+                    <th>Designation</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+
+            </thead>
+
+            <tbody>
+
+                {% for employee in employees %}
+
+                <tr>
+
+                    <td>
+
+                        <strong>
+                            {{ employee.user.get_full_name|default:employee.user.username }}
+                        </strong>
+
+                        <br>
+
+                        <small style="color:var(--muted)">
+                            {{ employee.employee_id|default:"ID not assigned" }}
+                        </small>
+
+                    </td>
+
+                    <td>
+                        {{ employee.user.email }}
+                    </td>
+
+                    <td>
+                        {{ employee.designation|default:"-" }}
+                    </td>
+
+                    <td>
+
+                        {% if employee.user.is_active %}
+
+                            <span class="status-active">
+                                Active
+                            </span>
+
+                        {% else %}
+
+                            <span class="status-inactive">
+                                Inactive
+                            </span>
+
+                        {% endif %}
+
+                    </td>
+
+                    <td>
+
+                        <div style="display:flex;gap:8px;align-items:center;">
+
+                            <a href="{% url 'accounts:employee_edit' employee.pk %}"
+                               class="admin-button light"
+                               title="Edit">
+
+                                <i class="fas fa-edit"></i>
+
+                            </a>
+
+                            <form method="POST"
+                                  action="{% url 'accounts:employee_toggle_status' employee.pk %}">
+
+                                {% csrf_token %}
+
+                                <button type="submit"
+                                        class="admin-button light"
+                                        title="Activate/Deactivate">
+
+                                    {% if employee.user.is_active %}
+                                        <i class="fas fa-user-slash"></i>
+                                    {% else %}
+                                        <i class="fas fa-user-check"></i>
+                                    {% endif %}
+
+                                </button>
+
+                            </form>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% empty %}
+
+                <tr>
+
+                    <td colspan="5"
+                        style="text-align:center;padding:35px;color:var(--muted);">
+
+                        No employees found.
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

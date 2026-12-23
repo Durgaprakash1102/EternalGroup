@@ -1,0 +1,606 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ service.seo_title|default:service.title }} | {{ service.company.name }}{% endblock %}
+
+{% block meta_description %}{{ service.seo_description|default:service.short_description }}{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --navy: #071b31;
+    --navy-2: #0f2a45;
+    --red: #a9211d;
+    --red-soft: #fceeed;
+    --text: #172b42;
+    --muted: #6b7c93;
+    --border: #e6ebf1;
+    --shadow: 0 18px 45px rgba(7, 27, 49, 0.08);
+    --radius: 16px;
+    --ease: 0.3s cubic-bezier(0.22, 0.7, 0.2, 1);
+}
+
+.service-detail {
+    color: var(--text);
+    font-family: "DM Sans", "Open Sans", Arial, sans-serif;
+    background: #fff;
+    overflow: hidden;
+}
+
+/* ========== HERO ========== */
+.service-hero {
+    background: linear-gradient(135deg, #071b31 0%, #0f2a45 50%, #183b59 100%);
+    color: #fff;
+    padding: 100px 20px 90px;
+    position: relative;
+    overflow: hidden;
+}
+
+.service-hero::before {
+    content: "";
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    top: -180px;
+    right: -100px;
+    pointer-events: none;
+}
+
+.service-hero::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 50%;
+    bottom: -140px;
+    left: -80px;
+    pointer-events: none;
+}
+
+.service-hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+}
+
+.service-hero-top {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+
+.service-hero-logo {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    background: #fff;
+    border-radius: 12px;
+    padding: 6px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+
+.service-hero small {
+    color: #e9b9a5;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-weight: 800;
+    font-size: 12px;
+}
+
+.service-hero h1 {
+    font-size: clamp(34px, 5vw, 54px);
+    font-weight: 900;
+    max-width: 900px;
+    margin: 0 0 18px;
+    line-height: 1.15;
+    letter-spacing: -0.7px;
+}
+
+.service-hero p {
+    max-width: 720px;
+    color: rgba(213, 223, 235, 0.92);
+    font-size: 16px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* ========== CONTENT ========== */
+.service-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 70px 20px 90px;
+}
+
+.detail-section {
+    margin-bottom: 70px;
+}
+
+.detail-section h2 {
+    font-size: clamp(26px, 3.5vw, 36px);
+    font-weight: 900;
+    margin: 0 0 16px;
+    color: var(--navy);
+    letter-spacing: -0.4px;
+}
+
+.detail-section h3 {
+    font-size: 20px;
+    font-weight: 800;
+    margin: 0 0 12px;
+    color: var(--navy);
+}
+
+.detail-section p {
+    color: var(--muted);
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 0 0 12px;
+}
+
+/* Full width image */
+.detail-image {
+    width: 100%;
+    max-height: 460px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    margin-top: 24px;
+    display: block;
+}
+
+/* Image + Text layout */
+.detail-image-text {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.detail-image-text img {
+    width: 100%;
+    height: 360px;
+    object-fit: cover;
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+}
+
+/* Cards grid */
+.detail-cards {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+    margin-top: 28px;
+}
+
+.detail-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    transition: var(--ease);
+    display: flex;
+    flex-direction: column;
+}
+
+.detail-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow);
+    border-color: rgba(169, 33, 29, 0.18);
+}
+
+.detail-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.detail-card h3 {
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.detail-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+.detail-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--red-soft);
+    color: var(--red);
+    font-size: 22px;
+    border-radius: 12px;
+    margin-bottom: 16px;
+}
+
+/* List style (features / benefits / process) */
+.detail-list {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.detail-list-item {
+    padding: 22px 24px;
+    background: #f7f9fc;
+    border-left: 4px solid var(--red);
+    border-radius: 10px;
+    transition: var(--ease);
+}
+
+.detail-list-item:hover {
+    background: #f0f4f9;
+}
+
+.detail-list-item strong {
+    display: block;
+    color: var(--navy);
+    font-size: 16px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.detail-list-item p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* CTA */
+.detail-cta {
+    background: linear-gradient(135deg, #071b31 0%, #0f2a45 100%);
+    color: #fff;
+    border-radius: 20px;
+    padding: 56px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.detail-cta h2 {
+    color: #fff;
+    font-size: clamp(26px, 3.5vw, 34px);
+    margin-bottom: 12px;
+}
+
+.detail-cta h3 {
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+}
+
+.detail-cta p {
+    color: rgba(213, 223, 235, 0.9);
+    max-width: 600px;
+    margin: 0 auto 8px;
+}
+
+.detail-cta a {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 22px;
+    background: var(--red);
+    color: #fff;
+    text-decoration: none;
+    padding: 14px 28px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: 14px;
+    transition: var(--ease);
+}
+
+.detail-cta a:hover {
+    background: #8e1b18;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 25px rgba(169, 33, 29, 0.3);
+}
+
+/* Sub-services & Related */
+.detail-subservices,
+.detail-related {
+    margin: 70px 0 0;
+}
+
+.detail-subservices h2,
+.detail-related h2 {
+    font-size: clamp(24px, 3vw, 30px);
+    font-weight: 900;
+    color: var(--navy);
+    margin: 0 0 28px;
+}
+
+.detail-subservice-grid,
+.detail-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.detail-subservice,
+.detail-related-card {
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    background: #fff;
+    transition: var(--ease);
+}
+
+.detail-subservice:hover,
+.detail-related-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+    border-color: rgba(169, 33, 29, 0.18);
+}
+
+.detail-subservice h3,
+.detail-related-card h3 {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--navy);
+    margin: 0 0 10px;
+}
+
+.detail-subservice p,
+.detail-related-card p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0 0 16px;
+}
+
+.detail-subservice a,
+.detail-related-card a {
+    color: var(--red);
+    font-weight: 800;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    transition: gap 0.25s ease;
+}
+
+.detail-subservice a:hover,
+.detail-related-card a:hover {
+    gap: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .detail-cards,
+    .detail-subservice-grid,
+    .detail-related-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .detail-image-text {
+        gap: 32px;
+    }
+}
+
+@media (max-width: 600px) {
+    .service-hero {
+        padding: 75px 18px 70px;
+    }
+
+    .service-container {
+        padding: 50px 16px 70px;
+    }
+
+    .detail-image-text {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-image-text img {
+        height: 260px;
+    }
+
+    .detail-cards,
+    .detail-list,
+    .detail-subservice-grid,
+    .detail-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-cta {
+        padding: 40px 24px;
+    }
+
+    .detail-section {
+        margin-bottom: 55px;
+    }
+}
+</style>
+
+<main class="service-detail">
+
+    <!-- HERO -->
+    <section class="service-hero">
+        <div class="service-hero-inner">
+
+            <div class="service-hero-top">
+                {% if service.company.logo %}
+                    <img 
+                        src="{{ service.company.logo.url }}" 
+                        alt="{{ service.company.name }} logo" 
+                        class="service-hero-logo"
+                    >
+                {% endif %}
+                <small>
+                    {{ service.company.name }}  /  {{ service.category.title }}
+                </small>
+            </div>
+
+            <h1>{{ service.title }}</h1>
+
+            <p>
+                {{ service.short_description|default:service.description|striptags }}
+            </p>
+        </div>
+    </section>
+
+    <div class="service-container">
+
+        {% if service.description %}
+            <section class="detail-section">
+                <h2>About {{ service.title }}</h2>
+                <p>{{ service.description|linebreaks }}</p>
+            </section>
+        {% endif %}
+
+
+        {% for section in sections %}
+
+            {% if section.section_type == "cta" %}
+
+                <section class="detail-section detail-cta">
+                    <h2>{{ section.heading }}</h2>
+
+                    {% if section.subheading %}
+                        <h3>{{ section.subheading }}</h3>
+                    {% endif %}
+
+                    <p>{{ section.content|linebreaks }}</p>
+
+                    <a href="/contact/">Get in Touch →</a>
+                </section>
+
+
+            {% elif section.section_type == "image_text" %}
+
+                <section class="detail-section detail-image-text">
+                    <div>
+                        <h2>{{ section.heading }}</h2>
+
+                        {% if section.subheading %}
+                            <h3>{{ section.subheading }}</h3>
+                        {% endif %}
+
+                        <p>{{ section.content|linebreaks }}</p>
+                    </div>
+
+                    {% if section.image %}
+                        <img src="{{ section.image.url }}" alt="{{ section.heading }}">
+                    {% endif %}
+                </section>
+
+
+            {% else %}
+
+                <section class="detail-section">
+
+                    {% if section.heading %}
+                        <h2>{{ section.heading }}</h2>
+                    {% endif %}
+
+                    {% if section.subheading %}
+                        <h3>{{ section.subheading }}</h3>
+                    {% endif %}
+
+                    {% if section.content %}
+                        <p>{{ section.content|linebreaks }}</p>
+                    {% endif %}
+
+                    {% if section.image %}
+                        <img class="detail-image" src="{{ section.image.url }}" alt="{{ section.heading }}">
+                    {% endif %}
+
+                    {% if section.items.all %}
+
+                        {% if section.section_type == "features" or section.section_type == "benefits" or section.section_type == "process" %}
+
+                            <div class="detail-list">
+                                {% for item in section.items.all %}
+                                    <div class="detail-list-item">
+                                        <strong>{{ item.title }}</strong>
+                                        <p>{{ item.description|linebreaks }}</p>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                        {% else %}
+
+                            <div class="detail-cards">
+                                {% for item in section.items.all %}
+
+                                    <article class="detail-card">
+
+                                        {% if item.image %}
+                                            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+                                        {% elif item.icon %}
+                                            <div class="detail-icon">{{ item.icon }}</div>
+                                        {% endif %}
+
+                                        <h3>{{ item.title }}</h3>
+                                        <p>{{ item.description|linebreaks }}</p>
+
+                                    </article>
+
+                                {% endfor %}
+                            </div>
+
+                        {% endif %}
+
+                    {% endif %}
+
+                </section>
+
+            {% endif %}
+
+        {% endfor %}
+
+
+        {% if service.children.all %}
+            <section class="detail-subservices">
+                <h2>Explore Our Sub-Services</h2>
+
+                <div class="detail-subservice-grid">
+                    {% for child in service.children.all %}
+                        {% if child.is_active %}
+                            <article class="detail-subservice">
+                                <h3>{{ child.title }}</h3>
+                                <p>{{ child.short_description|truncatewords:20 }}</p>
+                                <a href="{% url 'main:service_detail' service.company.slug child.slug %}">
+                                    Explore →
+                                </a>
+                            </article>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+
+        {% if related_services %}
+            <section class="detail-related">
+                <h2>Related Services</h2>
+
+                <div class="detail-related-grid">
+                    {% for related in related_services %}
+                        <article class="detail-related-card">
+                            <h3>{{ related.title }}</h3>
+                            <p>{{ related.short_description|truncatewords:15 }}</p>
+                            <a href="{% url 'main:service_detail' related.company.slug related.slug %}">
+                                View Service →
+                            </a>
+                        </article>
+                    {% endfor %}
+                </div>
+            </section>
+        {% endif %}
+
+    </div>
+</main>
+
+{% endblock %}

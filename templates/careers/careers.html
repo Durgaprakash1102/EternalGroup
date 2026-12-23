@@ -1,0 +1,1500 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Careers | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Explore career opportunities across Eternal Group. Discover exciting roles, join talented teams and grow your career with us.
+{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --career-red: #C82E28;
+    --career-red-dark: #A9211D;
+    --career-red-light: #FCEDEA;
+    --career-navy: #06192D;
+    --career-navy-light: #102B46;
+    --career-ivory: #F8F7F4;
+    --career-white: #ffffff;
+    --career-text: #202020;
+    --career-muted: #68717C;
+    --career-border: #E8E8E8;
+    --career-shadow: 0 15px 40px rgba(6,25,45,.07);
+    --career-transition: .35s ease;
+}
+
+.careers-page,
+.careers-page * {
+    box-sizing: border-box;
+}
+
+.careers-page {
+    width: 100%;
+    overflow: hidden;
+    color: var(--career-text);
+    background: #fff;
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.career-container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.career-section {
+    padding: 76px 0;
+}
+
+.career-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--career-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.career-eyebrow::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: var(--career-red);
+}
+
+.career-heading {
+    color: var(--career-navy);
+    font-size: clamp(30px,4vw,48px);
+    font-weight: 950;
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin: 0 0 18px;
+}
+
+.career-heading span {
+    color: var(--career-red);
+}
+
+.career-text {
+    color: var(--career-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.career-section-heading {
+    max-width: 740px;
+    margin-bottom: 38px;
+}
+
+/* BUTTONS */
+
+.career-btn {
+    min-height: 49px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 0 23px;
+    border: 1px solid var(--career-red);
+    border-radius: 5px;
+    background: var(--career-red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: var(--career-transition);
+}
+
+.career-btn:hover {
+    background: var(--career-red-dark);
+    border-color: var(--career-red-dark);
+    color: #fff;
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(200,46,40,.2);
+}
+
+/* HERO */
+
+.career-hero {
+    position: relative;
+    padding: 85px 0;
+    overflow: hidden;
+    background: var(--career-navy);
+}
+
+.career-hero::before {
+    content: "";
+    position: absolute;
+    width: 480px;
+    height: 480px;
+    top: -250px;
+    right: -100px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255,255,255,.025),
+        0 0 0 90px rgba(255,255,255,.02);
+    pointer-events: none;
+}
+
+.career-hero-grid {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.15fr .85fr;
+    align-items: center;
+    gap: 55px;
+}
+
+.career-hero .career-eyebrow {
+    color: #FF8C84;
+}
+
+.career-hero .career-eyebrow::before {
+    background: #FF8C84;
+}
+
+.career-hero h1 {
+    color: #fff;
+    font-size: clamp(40px,5.2vw,67px);
+    font-weight: 950;
+    letter-spacing: -2.5px;
+    line-height: 1.08;
+    margin: 0 0 22px;
+}
+
+.career-hero h1 span {
+    color: #F15B54;
+}
+
+.career-hero .career-text {
+    max-width: 620px;
+    color: rgba(255,255,255,.76);
+    font-size: 15px;
+    margin-bottom: 28px;
+}
+
+.career-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.career-btn-light {
+    color: #fff;
+    background: transparent;
+    border-color: rgba(255,255,255,.4);
+}
+
+.career-btn-light:hover {
+    color: var(--career-navy);
+    background: #fff;
+    border-color: #fff;
+}
+
+.career-hero-art {
+    min-height: 330px;
+    display: grid;
+    place-items: center;
+    position: relative;
+}
+
+.career-hero-art::before {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+}
+
+.career-hero-card {
+    position: relative;
+    width: min(100%,380px);
+    padding: 34px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 25px 65px rgba(0,0,0,.22);
+    transform: rotate(2deg);
+}
+
+.career-hero-card-top {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+}
+
+.career-hero-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    color: var(--career-red);
+    background: var(--career-red-light);
+    border-radius: 12px;
+}
+
+.career-hero-icon svg {
+    width: 27px;
+    height: 27px;
+}
+
+.career-hero-card strong {
+    display: block;
+    color: var(--career-navy);
+    font-size: 15px;
+    font-weight: 950;
+}
+
+.career-hero-card small {
+    display: block;
+    color: var(--career-muted);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+.career-hero-card h3 {
+    color: var(--career-navy);
+    font-size: 25px;
+    font-weight: 950;
+    line-height: 1.3;
+    margin: 0 0 12px;
+}
+
+.career-hero-card p {
+    color: var(--career-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0 0 23px;
+}
+
+.career-hero-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.career-hero-tags span {
+    padding: 8px 11px;
+    color: var(--career-red);
+    background: var(--career-red-light);
+    border-radius: 5px;
+    font-size: 10px;
+    font-weight: 850;
+}
+
+/* COMPANY STRIP */
+
+.career-company-strip {
+    padding: 26px 0;
+    background: var(--career-red);
+}
+
+.career-company-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.career-company-strip strong {
+    color: white;
+    font-size: 16px;
+    font-weight: 900;
+}
+
+.career-company-strip p {
+    color: rgba(255,255,255,.82);
+    font-size: 12px;
+    margin: 5px 0 0;
+}
+
+.career-company-strip a {
+    color: white;
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* COMPANY FILTER */
+
+.career-openings {
+    background: var(--career-ivory);
+}
+
+.career-filter-top {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.career-results {
+    color: var(--career-muted);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.career-company-filter {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-bottom: 25px;
+}
+
+.career-company-filter button {
+    min-height: 42px;
+    padding: 0 18px;
+    color: var(--career-navy);
+    background: white;
+    border: 1px solid var(--career-border);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: var(--career-transition);
+}
+
+.career-company-filter button:hover,
+.career-company-filter button.active {
+    color: white;
+    background: var(--career-red);
+    border-color: var(--career-red);
+}
+
+/* SEARCH */
+
+.career-search-panel {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr auto;
+    gap: 12px;
+    padding: 18px;
+    background: white;
+    border: 1px solid var(--career-border);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(6,25,45,.04);
+    margin-bottom: 30px;
+}
+
+.career-search-field {
+    position: relative;
+}
+
+.career-search-field svg {
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #9299A4;
+    pointer-events: none;
+}
+
+.career-search-panel input,
+.career-search-panel select {
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    color: var(--career-navy);
+    background: #fff;
+    border: 1px solid var(--career-border);
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 12px;
+}
+
+.career-search-panel input {
+    padding-left: 43px;
+}
+
+.career-search-panel input:focus,
+.career-search-panel select:focus {
+    border-color: var(--career-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.08);
+}
+
+.career-search-panel button {
+    min-width: 125px;
+    padding: 0 22px;
+    color: white;
+    background: var(--career-navy);
+    border: 0;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 850;
+    cursor: pointer;
+    transition: var(--career-transition);
+}
+
+.career-search-panel button:hover {
+    background: var(--career-red);
+}
+
+/* JOB CARDS */
+
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 20px;
+}
+
+.job-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px;
+    background: #fff;
+    border: 1px solid var(--career-border);
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(6,25,45,.035);
+    transition: var(--career-transition);
+}
+
+.job-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,46,40,.3);
+    box-shadow: var(--career-shadow);
+}
+
+.job-company {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 56px;
+    margin-bottom: 21px;
+}
+
+.job-company img {
+    width: 52px;
+    height: 52px;
+    padding: 5px;
+    object-fit: contain;
+    background: white;
+    border: 1px solid var(--career-border);
+    border-radius: 8px;
+}
+
+.job-company-fallback {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: white;
+    background: var(--career-red);
+    border-radius: 8px;
+    font-size: 22px;
+    font-weight: 950;
+}
+
+.job-company strong {
+    display: block;
+    color: var(--career-navy);
+    font-size: 12px;
+    font-weight: 900;
+    line-height: 1.5;
+}
+
+.job-company small {
+    display: block;
+    color: var(--career-muted);
+    font-size: 10px;
+    margin-top: 3px;
+}
+
+.job-card h2 {
+    color: var(--career-navy);
+    font-size: 20px;
+    line-height: 1.4;
+    font-weight: 950;
+    margin: 0 0 16px;
+}
+
+.job-type-label {
+    width: fit-content;
+    padding: 7px 11px;
+    color: var(--career-red);
+    background: var(--career-red-light);
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    margin-bottom: 16px;
+}
+
+.job-meta {
+    display: grid;
+    gap: 11px;
+    padding: 16px 0;
+    border-top: 1px solid var(--career-border);
+    border-bottom: 1px solid var(--career-border);
+}
+
+.job-meta-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--career-muted);
+    font-size: 11px;
+}
+
+.job-meta-item svg {
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+    color: var(--career-red);
+}
+
+.job-description {
+    min-height: 66px;
+    color: var(--career-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 16px 0 20px;
+}
+
+.job-salary {
+    color: var(--career-navy);
+    font-size: 12px;
+    font-weight: 900;
+    margin-bottom: 17px;
+}
+
+.job-button {
+    width: 100%;
+    min-height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin-top: auto;
+    color: white;
+    background: var(--career-navy);
+    border: 1px solid var(--career-navy);
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+    transition: var(--career-transition);
+}
+
+.job-button:hover {
+    color: white;
+    background: var(--career-red);
+    border-color: var(--career-red);
+}
+
+.no-jobs {
+    grid-column: 1/-1;
+    padding: 65px 20px;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--career-border);
+    border-radius: 10px;
+}
+
+.no-jobs-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    color: var(--career-red);
+    background: var(--career-red-light);
+    border-radius: 50%;
+}
+
+.no-jobs-icon svg {
+    width: 29px;
+    height: 29px;
+}
+
+.no-jobs h2 {
+    color: var(--career-navy);
+    font-size: 23px;
+    margin: 0 0 10px;
+}
+
+.no-jobs p {
+    color: var(--career-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+/* WHY WORK WITH US */
+
+.career-benefits {
+    background: #fff;
+}
+
+.career-benefit-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.career-benefit-card {
+    padding: 27px;
+    background: var(--career-ivory);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: var(--career-transition);
+}
+
+.career-benefit-card:hover {
+    background: white;
+    border-color: rgba(200,46,40,.22);
+    transform: translateY(-5px);
+    box-shadow: var(--career-shadow);
+}
+
+.career-icon {
+    width: 53px;
+    height: 53px;
+    display: grid;
+    place-items: center;
+    color: var(--career-red);
+    background: var(--career-red-light);
+    border-radius: 12px;
+    margin-bottom: 20px;
+}
+
+.career-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.career-benefit-card h3 {
+    color: var(--career-navy);
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0 0 10px;
+}
+
+.career-benefit-card p {
+    color: var(--career-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* CULTURE */
+
+.career-culture {
+    background: var(--career-navy);
+}
+
+.career-culture-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.career-culture .career-heading {
+    color: white;
+}
+
+.career-culture .career-text {
+    color: rgba(255,255,255,.7);
+}
+
+.career-culture-list {
+    display: grid;
+    gap: 13px;
+}
+
+.career-culture-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 18px;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 7px;
+}
+
+.career-culture-check {
+    width: 27px;
+    height: 27px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    color: white;
+    background: var(--career-red);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.career-culture-item strong {
+    display: block;
+    color: white;
+    font-size: 13px;
+    margin-bottom: 5px;
+}
+
+.career-culture-item p {
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* HIRING PROCESS */
+
+.career-process {
+    background: var(--career-ivory);
+}
+
+.career-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 15px;
+}
+
+.career-process-card {
+    position: relative;
+    padding: 25px 20px;
+    background: white;
+    border: 1px solid var(--career-border);
+    border-radius: 8px;
+}
+
+.career-process-number {
+    color: var(--career-red);
+    font-size: 32px;
+    font-weight: 950;
+    margin-bottom: 20px;
+}
+
+.career-process-card h3 {
+    color: var(--career-navy);
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0 0 9px;
+}
+
+.career-process-card p {
+    color: var(--career-muted);
+    font-size: 11px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* CTA */
+
+.career-cta {
+    padding: 70px 0;
+    background: var(--career-red);
+}
+
+.career-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.career-cta h2 {
+    color: white;
+    font-size: clamp(27px,3.5vw,40px);
+    font-weight: 950;
+    line-height: 1.2;
+    margin: 0 0 12px;
+}
+
+.career-cta p {
+    max-width: 650px;
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.career-cta .career-btn {
+    flex-shrink: 0;
+    color: var(--career-navy);
+    background: white;
+    border-color: white;
+}
+
+.career-cta .career-btn:hover {
+    color: white;
+    background: var(--career-navy);
+    border-color: var(--career-navy);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .career-hero-grid {
+        gap: 30px;
+    }
+
+    .job-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .career-culture-grid {
+        gap: 35px;
+    }
+}
+
+@media(max-width:800px) {
+    .career-section {
+        padding: 60px 0;
+    }
+
+    .career-hero {
+        padding: 65px 0;
+    }
+
+    .career-hero-grid,
+    .career-culture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .career-hero-art {
+        min-height: 280px;
+    }
+
+    .career-benefit-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .career-process-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .career-search-panel {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .career-search-panel button {
+        min-height: 46px;
+        grid-column: 1/-1;
+    }
+}
+
+@media(max-width:560px) {
+    .career-container {
+        width: 90%;
+    }
+
+    .career-hero {
+        padding: 55px 0 40px;
+    }
+
+    .career-hero h1 {
+        font-size: 42px;
+        letter-spacing: -1.5px;
+    }
+
+    .career-hero .career-text {
+        font-size: 13px;
+    }
+
+    .career-hero-art {
+        min-height: 245px;
+    }
+
+    .career-hero-card {
+        padding: 25px;
+    }
+
+    .career-company-strip-inner,
+    .career-filter-top,
+    .career-cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .career-company-filter {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        padding-bottom: 8px;
+    }
+
+    .career-company-filter button {
+        flex-shrink: 0;
+    }
+
+    .career-search-panel {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .career-search-panel button {
+        grid-column: auto;
+    }
+
+    .job-grid,
+    .career-benefit-grid,
+    .career-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .job-card {
+        padding: 22px;
+    }
+
+    .career-cta .career-btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .careers-page *,
+    .careers-page *::before,
+    .careers-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+</style>
+
+<div class="careers-page">
+
+    <!-- HERO -->
+    <section class="career-hero">
+        <div class="career-container">
+            <div class="career-hero-grid">
+
+                <div>
+                    <span class="career-eyebrow">CAREERS AT ETERNAL GROUP</span>
+
+                    <h1>
+                        Your Next Chapter
+                        <span>Starts Here.</span>
+                    </h1>
+
+                    <p class="career-text">
+                        Great opportunities begin with great people.
+                        Discover exciting career possibilities across
+                        Eternal Group companies, contribute your talents
+                        and grow with teams that value ideas, initiative
+                        and meaningful work.
+                    </p>
+
+                    <div class="career-hero-actions">
+                        <a href="#openings" class="career-btn">
+                            Explore Open Positions <span>↗</span>
+                        </a>
+
+                        <a href="#career-culture" class="career-btn career-btn-light">
+                            Discover Our Culture <span>↗</span>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="career-hero-art">
+                    <div class="career-hero-card">
+
+                        <div class="career-hero-card-top">
+                            <div class="career-hero-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke="currentColor" stroke-width="1.8"
+                                     stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                    <path d="M3 12h18M10 12v2h4v-2"/>
+                                </svg>
+                            </div>
+
+                            <div>
+                                <strong>Grow With Us</strong>
+                                <small>Build skills. Create impact.</small>
+                            </div>
+                        </div>
+
+                        <h3>Find work that moves you forward.</h3>
+
+                        <p>
+                            Bring your ideas, experience and ambition.
+                            Find your place in a team where opportunities
+                            can become meaningful careers.
+                        </p>
+
+                        <div class="career-hero-tags">
+                            <span>Learn</span>
+                            <span>Collaborate</span>
+                            <span>Grow</span>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- COMPANY INTRO STRIP -->
+    <section class="career-company-strip">
+        <div class="career-container">
+            <div class="career-company-strip-inner">
+                <div>
+                    <strong>One Group. Many Opportunities.</strong>
+                    <p>Explore career possibilities across our group companies.</p>
+                </div>
+
+                <a href="#openings">Find Your Opportunity ↗</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- JOB OPENINGS -->
+    <section class="career-section career-openings" id="openings">
+        <div class="career-container">
+
+            <div class="career-filter-top">
+                <div class="career-section-heading" style="margin-bottom:0;">
+                    <span class="career-eyebrow">JOIN OUR TEAM</span>
+
+                    <h2 class="career-heading">
+                        Explore Current
+                        <span>Open Positions.</span>
+                    </h2>
+
+                    <p class="career-text">
+                        Find a role that matches your interests, skills
+                        and career goals.
+                    </p>
+                </div>
+
+                <div class="career-results">
+                    {{ jobs|length }} position(s) available
+                </div>
+            </div>
+
+            <!-- COMPANY QUICK FILTER -->
+            <form method="get" class="career-company-filter">
+
+                <button type="submit"
+                        name="company"
+                        value=""
+                        class="{% if not selected_company %}active{% endif %}">
+                    All Companies
+                </button>
+
+                {% for company in companies %}
+                <button type="submit"
+                        name="company"
+                        value="{{ company.id }}"
+                        class="{% if selected_company == company.id|stringformat:'s' %}active{% endif %}">
+                    {{ company.name }}
+                </button>
+                {% endfor %}
+
+            </form>
+
+            <!-- SEARCH AND FILTER -->
+            <form method="get" class="career-search-panel">
+
+                <div class="career-search-field">
+                    <svg viewBox="0 0 24 24" fill="none"
+                         stroke="currentColor" stroke-width="2"
+                         stroke-linecap="round">
+                        <circle cx="11" cy="11" r="7"/>
+                        <path d="m20 20-4-4"/>
+                    </svg>
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ search|default:'' }}"
+                        placeholder="Search job title or location">
+                </div>
+
+                <select name="company">
+                    <option value="">All Companies</option>
+
+                    {% for company in companies %}
+                    <option value="{{ company.id }}"
+                        {% if selected_company == company.id|stringformat:'s' %}selected{% endif %}>
+                        {{ company.name }}
+                    </option>
+                    {% endfor %}
+                </select>
+
+                <button type="submit">Search Jobs →</button>
+
+            </form>
+
+            <!-- JOB CARDS -->
+            <div class="job-grid">
+
+                {% for job in jobs %}
+
+                <article class="job-card">
+
+                    <div class="job-company">
+
+                        {% if job.company.logo %}
+                        <img src="{{ job.company.logo.url }}"
+                             alt="{{ job.company.name }}"
+                             loading="lazy">
+                        {% else %}
+                        <div class="job-company-fallback">
+                            {{ job.company.name|slice:":1"|upper }}
+                        </div>
+                        {% endif %}
+
+                        <div>
+                            <strong>{{ job.company.name }}</strong>
+                            <small>ETERNAL GROUP</small>
+                        </div>
+
+                    </div>
+
+                    <span class="job-type-label">
+                        {{ job.get_job_type_display }}
+                    </span>
+
+                    <h2>{{ job.title }}</h2>
+
+                    <div class="job-meta">
+
+                        <div class="job-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                            {{ job.location }}
+                        </div>
+
+                        <div class="job-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8">
+                                <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            </svg>
+                            {{ job.get_experience_level_display }}
+                        </div>
+
+                        <div class="job-meta-item">
+                            <svg viewBox="0 0 24 24" fill="none"
+                                 stroke="currentColor" stroke-width="1.8">
+                                <circle cx="12" cy="12" r="9"/>
+                                <path d="M12 7v5l3 2"/>
+                            </svg>
+                            {{ job.vacancies }} vacancy/vacancies
+                        </div>
+
+                    </div>
+
+                    {% if job.salary_range %}
+                    <div class="job-salary">
+                        Salary: {{ job.salary_range }}
+                    </div>
+                    {% endif %}
+
+                    <p class="job-description">
+                        {{ job.description|truncatewords:25 }}
+                    </p>
+
+                    <a class="job-button"
+                       href="{% url 'main:job_detail' job.slug %}">
+                        View Job Details <span>↗</span>
+                    </a>
+
+                </article>
+
+                {% empty %}
+
+                <div class="no-jobs">
+
+                    <div class="no-jobs-icon">
+                        <svg viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.8"
+                             stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="7" width="18" height="14" rx="2"/>
+                            <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                            <path d="M9 14h6"/>
+                        </svg>
+                    </div>
+
+                    <h2>No Current Openings</h2>
+
+                    <p>
+                        There are no matching vacancies at the moment.
+                        Please check again later for new opportunities.
+                    </p>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+
+    <!-- WHY WORK WITH US -->
+    <section class="career-section career-benefits">
+        <div class="career-container">
+
+            <div class="career-section-heading">
+                <span class="career-eyebrow">WHY ETERNAL GROUP</span>
+
+                <h2 class="career-heading">
+                    More Than a Job.
+                    <span>A Place to Grow.</span>
+                </h2>
+
+                <p class="career-text">
+                    We believe meaningful work happens when people
+                    have the opportunity to contribute, collaborate
+                    and develop their potential.
+                </p>
+            </div>
+
+            <div class="career-benefit-grid">
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v18M3 12h18"/>
+                            <circle cx="12" cy="12" r="9"/>
+                        </svg>
+                    </div>
+                    <h3>Professional Growth</h3>
+                    <p>
+                        Take on meaningful responsibilities, develop
+                        your abilities and build valuable experience.
+                    </p>
+                </article>
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M16 11a4 4 0 1 0 0-8"/>
+                            <path d="M18 14a6 6 0 0 1 4 5v2"/>
+                        </svg>
+                    </div>
+                    <h3>Collaborative Teams</h3>
+                    <p>
+                        Work alongside people with different skills,
+                        perspectives and experiences.
+                    </p>
+                </article>
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                            <path d="m3 16 9 5 9-5"/>
+                        </svg>
+                    </div>
+                    <h3>Diverse Opportunities</h3>
+                    <p>
+                        Explore opportunities across digital services,
+                        technology, infrastructure and other business areas.
+                    </p>
+                </article>
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Trust and Responsibility</h3>
+                    <p>
+                        Be part of a workplace that values integrity,
+                        accountability and professional conduct.
+                    </p>
+                </article>
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83"/>
+                            <path d="m16.24 16.24 2.83 2.83M2 12h4M18 12h4"/>
+                            <circle cx="12" cy="12" r="6"/>
+                        </svg>
+                    </div>
+                    <h3>New Ideas</h3>
+                    <p>
+                        Bring fresh thinking, share suggestions
+                        and contribute to better ways of working.
+                    </p>
+                </article>
+
+                <article class="career-benefit-card">
+                    <div class="career-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 3v18h18"/>
+                            <path d="m7 14 4-4 4 3 6-7"/>
+                        </svg>
+                    </div>
+                    <h3>Meaningful Impact</h3>
+                    <p>
+                        Contribute to projects and services that
+                        create value for customers and communities.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CULTURE -->
+    <section class="career-section career-culture" id="career-culture">
+        <div class="career-container">
+
+            <div class="career-culture-grid">
+
+                <div>
+                    <span class="career-eyebrow">OUR WORK CULTURE</span>
+
+                    <h2 class="career-heading">
+                        People Make
+                        <span>Our Progress.</span>
+                    </h2>
+
+                    <p class="career-text">
+                        Every individual contributes to the journey
+                        of Eternal Group. We value teamwork, curiosity,
+                        accountability and the willingness to keep learning.
+                    </p>
+                </div>
+
+                <div class="career-culture-list">
+
+                    <div class="career-culture-item">
+                        <span class="career-culture-check">✓</span>
+                        <div>
+                            <strong>Teamwork and Collaboration</strong>
+                            <p>Share knowledge, support colleagues and work towards common goals.</p>
+                        </div>
+                    </div>
+
+                    <div class="career-culture-item">
+                        <span class="career-culture-check">✓</span>
+                        <div>
+                            <strong>Continuous Learning</strong>
+                            <p>Stay curious, improve your skills and embrace new challenges.</p>
+                        </div>
+                    </div>
+
+                    <div class="career-culture-item">
+                        <span class="career-culture-check">✓</span>
+                        <div>
+                            <strong>Ownership and Accountability</strong>
+                            <p>Take responsibility, communicate clearly and deliver with purpose.</p>
+                        </div>
+                    </div>
+
+                    <div class="career-culture-item">
+                        <span class="career-culture-check">✓</span>
+                        <div>
+                            <strong>Respect and Inclusion</strong>
+                            <p>Value different perspectives and create a supportive work environment.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- HIRING PROCESS -->
+    <section class="career-section career-process">
+        <div class="career-container">
+
+            <div class="career-section-heading">
+                <span class="career-eyebrow">HOW TO JOIN US</span>
+
+                <h2 class="career-heading">
+                    Our Hiring
+                    <span>Journey.</span>
+                </h2>
+
+                <p class="career-text">
+                    A simple overview of the steps involved
+                    in exploring and applying for an opportunity.
+                </p>
+            </div>
+
+            <div class="career-process-grid">
+
+                <article class="career-process-card">
+                    <div class="career-process-number">01</div>
+                    <h3>Explore Roles</h3>
+                    <p>Browse openings and identify a position that matches your interests and skills.</p>
+                </article>
+
+                <article class="career-process-card">
+                    <div class="career-process-number">02</div>
+                    <h3>Submit Application</h3>
+                    <p>Review the job details and submit your application through the relevant process.</p>
+                </article>
+
+                <article class="career-process-card">
+                    <div class="career-process-number">03</div>
+                    <h3>Interview Process</h3>
+                    <p>Connect with the hiring team and discuss your experience and the role.</p>
+                </article>
+
+                <article class="career-process-card">
+                    <div class="career-process-number">04</div>
+                    <h3>Next Steps</h3>
+                    <p>Receive updates from the recruitment team about the next stage of the process.</p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="career-cta">
+        <div class="career-container">
+
+            <div class="career-cta-inner">
+
+                <div>
+                    <h2>Ready to Take the Next Step?</h2>
+                    <p>
+                        Explore current openings and discover where
+                        your skills and ambitions can take you at Eternal Group.
+                    </p>
+                </div>
+
+                <a href="#openings" class="career-btn">
+                    Find Your Opportunity <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}

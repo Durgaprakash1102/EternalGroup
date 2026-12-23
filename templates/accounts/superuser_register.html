@@ -1,0 +1,67 @@
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Superuser Registration | Eternal Group{% endblock %}
+
+{% block content %}
+
+<h2>Create Administrator</h2>
+
+<p class="auth-subtitle">
+    Register the primary administrator using your authorized registration key.
+    Email verification is required.
+</p>
+
+<form method="POST" novalidate>
+
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+        <div class="auth-alert">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    {% for field in form %}
+
+        <div class="form-group">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% if field.help_text %}
+                <small class="helptext">
+                    {{ field.help_text|safe }}
+                </small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <div class="field-errors">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+    <button type="submit" class="auth-btn">
+        <i class="fas fa-user-shield"></i>
+        Create Administrator Account
+    </button>
+
+</form>
+
+<div class="auth-links">
+
+    Already have an account?
+
+    <a href="{% url 'accounts:login' %}">
+        Sign in
+    </a>
+
+</div>
+
+{% endblock %}

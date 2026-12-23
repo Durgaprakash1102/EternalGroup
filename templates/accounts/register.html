@@ -1,0 +1,47 @@
+
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Register | Eternal Group{% endblock %}
+
+{% block content %}
+
+<h2>Create Account</h2>
+
+<p class="auth-subtitle">
+    Register for an Eternal Group employee account.
+    Email verification is required.
+</p>
+
+<form method="POST">
+    {% csrf_token %}
+
+    {% for field in form %}
+        <div class="form-group">
+            <label>{{ field.label }}</label>
+            {{ field }}
+
+            {% if field.help_text %}
+                <small class="helptext">{{ field.help_text }}</small>
+            {% endif %}
+
+            {% for error in field.errors %}
+                <div class="field-errors">{{ error }}</div>
+            {% endfor %}
+        </div>
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+        <div class="field-errors">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <button class="auth-btn" type="submit">
+        Create Account
+    </button>
+</form>
+
+<div class="auth-links">
+    Already registered?
+    <a href="{% url 'accounts:login' %}">Login</a>
+</div>
+
+{% endblock %}

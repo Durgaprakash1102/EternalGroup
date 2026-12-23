@@ -1,0 +1,788 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}Candidate Applications | Eternal Group Admin{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --ca-red: #C82E28;
+    --ca-red-dark: #A9211D;
+    --ca-navy: #06192D;
+    --ca-muted: #68717C;
+    --ca-border: #E8E8E8;
+}
+
+.candidate-page {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.candidate-page * {
+    box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.ca-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.ca-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ca-title-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #FCEDEA;
+    color: var(--ca-red);
+    font-size: 21px;
+}
+
+.ca-title-group h1 {
+    margin: 0 0 6px;
+    color: var(--ca-navy);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.ca-title-group p {
+    margin: 0;
+    color: var(--ca-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* SUMMARY CARDS */
+
+.ca-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+    margin-bottom: 24px;
+}
+
+.ca-summary-card {
+    background: #fff;
+    border: 1px solid var(--ca-border);
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    min-width: 0;
+    box-shadow: 0 4px 15px rgba(6,25,45,.025);
+}
+
+.ca-summary-icon {
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 11px;
+    font-size: 20px;
+}
+
+.ca-red {
+    background: #FCEDEA;
+    color: var(--ca-red);
+}
+
+.ca-blue {
+    background: #EAF1FA;
+    color: #315E91;
+}
+
+.ca-green {
+    background: #E9F6EF;
+    color: #21865A;
+}
+
+.ca-summary-info {
+    min-width: 0;
+}
+
+.ca-summary-info span {
+    display: block;
+    color: var(--ca-muted);
+    font-size: 12px;
+    margin-bottom: 5px;
+}
+
+.ca-summary-info strong {
+    display: block;
+    color: var(--ca-navy);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+/* FILTER PANEL */
+
+.ca-filter-panel {
+    background: #fff;
+    border: 1px solid var(--ca-border);
+    border-radius: 12px;
+    padding: 21px;
+    margin-bottom: 23px;
+    box-shadow: 0 4px 15px rgba(6,25,45,.025);
+}
+
+.ca-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 17px;
+    color: var(--ca-navy);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.ca-filter-heading i {
+    color: var(--ca-red);
+}
+
+.candidate-filters {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1.3fr 1fr auto;
+    gap: 11px;
+    align-items: center;
+}
+
+.ca-field {
+    width: 100%;
+    min-width: 0;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #DCE1E9;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--ca-navy);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: .2s;
+}
+
+.ca-field:focus {
+    border-color: var(--ca-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.07);
+}
+
+.ca-filter-btn {
+    height: 43px;
+    padding: 0 19px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border: none;
+    border-radius: 7px;
+    background: var(--ca-red);
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ca-filter-btn:hover {
+    background: var(--ca-red-dark);
+}
+
+.ca-reset-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 0 13px;
+    height: 43px;
+    border: 1px solid var(--ca-border);
+    border-radius: 7px;
+    color: var(--ca-muted);
+    background: #fff;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+    white-space: nowrap;
+}
+
+.ca-reset-btn:hover {
+    color: var(--ca-red);
+    border-color: var(--ca-red);
+}
+
+/* TABLE PANEL */
+
+.ca-table-panel {
+    background: #fff;
+    border: 1px solid var(--ca-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(6,25,45,.035);
+}
+
+.ca-table-header {
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--ca-border);
+}
+
+.ca-table-header h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: var(--ca-navy);
+    font-weight: 750;
+}
+
+.ca-table-header p {
+    margin: 0;
+    color: var(--ca-muted);
+    font-size: 12px;
+}
+
+.ca-record-count {
+    padding: 7px 12px;
+    background: #FCEDEA;
+    color: var(--ca-red);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+/* TABLE */
+
+.ca-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.candidate-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.candidate-table th {
+    padding: 15px 17px;
+    text-align: left;
+    background: #F8F9FB;
+    color: #657080;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.candidate-table td {
+    padding: 16px 17px;
+    border-bottom: 1px solid #EFF0F2;
+    text-align: left;
+    color: #465363;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.candidate-table tbody tr {
+    transition: background .2s;
+}
+
+.candidate-table tbody tr:hover {
+    background: #FCFCFD;
+}
+
+.candidate-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* CANDIDATE */
+
+.ca-candidate {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 155px;
+}
+
+.ca-avatar {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #FCEDEA;
+    color: var(--ca-red);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.ca-candidate strong {
+    display: block;
+    color: var(--ca-navy);
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.ca-email {
+    color: #526174;
+    white-space: nowrap;
+}
+
+.ca-phone {
+    white-space: nowrap;
+}
+
+.ca-company {
+    font-weight: 650;
+    color: var(--ca-navy);
+}
+
+.ca-position {
+    color: #465363;
+    font-weight: 600;
+}
+
+/* STATUS */
+
+.ca-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    background: #EEF3FA;
+    color: #315E91;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.ca-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.ca-status[data-status="accepted"],
+.ca-status[data-status="approved"],
+.ca-status[data-status="shortlisted"] {
+    background: #E9F6EF;
+    color: #21865A;
+}
+
+.ca-status[data-status="rejected"] {
+    background: #FFF0EF;
+    color: #C62828;
+}
+
+.ca-status[data-status="pending"],
+.ca-status[data-status="under_review"] {
+    background: #FFF4E5;
+    color: #A76A13;
+}
+
+/* REVIEW BUTTON */
+
+.ca-review-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 12px;
+    background: #FCEDEA;
+    color: var(--ca-red);
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .2s;
+}
+
+.ca-review-btn:hover {
+    background: var(--ca-red);
+    color: #fff;
+}
+
+/* EMPTY STATE */
+
+.ca-empty {
+    text-align: center !important;
+    padding: 55px 20px !important;
+}
+
+.ca-empty-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 14px;
+    display: grid;
+    place-items: center;
+    border-radius: 13px;
+    background: #FCEDEA;
+    color: var(--ca-red);
+    font-size: 23px;
+}
+
+.ca-empty strong {
+    display: block;
+    color: var(--ca-navy);
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.ca-empty span {
+    color: var(--ca-muted);
+    font-size: 12px;
+}
+
+.ca-table-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--ca-border);
+    color: var(--ca-muted);
+    font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1150px) {
+    .candidate-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .ca-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 650px) {
+    .ca-title-group h1 {
+        font-size: 21px;
+    }
+
+    .ca-title-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .ca-summary {
+        grid-template-columns: 1fr;
+        gap: 11px;
+    }
+
+    .candidate-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .ca-filter-btn,
+    .ca-reset-btn {
+        width: 100%;
+    }
+
+    .ca-filter-panel {
+        padding: 17px;
+    }
+
+    .ca-table-header {
+        padding: 17px;
+    }
+}
+</style>
+
+
+<div class="candidate-page">
+
+    <!-- PAGE HEADER -->
+    <div class="ca-header">
+
+        <div class="ca-title-group">
+
+            <div class="ca-title-icon">
+                <i class="fas fa-users"></i>
+            </div>
+
+            <div>
+                <h1>Candidate Applications</h1>
+                <p>Review and manage verified applications across all group companies.</p>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="ca-summary">
+
+        <div class="ca-summary-card">
+
+            <div class="ca-summary-icon ca-red">
+                <i class="fas fa-file-alt"></i>
+            </div>
+
+            <div class="ca-summary-info">
+                <span>Total Applications</span>
+                <strong>{{ total_applications|default:applications.count }}</strong>
+            </div>
+
+        </div>
+
+        <div class="ca-summary-card">
+
+            <div class="ca-summary-icon ca-green">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+            <div class="ca-summary-info">
+                <span>Approved / Shortlisted</span>
+                <strong>{{ shortlisted_count|default:"—" }}</strong>
+            </div>
+
+        </div>
+
+        <div class="ca-summary-card">
+
+            <div class="ca-summary-icon ca-blue">
+                <i class="fas fa-building"></i>
+            </div>
+
+            <div class="ca-summary-info">
+                <span>Companies</span>
+                <strong>{{ companies.count }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- FILTER PANEL -->
+    <div class="ca-filter-panel">
+
+        <div class="ca-filter-heading">
+            <i class="fas fa-filter"></i>
+            Search & Filter Applications
+        </div>
+
+        <form method="get" class="candidate-filters">
+
+            <input
+                type="text"
+                name="q"
+                value="{{ search }}"
+                class="ca-field"
+                placeholder="Search candidate or job"
+            >
+
+            <select name="company" class="ca-field">
+                <option value="">All Companies</option>
+
+                {% for company in companies %}
+                    <option value="{{ company.id }}"
+                        {% if selected_company == company.id|stringformat:"s" %}selected{% endif %}>
+                        {{ company.name }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="job" class="ca-field">
+                <option value="">All Jobs</option>
+
+                {% for job in jobs %}
+                    <option value="{{ job.id }}"
+                        {% if selected_job == job.id|stringformat:"s" %}selected{% endif %}>
+                        {{ job.company.name }} - {{ job.title }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <select name="status" class="ca-field">
+                <option value="">All Statuses</option>
+
+                {% for value,label in status_choices %}
+                    <option value="{{ value }}"
+                        {% if selected_status == value %}selected{% endif %}>
+                        {{ label }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="ca-filter-btn">
+                <i class="fas fa-search"></i>
+                Filter
+            </button>
+
+            <a href="{% url 'main:candidate_applications' %}"
+               class="ca-reset-btn">
+                <i class="fas fa-rotate-left"></i>
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
+
+    <!-- APPLICATION TABLE -->
+    <div class="ca-table-panel">
+
+        <div class="ca-table-header">
+
+            <div>
+                <h2>All Candidate Applications</h2>
+                <p>Review candidate details and application status.</p>
+            </div>
+
+            <span class="ca-record-count">
+                {{ applications.count }} Records
+            </span>
+
+        </div>
+
+
+        <div class="ca-table-wrap">
+
+            <table class="candidate-table">
+
+                <thead>
+                    <tr>
+                        <th>Candidate</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Company</th>
+                        <th>Position</th>
+                        <th>Applied On</th>
+                        <th>Status</th>
+                        <th>Review</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for application in applications %}
+
+                    <tr>
+
+                        <td>
+                            <div class="ca-candidate">
+
+                                <div class="ca-avatar">
+                                    {{ application.full_name|first|upper }}
+                                </div>
+
+                                <strong>{{ application.full_name }}</strong>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="ca-email">
+                                {{ application.email }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="ca-phone">
+                                {{ application.phone }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="ca-company">
+                                {{ application.job.company.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="ca-position">
+                                {{ application.job.title }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {{ application.submitted_at|date:"d M Y" }}
+                        </td>
+
+                        <td>
+                            <span class="ca-status"
+                                  data-status="{{ application.status|lower }}">
+                                {{ application.get_status_display }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="{% url 'main:application_review' application.pk %}"
+                               class="ca-review-btn">
+
+                                <i class="fas fa-eye"></i>
+                                View Candidate
+
+                            </a>
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="8" class="ca-empty">
+
+                            <div class="ca-empty-icon">
+                                <i class="fas fa-users-slash"></i>
+                            </div>
+
+                            <strong>No verified applications found</strong>
+
+                            <span>
+                                Applications matching your filters will appear here.
+                            </span>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="ca-table-footer">
+            Showing {{ applications.count }} application{{ applications.count|pluralize }}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

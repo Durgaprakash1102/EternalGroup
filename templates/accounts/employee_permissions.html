@@ -1,0 +1,418 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}Employee Permissions | Eternal Group{% endblock %}
+{% block page_title %}Employee Permissions{% endblock %}
+
+{% block content %}
+
+<style>
+.permission-heading {
+    margin-bottom: 22px;
+}
+
+.permission-heading h2 {
+    font-size: 23px;
+    color: var(--digi-navy, #06192D);
+    margin-bottom: 8px;
+}
+
+.permission-heading p {
+    color: var(--digi-muted, #687482);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.permission-heading strong {
+    color: var(--digi-navy, #06192D);
+}
+
+.permission-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 15px 18px;
+    background: #fff;
+    border: 1px solid var(--digi-border, #E8E9EC);
+    border-radius: 10px;
+    margin-bottom: 17px;
+}
+
+.permission-count {
+    color: var(--digi-muted, #687482);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.permission-count strong {
+    color: var(--digi-red, #C82E28);
+}
+
+.permission-actions {
+    display: flex;
+    gap: 9px;
+}
+
+.permission-action {
+    border: 1px solid var(--digi-border, #E8E9EC);
+    background: #fff;
+    color: var(--digi-navy, #06192D);
+    padding: 8px 13px;
+    border-radius: 6px;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.permission-action:hover {
+    border-color: var(--digi-red, #C82E28);
+    color: var(--digi-red, #C82E28);
+}
+
+.permission-card {
+    background: #fff;
+    border: 1px solid var(--digi-border, #E8E9EC);
+    border-radius: 11px;
+    padding: 21px;
+    margin-bottom: 15px;
+}
+
+.permission-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 15px;
+    margin-bottom: 16px;
+    border-bottom: 1px solid #EEF0F2;
+}
+
+.permission-card-header h3 {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--digi-navy, #06192D);
+    text-transform: capitalize;
+}
+
+.permission-card-header span {
+    font-size: 10px;
+    color: var(--digi-muted, #687482);
+    background: #F4F5F7;
+    padding: 5px 9px;
+    border-radius: 20px;
+}
+
+.permission-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 11px;
+}
+
+.permission-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 43px;
+    padding: 10px 12px;
+    border: 1px solid var(--digi-border, #E8E9EC);
+    border-radius: 7px;
+    cursor: pointer;
+    transition: .2s;
+    color: #344254;
+    font-size: 12px;
+}
+
+.permission-item:hover {
+    border-color: var(--digi-red, #C82E28);
+    background: #FFFAF9;
+}
+
+.permission-item:has(input:checked) {
+    background: #FCEDEA;
+    border-color: #E8B8B4;
+    color: var(--digi-red-dark, #A9211D);
+}
+
+.permission-item input {
+    width: 16px;
+    height: 16px;
+    accent-color: var(--digi-red, #C82E28);
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.permission-empty {
+    background: #fff;
+    border: 1px dashed var(--digi-border, #E8E9EC);
+    border-radius: 10px;
+    padding: 45px 20px;
+    text-align: center;
+}
+
+.permission-empty i {
+    font-size: 30px;
+    color: #A7B0BA;
+    margin-bottom: 13px;
+}
+
+.permission-empty h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+    color: var(--digi-navy, #06192D);
+}
+
+.permission-empty p {
+    font-size: 12px;
+    color: var(--digi-muted, #687482);
+}
+
+.permission-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+.permission-footer .admin-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    text-decoration: none;
+}
+
+@media(max-width: 600px) {
+    .permission-card {
+        padding: 15px;
+    }
+
+    .permission-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .permission-toolbar {
+        align-items: flex-start;
+    }
+}
+</style>
+
+
+<!-- PAGE HEADING -->
+
+<div class="permission-heading">
+
+    <h2>Access Permissions</h2>
+
+    <p>
+        Manage website access for
+        <strong>
+            {{ employee.user.get_full_name|default:employee.user.username }}
+        </strong>.
+        Select the modules and actions this employee is allowed to perform.
+    </p>
+
+</div>
+
+
+<form method="post" id="permissionForm">
+
+    {% csrf_token %}
+
+
+    <!-- TOOLBAR -->
+
+    <div class="permission-toolbar">
+
+        <div class="permission-count">
+            Selected permissions:
+            <strong id="selectedCount">0</strong>
+        </div>
+
+        <div class="permission-actions">
+
+            <button
+                type="button"
+                class="permission-action"
+                onclick="selectAllPermissions()"
+            >
+                <i class="fas fa-check-double"></i>
+                Select All
+            </button>
+
+            <button
+                type="button"
+                class="permission-action"
+                onclick="clearAllPermissions()"
+            >
+                <i class="fas fa-xmark"></i>
+                Clear All
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERMISSION GROUPS -->
+
+    {% for group_name, permissions in grouped_permissions.items %}
+
+        <div class="permission-card">
+
+            <div class="permission-card-header">
+
+                <h3>
+                    <i class="fas fa-folder-open"
+                       style="color:var(--digi-red,#C82E28);margin-right:7px;">
+                    </i>
+
+                    {{ group_name }}
+                </h3>
+
+                <span>
+                    {{ permissions|length }} permissions
+                </span>
+
+            </div>
+
+
+            <div class="permission-grid">
+
+                {% for permission in permissions %}
+
+                    <label class="permission-item">
+
+                        <input
+                            type="checkbox"
+                            name="permissions"
+                            value="{{ permission.id }}"
+                            class="permission-checkbox"
+                            {% if permission.id in selected_permissions %}
+                                checked
+                            {% endif %}
+                        >
+
+                        <span>
+                            {{ permission.name }}
+                        </span>
+
+                    </label>
+
+                {% endfor %}
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="permission-empty">
+
+            <i class="fas fa-shield-halved"></i>
+
+            <h3>No Permissions Available</h3>
+
+            <p>
+                No permissions were found for the configured website app.
+                Check EMPLOYEE_PERMISSION_APPS in settings.py and run migrations
+                if new models have been added.
+            </p>
+
+        </div>
+
+    {% endfor %}
+
+
+    <!-- FOOTER BUTTONS -->
+
+    <div class="permission-footer">
+
+        <button
+            class="admin-button"
+            type="submit"
+        >
+            <i class="fas fa-shield-halved"></i>
+            Save Permissions
+        </button>
+
+        <a
+            class="admin-button light"
+            href="{% url 'accounts:employee_list' %}"
+        >
+            <i class="fas fa-arrow-left"></i>
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+
+<script>
+function updatePermissionCount() {
+
+    const checkboxes = document.querySelectorAll(
+        ".permission-checkbox"
+    );
+
+    const selected = document.querySelectorAll(
+        ".permission-checkbox:checked"
+    );
+
+    document.getElementById("selectedCount").textContent =
+        selected.length;
+}
+
+
+function selectAllPermissions() {
+
+    document.querySelectorAll(
+        ".permission-checkbox"
+    ).forEach(function(checkbox) {
+
+        checkbox.checked = true;
+
+    });
+
+    updatePermissionCount();
+}
+
+
+function clearAllPermissions() {
+
+    document.querySelectorAll(
+        ".permission-checkbox"
+    ).forEach(function(checkbox) {
+
+        checkbox.checked = false;
+
+    });
+
+    updatePermissionCount();
+}
+
+
+document.querySelectorAll(
+    ".permission-checkbox"
+).forEach(function(checkbox) {
+
+    checkbox.addEventListener(
+        "change",
+        updatePermissionCount
+    );
+
+});
+
+
+document.addEventListener(
+    "DOMContentLoaded",
+    updatePermissionCount
+);
+
+updatePermissionCount();
+</script>
+
+{% endblock %}

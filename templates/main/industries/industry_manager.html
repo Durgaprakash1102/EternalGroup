@@ -1,0 +1,2415 @@
+
+{% extends "accounts/admin_base.html" %}
+{% load static %}
+
+{% block title %}Industry Manager | Eternal Group{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --digi-red: #C82E28;
+    --digi-red-dark: #A9211D;
+    --digi-red-soft: #FCEDEA;
+    --digi-navy: #06192D;
+    --digi-navy-2: #102B46;
+    --digi-ivory: #F8F7F4;
+    --digi-text: #111820;
+    --digi-muted: #687482;
+    --digi-border: #E8E9EC;
+    --digi-shadow: 0 18px 50px rgba(6,25,45,.09);
+    --digi-ease: .35s cubic-bezier(.22,.7,.2,1);
+}
+
+.im-page,
+.im-page * {
+    box-sizing: border-box;
+}
+
+.im-page {
+    min-height: 85vh;
+    background: #f3f5f8;
+    padding: 30px 25px 55px;
+    font-family: "DM Sans", Arial, sans-serif;
+    color: var(--digi-text);
+}
+
+.im-container {
+    width: 100%;
+    max-width: 1550px;
+    margin: auto;
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+.im-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 23px;
+}
+
+.im-header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.im-header-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--digi-navy);
+    color: white;
+    border-radius: 10px;
+    font-size: 21px;
+    box-shadow: 0 7px 17px rgba(6,25,45,.15);
+}
+
+.im-header h1 {
+    color: var(--digi-navy);
+    font-size: 25px;
+    line-height: 1.2;
+    font-weight: 900;
+    margin: 0;
+}
+
+.im-header p {
+    color: var(--digi-muted);
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+.im-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.im-btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border: 0;
+    border-radius: 6px;
+    padding: 12px 17px;
+    background: var(--digi-red);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    cursor: pointer;
+    transition: var(--digi-ease);
+}
+
+.im-btn:hover {
+    background: var(--digi-red-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.im-btn-dark {
+    background: var(--digi-navy);
+}
+
+.im-btn-dark:hover {
+    background: var(--digi-navy-2);
+}
+
+.im-btn-light {
+    background: #fff;
+    color: var(--digi-navy);
+    border: 1px solid var(--digi-border);
+}
+
+.im-btn-light:hover {
+    color: var(--digi-red);
+    background: #fff;
+}
+
+/* =====================================
+   MESSAGES
+===================================== */
+
+.im-messages {
+    margin-bottom: 17px;
+}
+
+.im-message {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 15px;
+    border-radius: 7px;
+    background: #e9f7ef;
+    color: #187344;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.im-message.error {
+    background: #fff0ef;
+    color: #ae2822;
+}
+
+/* =====================================
+   STATISTICS
+===================================== */
+
+.im-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    margin-bottom: 22px;
+}
+
+.im-stat {
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--digi-border);
+    border-radius: 9px;
+    padding: 19px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 105px;
+    transition: var(--digi-ease);
+}
+
+.im-stat:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--digi-shadow);
+}
+
+.im-stat-label {
+    color: var(--digi-muted);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.im-stat strong {
+    display: block;
+    color: var(--digi-navy);
+    font-size: 28px;
+    line-height: 1;
+    font-weight: 900;
+    margin-top: 9px;
+}
+
+.im-stat-icon {
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    border-radius: 9px;
+    background: #eef2f7;
+    color: var(--digi-navy);
+    font-size: 18px;
+}
+
+.im-stat.red .im-stat-icon {
+    background: var(--digi-red-soft);
+    color: var(--digi-red);
+}
+
+.im-stat.green .im-stat-icon {
+    background: #eaf7ef;
+    color: #198754;
+}
+
+.im-stat.gray .im-stat-icon {
+    background: #f0f1f3;
+    color: #66717d;
+}
+
+/* =====================================
+   MAIN PANEL
+===================================== */
+
+.im-main-panel {
+    background: #fff;
+    border: 1px solid var(--digi-border);
+    border-radius: 10px;
+    overflow: visible;
+    box-shadow: 0 5px 22px rgba(6,25,45,.025);
+}
+
+.im-main-top {
+    padding: 20px 23px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    border-bottom: 1px solid var(--digi-border);
+    flex-wrap: wrap;
+}
+
+.im-main-title h2 {
+    margin: 0;
+    color: var(--digi-navy);
+    font-size: 17px;
+    font-weight: 900;
+}
+
+.im-main-title p {
+    margin: 5px 0 0;
+    color: var(--digi-muted);
+    font-size: 11px;
+}
+
+.im-tab-list {
+    display: flex;
+    gap: 5px;
+    background: #f1f3f6;
+    padding: 4px;
+    border-radius: 7px;
+}
+
+.im-tab {
+    border: 0;
+    padding: 10px 17px;
+    background: transparent;
+    color: #687482;
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: var(--digi-ease);
+}
+
+.im-tab.active {
+    background: var(--digi-navy);
+    color: #fff;
+    box-shadow: 0 3px 8px rgba(6,25,45,.14);
+}
+
+.im-tab-content {
+    display: none;
+}
+
+.im-tab-content.active {
+    display: block;
+}
+
+/* =====================================
+   FORM / ADDED MODE
+===================================== */
+
+.im-mode-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 23px;
+    gap: 12px;
+    border-bottom: 1px solid var(--digi-border);
+    background: #fcfcfd;
+    flex-wrap: wrap;
+}
+
+.im-mode-buttons {
+    display: flex;
+    gap: 7px;
+}
+
+.im-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    border: 1px solid var(--digi-border);
+    border-radius: 5px;
+    background: #fff;
+    color: #6b7683;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: var(--digi-ease);
+}
+
+.im-mode-btn.active {
+    background: var(--digi-red-soft);
+    border-color: #f2c7c4;
+    color: var(--digi-red);
+}
+
+.im-mode-info {
+    color: #87919d;
+    font-size: 11px;
+}
+
+/* =====================================
+   FORM
+===================================== */
+
+.im-form-panel {
+    display: none;
+    padding: 24px;
+}
+
+.im-form-panel.active {
+    display: block;
+}
+
+.im-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.im-form-heading-icon {
+    width: 43px;
+    height: 43px;
+    display: grid;
+    place-items: center;
+    background: var(--digi-red-soft);
+    color: var(--digi-red);
+    border-radius: 8px;
+    font-size: 17px;
+}
+
+.im-form-heading h3 {
+    color: var(--digi-navy);
+    font-size: 16px;
+    font-weight: 900;
+    margin: 0;
+}
+
+.im-form-heading p {
+    color: var(--digi-muted);
+    font-size: 11px;
+    margin: 5px 0 0;
+}
+
+.im-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px 22px;
+}
+
+.im-field {
+    min-width: 0;
+}
+
+.im-field.full {
+    grid-column: 1 / -1;
+}
+
+.im-field label {
+    display: block;
+    color: #334154;
+    font-size: 11px;
+    font-weight: 800;
+    margin-bottom: 8px;
+}
+
+.im-field label .required {
+    color: var(--digi-red);
+}
+
+.im-field input:not([type=checkbox]):not([type=file]),
+.im-field textarea,
+.im-field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    background: #fff;
+    color: var(--digi-text);
+    border: 1px solid #dfe4ea;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: .2s;
+}
+
+.im-field textarea {
+    min-height: 115px;
+    resize: vertical;
+}
+
+.im-field input:focus,
+.im-field textarea:focus,
+.im-field select:focus {
+    border-color: var(--digi-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.07);
+}
+
+.im-field input[type=file] {
+    display: block;
+    width: 100%;
+    padding: 10px;
+    background: #fafbfc;
+    border: 1px dashed #cbd2db;
+    border-radius: 5px;
+    font-size: 11px;
+}
+
+.im-field .helptext {
+    display: block;
+    color: #929ba5;
+    font-size: 10px;
+    margin-top: 6px;
+}
+
+.im-field .errorlist {
+    color: #b42318;
+    font-size: 10px;
+    margin: 6px 0 0;
+    padding-left: 15px;
+}
+
+.im-check-field {
+    min-height: 43px;
+    display: flex;
+    align-items: center;
+    padding: 10px 13px;
+    border: 1px solid var(--digi-border);
+    background: #fafbfc;
+    border-radius: 5px;
+}
+
+.im-check-field label {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    cursor: pointer;
+}
+
+.im-check-field input {
+    accent-color: var(--digi-red);
+    width: 16px;
+    height: 16px;
+}
+
+.im-image-preview {
+    display: none;
+    margin-top: 12px;
+    align-items: center;
+    gap: 12px;
+    padding: 10px;
+    background: var(--digi-ivory);
+    border-radius: 6px;
+}
+
+.im-image-preview.show {
+    display: flex;
+}
+
+.im-image-preview img {
+    width: 75px;
+    height: 60px;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.im-image-preview span {
+    color: var(--digi-muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+.im-form-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid var(--digi-border);
+}
+
+.im-form-footer small {
+    color: #929ba5;
+    font-size: 10px;
+}
+
+.im-form-actions {
+    display: flex;
+    gap: 9px;
+    flex-wrap: wrap;
+}
+
+/* =====================================
+   ADDED INDUSTRIES
+===================================== */
+
+.im-list-panel {
+    display: none;
+}
+
+.im-list-panel.active {
+    display: block;
+}
+
+.im-list-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 16px 23px;
+    border-bottom: 1px solid var(--digi-border);
+}
+
+.im-list-summary strong {
+    color: var(--digi-navy);
+    font-size: 13px;
+    font-weight: 900;
+}
+
+.im-list-summary span {
+    color: var(--digi-muted);
+    font-size: 10px;
+}
+
+/* =====================================
+   FILTER TOOLBAR
+===================================== */
+
+.im-filter-toolbar {
+    padding: 16px 20px;
+    display: grid;
+    grid-template-columns: minmax(200px, 1fr) 190px 180px auto;
+    gap: 10px;
+    align-items: center;
+    border-bottom: 1px solid var(--digi-border);
+}
+
+.im-search-box {
+    position: relative;
+}
+
+.im-search-box > i {
+    position: absolute;
+    left: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8994a0;
+    font-size: 12px;
+    pointer-events: none;
+}
+
+.im-search-box input {
+    width: 100%;
+    height: 41px;
+    padding: 10px 13px 10px 36px;
+    border: 1px solid var(--digi-border);
+    border-radius: 5px;
+    outline: none;
+    font-family: inherit;
+    font-size: 11px;
+}
+
+.im-search-box input:focus {
+    border-color: var(--digi-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.06);
+}
+
+.im-filter-select {
+    position: relative;
+    min-width: 0;
+}
+
+.im-filter-select select {
+    width: 100%;
+    height: 41px;
+    padding: 9px 30px 9px 12px;
+    appearance: none;
+    border: 1px solid var(--digi-border);
+    border-radius: 5px;
+    background: #fff;
+    color: #435164;
+    font-family: inherit;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.im-filter-select > i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #87919d;
+    font-size: 10px;
+    pointer-events: none;
+}
+
+.im-filter-select select:focus {
+    border-color: var(--digi-red);
+}
+
+.im-reset-btn {
+    height: 41px;
+    padding: 0 14px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    border: 1px solid var(--digi-border);
+    border-radius: 5px;
+    background: #fff;
+    color: #66717e;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: var(--digi-ease);
+}
+
+.im-reset-btn:hover {
+    color: var(--digi-red);
+    border-color: #e9b7b4;
+}
+
+/* =====================================
+   SEARCHABLE CUSTOM DROPDOWN
+===================================== */
+
+.im-combo {
+    position: relative;
+    width: 100%;
+}
+
+.im-combo-trigger {
+    height: 41px;
+    width: 100%;
+    padding: 0 12px;
+    border: 1px solid var(--digi-border);
+    border-radius: 5px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    color: #435164;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.im-combo-trigger:hover,
+.im-combo.open .im-combo-trigger {
+    border-color: var(--digi-red);
+}
+
+.im-combo-trigger .im-combo-value {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.im-combo-trigger i {
+    font-size: 10px;
+    color: #8994a0;
+}
+
+.im-combo-menu {
+    position: absolute;
+    display: none;
+    z-index: 30;
+    top: calc(100% + 6px);
+    left: 0;
+    width: 100%;
+    min-width: 190px;
+    background: #fff;
+    border: 1px solid var(--digi-border);
+    border-radius: 7px;
+    box-shadow: 0 14px 35px rgba(6,25,45,.13);
+    padding: 8px;
+}
+
+.im-combo.open .im-combo-menu {
+    display: block;
+}
+
+.im-combo-search {
+    position: relative;
+    margin-bottom: 7px;
+}
+
+.im-combo-search i {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8994a0;
+    font-size: 10px;
+}
+
+.im-combo-search input {
+    width: 100%;
+    height: 34px;
+    border: 1px solid var(--digi-border);
+    border-radius: 4px;
+    padding: 7px 9px 7px 28px;
+    font-size: 10px;
+    outline: none;
+}
+
+.im-combo-search input:focus {
+    border-color: var(--digi-red);
+}
+
+.im-combo-options {
+    max-height: 185px;
+    overflow-y: auto;
+}
+
+.im-combo-option {
+    width: 100%;
+    display: block;
+    text-align: left;
+    padding: 9px 10px;
+    background: transparent;
+    border: 0;
+    border-radius: 4px;
+    color: #435164;
+    font-size: 11px;
+    cursor: pointer;
+}
+
+.im-combo-option:hover,
+.im-combo-option.selected {
+    background: var(--digi-red-soft);
+    color: var(--digi-red-dark);
+}
+
+.im-combo-no-result {
+    padding: 12px 8px;
+    text-align: center;
+    color: #929ba5;
+    font-size: 10px;
+}
+
+/* Hide native filter select after custom dropdown creation */
+.im-combo-native {
+    display: none !important;
+}
+
+/* =====================================
+   TABLE
+===================================== */
+
+.im-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.im-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.im-table thead th {
+    background: #f8f9fb;
+    color: #798493;
+    padding: 14px 16px;
+    text-align: left;
+    font-size: 9px;
+    letter-spacing: .7px;
+    font-weight: 900;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.im-table tbody td {
+    padding: 14px 16px;
+    border-top: 1px solid #edf0f3;
+    color: #596778;
+    font-size: 11px;
+    vertical-align: middle;
+}
+
+.im-table tbody tr {
+    transition: background .2s;
+}
+
+.im-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.im-industry-cell {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 210px;
+}
+
+.im-thumb {
+    width: 47px;
+    height: 43px;
+    border-radius: 6px;
+    background: var(--digi-ivory);
+    object-fit: cover;
+    flex-shrink: 0;
+}
+
+.im-thumb-placeholder {
+    display: grid;
+    place-items: center;
+    color: var(--digi-red);
+    font-size: 17px;
+}
+
+.im-industry-info strong {
+    display: block;
+    color: var(--digi-navy);
+    font-size: 12px;
+    font-weight: 850;
+}
+
+.im-industry-info small {
+    display: block;
+    color: #9aa2ac;
+    font-size: 9px;
+    margin-top: 4px;
+}
+
+.im-order {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 29px;
+    height: 27px;
+    border-radius: 4px;
+    background: #f1f3f6;
+    color: var(--digi-navy);
+    font-size: 10px;
+    font-weight: 850;
+}
+
+.im-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 30px;
+    background: #e9f7ef;
+    color: #198754;
+    font-size: 9px;
+    font-weight: 850;
+}
+
+.im-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.im-status.inactive {
+    background: #f0f1f3;
+    color: #77818d;
+}
+
+.im-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.im-row-actions form {
+    margin: 0;
+}
+
+.im-action-btn {
+    width: 32px;
+    height: 32px;
+    display: inline-grid;
+    place-items: center;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.im-action-edit {
+    background: #edf2fa;
+    color: #24528c;
+}
+
+.im-action-edit:hover {
+    background: var(--digi-navy);
+    color: #fff;
+}
+
+.im-action-delete {
+    background: #fff0ef;
+    color: var(--digi-red);
+}
+
+.im-action-delete:hover {
+    background: var(--digi-red);
+    color: #fff;
+}
+
+.im-empty {
+    padding: 45px 20px !important;
+    text-align: center;
+    color: #929ba5 !important;
+}
+
+.im-empty i {
+    display: block;
+    color: #c7cdd4;
+    font-size: 25px;
+    margin-bottom: 12px;
+}
+
+.im-empty strong {
+    display: block;
+    color: var(--digi-navy);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.im-empty small {
+    font-size: 10px;
+}
+
+/* =====================================
+   TABLE FOOTER
+===================================== */
+
+.im-table-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    padding: 13px 19px;
+    border-top: 1px solid var(--digi-border);
+    color: #8a94a0;
+    font-size: 10px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width:1100px) {
+    .im-filter-toolbar {
+        grid-template-columns: minmax(200px, 1fr) 1fr 1fr auto;
+    }
+}
+
+@media(max-width:850px) {
+    .im-stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .im-filter-toolbar {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .im-search-box {
+        grid-column: 1 / -1;
+    }
+
+    .im-reset-btn {
+        width: 100%;
+    }
+}
+
+@media(max-width:600px) {
+    .im-page {
+        padding: 20px 11px 40px;
+    }
+
+    .im-header {
+        align-items: flex-start;
+    }
+
+    .im-header h1 {
+        font-size: 21px;
+    }
+
+    .im-header-actions {
+        width: 100%;
+    }
+
+    .im-header-actions a {
+        flex: 1;
+    }
+
+    .im-stats {
+        gap: 9px;
+    }
+
+    .im-stat {
+        padding: 14px;
+        min-height: 90px;
+    }
+
+    .im-stat strong {
+        font-size: 23px;
+    }
+
+    .im-stat-icon {
+        width: 35px;
+        height: 35px;
+        font-size: 14px;
+    }
+
+    .im-main-top {
+        align-items: flex-start;
+        padding: 17px;
+    }
+
+    .im-tab-list {
+        width: 100%;
+    }
+
+    .im-tab {
+        flex: 1;
+        padding: 10px 7px;
+    }
+
+    .im-mode-bar {
+        padding: 12px;
+    }
+
+    .im-mode-buttons {
+        width: 100%;
+    }
+
+    .im-mode-btn {
+        flex: 1;
+        justify-content: center;
+    }
+
+    .im-form-panel {
+        padding: 17px;
+    }
+
+    .im-form-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .im-field.full {
+        grid-column: auto;
+    }
+
+    .im-form-footer {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .im-form-actions {
+        width: 100%;
+    }
+
+    .im-form-actions button,
+    .im-form-actions a {
+        flex: 1;
+    }
+
+    .im-filter-toolbar {
+        grid-template-columns: 1fr;
+        padding: 13px;
+    }
+
+    .im-search-box {
+        grid-column: auto;
+    }
+
+    .im-list-summary {
+        padding: 14px;
+    }
+
+    .im-table-footer {
+        padding: 12px;
+    }
+}
+</style>
+
+
+<section class="im-page">
+
+<div class="im-container">
+
+    <!-- HEADER -->
+
+    <header class="im-header">
+
+        <div class="im-header-left">
+
+            <div class="im-header-icon">
+                <i class="fas fa-industry"></i>
+            </div>
+
+            <div>
+                <h1>Industry Manager</h1>
+                <p>Manage and organise the industries displayed across Eternal Group.</p>
+            </div>
+
+        </div>
+
+        <div class="im-header-actions">
+
+            <a href="{% url 'main:industry_list' %}"
+               class="im-btn im-btn-dark"
+               target="_blank">
+
+                <i class="fas fa-external-link-alt"></i>
+                View Website
+
+            </a>
+
+            <button type="button"
+                    class="im-btn"
+                    id="imQuickAdd">
+
+                <i class="fas fa-plus"></i>
+                Add Industry
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- MESSAGES -->
+
+    {% if messages %}
+
+        <div class="im-messages">
+
+            {% for message in messages %}
+
+                <div class="im-message {% if message.tags == 'error' %}error{% endif %}">
+
+                    <i class="fas fa-check-circle"></i>
+                    {{ message }}
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% endif %}
+
+
+    <!-- STATISTICS -->
+
+    <div class="im-stats">
+
+        <div class="im-stat">
+
+            <div>
+                <span class="im-stat-label">Total Industries</span>
+                <strong>{{ industry_count }}</strong>
+            </div>
+
+            <div class="im-stat-icon">
+                <i class="fas fa-industry"></i>
+            </div>
+
+        </div>
+
+
+        <div class="im-stat red">
+
+            <div>
+                <span class="im-stat-label">Active Industries</span>
+                <strong>{{ active_count }}</strong>
+            </div>
+
+            <div class="im-stat-icon">
+                <i class="fas fa-check-circle"></i>
+            </div>
+
+        </div>
+
+
+        <div class="im-stat gray">
+
+            <div>
+                <span class="im-stat-label">Inactive Industries</span>
+                <strong>{{ inactive_count }}</strong>
+            </div>
+
+            <div class="im-stat-icon">
+                <i class="fas fa-pause-circle"></i>
+            </div>
+
+        </div>
+
+
+        <div class="im-stat green">
+
+            <div>
+                <span class="im-stat-label">Currently Published</span>
+                <strong>{{ active_count }}</strong>
+            </div>
+
+            <div class="im-stat-icon">
+                <i class="fas fa-globe"></i>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- MAIN MANAGER -->
+
+    <div class="im-main-panel">
+
+        <div class="im-main-top">
+
+            <div class="im-main-title">
+
+                <h2>Industry Management</h2>
+
+                <p>Manage industry details, visibility and display order.</p>
+
+            </div>
+
+
+            <div class="im-tab-list">
+
+                <button type="button"
+                        class="im-tab active"
+                        data-tab="industries">
+
+                    <i class="fas fa-layer-group"></i>
+                    Industries
+
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <div class="im-tab-content active" id="imTab-industries">
+
+
+            <!-- FORM / ADDED SWITCH -->
+
+            <div class="im-mode-bar">
+
+                <div class="im-mode-buttons">
+
+                    <button type="button"
+                            class="im-mode-btn {% if edit_object %}active{% endif %}"
+                            data-mode="form">
+
+                        <i class="fas fa-edit"></i>
+                        Form
+
+                    </button>
+
+                    <button type="button"
+                            class="im-mode-btn {% if not edit_object %}active{% endif %}"
+                            data-mode="added">
+
+                        <i class="fas fa-list"></i>
+                        Added Industries
+
+                    </button>
+
+                </div>
+
+                <span class="im-mode-info">
+                    {% if edit_object %}
+                        Editing: {{ edit_object.name }}
+                    {% else %}
+                        Manage your industry records from one place.
+                    {% endif %}
+                </span>
+
+            </div>
+
+
+            <!-- =================================
+                 FORM MODE
+            ================================== -->
+
+            <div class="im-form-panel {% if edit_object %}active{% endif %}"
+                 id="imFormPanel">
+
+                <div class="im-form-heading">
+
+                    <div class="im-form-heading-icon">
+                        <i class="fas fa-industry"></i>
+                    </div>
+
+                    <div>
+
+                        <h3>
+                            {% if edit_object %}
+                                Update Industry
+                            {% else %}
+                                Add New Industry
+                            {% endif %}
+                        </h3>
+
+                        <p>
+                            Enter the details that will appear on the
+                            public Industries We Serve page.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      id="industryForm">
+
+                    {% csrf_token %}
+
+                    {% if edit_object %}
+
+                        <input type="hidden"
+                               name="object_id"
+                               value="{{ edit_object.pk }}">
+
+                    {% endif %}
+
+
+                    <div class="im-form-grid">
+
+
+                        <!-- NAME -->
+
+                        <div class="im-field">
+
+                            <label for="{{ form.name.id_for_label }}">
+                                Industry Name <span class="required">*</span>
+                            </label>
+
+                            {{ form.name }}
+
+                            {{ form.name.errors }}
+
+                        </div>
+
+
+                        <!-- SHORT DESCRIPTION -->
+
+                        <div class="im-field">
+
+                            <label for="{{ form.short_description.id_for_label }}">
+                                Short Description
+                            </label>
+
+                            {{ form.short_description }}
+
+                            {{ form.short_description.errors }}
+
+                        </div>
+
+
+                        <!-- FULL DESCRIPTION -->
+
+                        <div class="im-field full">
+
+                            <label for="{{ form.description.id_for_label }}">
+                                Full Description
+                            </label>
+
+                            {{ form.description }}
+
+                            {{ form.description.errors }}
+
+                        </div>
+
+
+                        <!-- IMAGE -->
+
+                        <div class="im-field">
+
+                            <label for="{{ form.image.id_for_label }}">
+                                Industry Image
+                            </label>
+
+                            {{ form.image }}
+
+                            {% if form.image.errors %}
+                                {{ form.image.errors }}
+                            {% endif %}
+
+                            <div class="im-image-preview" id="imImagePreview">
+
+                                <img id="imPreviewImage" src="" alt="Preview">
+
+                                <span id="imPreviewName"></span>
+
+                            </div>
+
+                            {% if edit_object and edit_object.image %}
+
+                                <div class="im-image-preview show">
+
+                                    <img src="{{ edit_object.image.url }}"
+                                         alt="{{ edit_object.name }}">
+
+                                    <span>Current image</span>
+
+                                </div>
+
+                            {% endif %}
+
+                        </div>
+
+
+                        <!-- ICON -->
+
+                        <div class="im-field">
+
+                            <label for="{{ form.icon.id_for_label }}">
+                                Font Awesome Icon Class
+                            </label>
+
+                            {{ form.icon }}
+
+                            {{ form.icon.errors }}
+
+                            <small class="helptext">
+                                Example: fas fa-heartbeat, fas fa-building
+                            </small>
+
+                        </div>
+
+
+                        <!-- DISPLAY ORDER -->
+
+                        <div class="im-field">
+
+                            <label for="{{ form.display_order.id_for_label }}">
+                                Display Order
+                            </label>
+
+                            {{ form.display_order }}
+
+                            {{ form.display_order.errors }}
+
+                        </div>
+
+
+                        <!-- STATUS -->
+
+                        <div class="im-field">
+
+                            <label>Industry Visibility</label>
+
+                            <div class="im-check-field">
+
+                                <label for="{{ form.is_active.id_for_label }}">
+
+                                    {{ form.is_active }}
+
+                                    <span>
+                                        Active — display this industry on the website
+                                    </span>
+
+                                </label>
+
+                            </div>
+
+                            {{ form.is_active.errors }}
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="im-form-footer">
+
+                        <small>
+                            <i class="fas fa-info-circle"></i>
+                            Fields marked with * are required.
+                        </small>
+
+                        <div class="im-form-actions">
+
+                            {% if edit_object %}
+
+                                <a href="{% url 'main:industry_manager' %}"
+                                   class="im-btn im-btn-light">
+
+                                    <i class="fas fa-times"></i>
+                                    Cancel
+
+                                </a>
+
+                            {% endif %}
+
+
+                            <button type="submit"
+                                    name="action"
+                                    value="save"
+                                    class="im-btn">
+
+                                {% if edit_object %}
+
+                                    <i class="fas fa-save"></i>
+                                    Update Industry
+
+                                {% else %}
+
+                                    <i class="fas fa-plus"></i>
+                                    Save Industry
+
+                                {% endif %}
+
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- =================================
+                 ADDED INDUSTRIES MODE
+            ================================== -->
+
+            <div class="im-list-panel {% if not edit_object %}active{% endif %}"
+                 id="imListPanel">
+
+
+                <div class="im-list-summary">
+
+                    <div>
+                        <strong>All Industries</strong>
+                        <span id="imResultText">
+                            Showing {{ industries|length }} records
+                        </span>
+                    </div>
+
+                    <span>
+                        <i class="fas fa-database"></i>
+                        Industry Directory
+                    </span>
+
+                </div>
+
+
+                <!-- FILTER TOOLBAR -->
+
+                <div class="im-filter-toolbar">
+
+
+                    <!-- SEARCH -->
+
+                    <div class="im-search-box">
+
+                        <i class="fas fa-search"></i>
+
+                        <input type="search"
+                               id="imSearch"
+                               placeholder="Search by industry name, slug or description..."
+                               autocomplete="off">
+
+                    </div>
+
+
+                    <!-- STATUS FILTER -->
+
+                    <div class="im-filter-select">
+
+                        <select id="imStatusFilter">
+
+                            <option value="all">All Status</option>
+
+                            <option value="active">Active</option>
+
+                            <option value="inactive">Inactive</option>
+
+                        </select>
+
+                        <i class="fas fa-chevron-down"></i>
+
+                    </div>
+
+
+                    <!-- SORT FILTER -->
+
+                    <div class="im-filter-select">
+
+                        <select id="imSortFilter">
+
+                            <option value="default">Default Order</option>
+
+                            <option value="name-asc">Name: A to Z</option>
+
+                            <option value="name-desc">Name: Z to A</option>
+
+                            <option value="order-asc">Display Order: Low to High</option>
+
+                            <option value="order-desc">Display Order: High to Low</option>
+
+                        </select>
+
+                        <i class="fas fa-chevron-down"></i>
+
+                    </div>
+
+
+                    <!-- RESET -->
+
+                    <button type="button"
+                            class="im-reset-btn"
+                            id="imResetFilters">
+
+                        <i class="fas fa-undo"></i>
+                        Reset
+
+                    </button>
+
+                </div>
+
+
+                <!-- TABLE -->
+
+                <div class="im-table-wrap">
+
+                    <table class="im-table" id="imIndustryTable">
+
+                        <thead>
+
+                            <tr>
+
+                                <th>Industry</th>
+
+                                <th>Display Order</th>
+
+                                <th>Status</th>
+
+                                <th>Created</th>
+
+                                <th>Actions</th>
+
+                            </tr>
+
+                        </thead>
+
+
+                        <tbody id="imTableBody">
+
+                            {% for obj in industries %}
+
+                                <tr class="im-industry-row"
+
+                                    data-name="{{ obj.name|lower }}"
+
+                                    data-slug="{{ obj.slug|lower }}"
+
+                                    data-description="{{ obj.short_description|lower }} {{ obj.description|lower }}"
+
+                                    data-status="{% if obj.is_active %}active{% else %}inactive{% endif %}"
+
+                                    data-order="{{ obj.display_order }}"
+
+                                    data-created="{{ obj.created_at|date:'Y-m-d' }}"
+
+                                    data-edit-url="?edit={{ obj.pk }}">
+
+
+                                    <!-- INDUSTRY -->
+
+                                    <td>
+
+                                        <div class="im-industry-cell">
+
+                                            {% if obj.image %}
+
+                                                <img class="im-thumb"
+                                                     src="{{ obj.image.url }}"
+                                                     alt="{{ obj.name }}">
+
+                                            {% else %}
+
+                                                <div class="im-thumb im-thumb-placeholder">
+
+                                                    <i class="fas fa-industry"></i>
+
+                                                </div>
+
+                                            {% endif %}
+
+
+                                            <div class="im-industry-info">
+
+                                                <strong>{{ obj.name }}</strong>
+
+                                                <small>{{ obj.slug }}</small>
+
+                                            </div>
+
+                                        </div>
+
+                                    </td>
+
+
+                                    <!-- ORDER -->
+
+                                    <td>
+
+                                        <span class="im-order">
+                                            {{ obj.display_order }}
+                                        </span>
+
+                                    </td>
+
+
+                                    <!-- STATUS -->
+
+                                    <td>
+
+                                        {% if obj.is_active %}
+
+                                            <span class="im-status">
+                                                Active
+                                            </span>
+
+                                        {% else %}
+
+                                            <span class="im-status inactive">
+                                                Inactive
+                                            </span>
+
+                                        {% endif %}
+
+                                    </td>
+
+
+                                    <!-- CREATED -->
+
+                                    <td>
+                                        {{ obj.created_at|date:"d M Y" }}
+                                    </td>
+
+
+                                    <!-- ACTIONS -->
+
+                                    <td>
+
+                                        <div class="im-row-actions">
+
+                                            <a href="?edit={{ obj.pk }}"
+                                               class="im-action-btn im-action-edit"
+                                               title="Edit Industry">
+
+                                                <i class="fas fa-pen"></i>
+
+                                            </a>
+
+
+                                            <form method="post"
+                                                  onsubmit="return confirm('Are you sure you want to delete {{ obj.name|escapejs }}?');">
+
+                                                {% csrf_token %}
+
+                                                <input type="hidden"
+                                                       name="object_id"
+                                                       value="{{ obj.pk }}">
+
+                                                <button type="submit"
+                                                        name="action"
+                                                        value="delete"
+                                                        class="im-action-btn im-action-delete"
+                                                        title="Delete Industry">
+
+                                                    <i class="fas fa-trash-alt"></i>
+
+                                                </button>
+
+                                            </form>
+
+                                        </div>
+
+                                    </td>
+
+                                </tr>
+
+                            {% empty %}
+
+                                <tr id="imNoDataRow">
+
+                                    <td colspan="5" class="im-empty">
+
+                                        <i class="fas fa-folder-open"></i>
+
+                                        <strong>No industries added yet</strong>
+
+                                        <small>
+                                            Click Add Industry to create your first record.
+                                        </small>
+
+                                    </td>
+
+                                </tr>
+
+                            {% endfor %}
+
+
+                            <tr id="imNoResults" style="display:none;">
+
+                                <td colspan="5" class="im-empty">
+
+                                    <i class="fas fa-search"></i>
+
+                                    <strong>No matching industries found</strong>
+
+                                    <small>
+                                        Try changing your search or filters.
+                                    </small>
+
+                                </td>
+
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <div class="im-table-footer">
+
+                    <span id="imFooterCount">
+                        {{ industries|length }} industry records
+                    </span>
+
+                    <span>
+                        Eternal Group · Industry Management
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    /* =====================================
+       ELEMENTS
+    ===================================== */
+
+    const formPanel = document.getElementById("imFormPanel");
+    const listPanel = document.getElementById("imListPanel");
+
+    const modeButtons = document.querySelectorAll(".im-mode-btn");
+
+    const searchInput = document.getElementById("imSearch");
+    const statusFilter = document.getElementById("imStatusFilter");
+    const sortFilter = document.getElementById("imSortFilter");
+
+    const tableBody = document.getElementById("imTableBody");
+
+    const noResults = document.getElementById("imNoResults");
+
+    const resultText = document.getElementById("imResultText");
+    const footerCount = document.getElementById("imFooterCount");
+
+    const resetButton = document.getElementById("imResetFilters");
+
+
+    /* =====================================
+       MODE SWITCH
+    ===================================== */
+
+    function switchMode(mode) {
+
+        modeButtons.forEach(function (button) {
+            button.classList.toggle(
+                "active",
+                button.dataset.mode === mode
+            );
+        });
+
+        formPanel.classList.toggle("active", mode === "form");
+        listPanel.classList.toggle("active", mode === "added");
+
+    }
+
+
+    modeButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            switchMode(button.dataset.mode);
+
+        });
+
+    });
+
+
+    /* =====================================
+       QUICK ADD
+    ===================================== */
+
+    const quickAdd = document.getElementById("imQuickAdd");
+
+    if (quickAdd) {
+
+        quickAdd.addEventListener("click", function () {
+
+            switchMode("form");
+
+            document.getElementById("industryForm").scrollIntoView({
+                behavior: "smooth",
+                block: "start"
+            });
+
+        });
+
+    }
+
+
+    /* =====================================
+       IMAGE PREVIEW
+    ===================================== */
+
+    const imageInput = document.querySelector(
+        '#id_image'
+    );
+
+    const imagePreview = document.getElementById(
+        "imImagePreview"
+    );
+
+    const previewImage = document.getElementById(
+        "imPreviewImage"
+    );
+
+    const previewName = document.getElementById(
+        "imPreviewName"
+    );
+
+    if (imageInput) {
+
+        imageInput.addEventListener("change", function () {
+
+            const file = this.files[0];
+
+            if (!file) {
+                imagePreview.classList.remove("show");
+                return;
+            }
+
+            if (!file.type.startsWith("image/")) {
+                alert("Please select a valid image file.");
+                this.value = "";
+                imagePreview.classList.remove("show");
+                return;
+            }
+
+            previewImage.src = URL.createObjectURL(file);
+            previewName.textContent = file.name;
+
+            imagePreview.classList.add("show");
+
+        });
+
+    }
+
+
+    /* =====================================
+       TABLE FILTERING
+    ===================================== */
+
+    let rows = Array.from(
+        document.querySelectorAll(".im-industry-row")
+    );
+
+
+    function filterIndustries() {
+
+        const searchValue = searchInput.value
+            .trim()
+            .toLowerCase();
+
+        const statusValue = statusFilter.value;
+
+        const sortValue = sortFilter.value;
+
+
+        let filteredRows = rows.filter(function (row) {
+
+            const name = row.dataset.name || "";
+            const slug = row.dataset.slug || "";
+            const description = row.dataset.description || "";
+            const status = row.dataset.status || "";
+
+            const searchMatch =
+                name.includes(searchValue) ||
+                slug.includes(searchValue) ||
+                description.includes(searchValue);
+
+            const statusMatch =
+                statusValue === "all" ||
+                status === statusValue;
+
+            return searchMatch && statusMatch;
+
+        });
+
+
+        /* SORT */
+
+        filteredRows.sort(function (a, b) {
+
+            const nameA = a.dataset.name || "";
+            const nameB = b.dataset.name || "";
+
+            const orderA = Number(a.dataset.order || 0);
+            const orderB = Number(b.dataset.order || 0);
+
+            switch (sortValue) {
+
+                case "name-asc":
+                    return nameA.localeCompare(nameB);
+
+                case "name-desc":
+                    return nameB.localeCompare(nameA);
+
+                case "order-asc":
+                    return orderA - orderB;
+
+                case "order-desc":
+                    return orderB - orderA;
+
+                default:
+                    return rows.indexOf(a) - rows.indexOf(b);
+
+            }
+
+        });
+
+
+        /* REBUILD TABLE */
+
+        filteredRows.forEach(function (row) {
+            tableBody.insertBefore(row, noResults);
+        });
+
+
+        /* HIDE NONMATCHING ROWS */
+
+        rows.forEach(function (row) {
+
+            row.style.display =
+                filteredRows.includes(row) ? "" : "none";
+
+        });
+
+
+        /* EMPTY RESULT */
+
+        noResults.style.display =
+            filteredRows.length === 0 ? "" : "none";
+
+
+        /* COUNTS */
+
+        const total = filteredRows.length;
+
+        resultText.textContent =
+            "Showing " + total + " of " + rows.length + " records";
+
+        footerCount.textContent =
+            total + " matching industry records";
+
+    }
+
+
+    if (searchInput) {
+        searchInput.addEventListener("input", filterIndustries);
+    }
+
+    if (statusFilter) {
+        statusFilter.addEventListener("change", filterIndustries);
+    }
+
+    if (sortFilter) {
+        sortFilter.addEventListener("change", filterIndustries);
+    }
+
+
+    /* =====================================
+       RESET FILTERS
+    ===================================== */
+
+    if (resetButton) {
+
+        resetButton.addEventListener("click", function () {
+
+            searchInput.value = "";
+            statusFilter.value = "all";
+            sortFilter.value = "default";
+
+            filterIndustries();
+
+        });
+
+    }
+
+
+    /* =====================================
+       SEARCHABLE CUSTOM DROPDOWNS
+       Wraps native filter selects.
+    ===================================== */
+
+    function createSearchableDropdown(selectElement) {
+
+        if (!selectElement) return;
+
+        const wrapper = document.createElement("div");
+        wrapper.className = "im-combo";
+
+        const trigger = document.createElement("button");
+        trigger.type = "button";
+        trigger.className = "im-combo-trigger";
+
+        const selectedValue = document.createElement("span");
+        selectedValue.className = "im-combo-value";
+
+        const arrow = document.createElement("i");
+        arrow.className = "fas fa-chevron-down";
+
+        trigger.appendChild(selectedValue);
+        trigger.appendChild(arrow);
+
+        const menu = document.createElement("div");
+        menu.className = "im-combo-menu";
+
+        const searchWrap = document.createElement("div");
+        searchWrap.className = "im-combo-search";
+
+        const searchIcon = document.createElement("i");
+        searchIcon.className = "fas fa-search";
+
+        const dropdownSearch = document.createElement("input");
+        dropdownSearch.type = "search";
+        dropdownSearch.placeholder = "Search options...";
+        dropdownSearch.autocomplete = "off";
+
+        searchWrap.appendChild(searchIcon);
+        searchWrap.appendChild(dropdownSearch);
+
+        const optionsContainer = document.createElement("div");
+        optionsContainer.className = "im-combo-options";
+
+        menu.appendChild(searchWrap);
+        menu.appendChild(optionsContainer);
+
+        wrapper.appendChild(trigger);
+        wrapper.appendChild(menu);
+
+        selectElement.parentNode.insertBefore(
+            wrapper,
+            selectElement
+        );
+
+        selectElement.classList.add("im-combo-native");
+
+
+        function renderOptions() {
+
+            optionsContainer.innerHTML = "";
+
+            const query = dropdownSearch.value
+                .trim()
+                .toLowerCase();
+
+            let visibleCount = 0;
+
+            Array.from(selectElement.options).forEach(function (option) {
+
+                if (!option.value && option.value !== "") return;
+
+                const label = option.textContent.trim();
+
+                if (!label.toLowerCase().includes(query)) return;
+
+                visibleCount++;
+
+                const optionButton = document.createElement("button");
+
+                optionButton.type = "button";
+                optionButton.className = "im-combo-option";
+
+                if (option.value === selectElement.value) {
+                    optionButton.classList.add("selected");
+                }
+
+                optionButton.textContent = label;
+
+                optionButton.addEventListener("click", function () {
+
+                    selectElement.value = option.value;
+
+                    selectedValue.textContent = label;
+
+                    wrapper.classList.remove("open");
+
+                    dropdownSearch.value = "";
+
+                    renderOptions();
+
+                    selectElement.dispatchEvent(
+                        new Event("change", { bubbles: true })
+                    );
+
+                });
+
+                optionsContainer.appendChild(optionButton);
+
+            });
+
+
+            if (visibleCount === 0) {
+
+                const empty = document.createElement("div");
+
+                empty.className = "im-combo-no-result";
+                empty.textContent = "No options found";
+
+                optionsContainer.appendChild(empty);
+
+            }
+
+        }
+
+
+        function updateSelected() {
+
+            const selectedOption = selectElement.options[
+                selectElement.selectedIndex
+            ];
+
+            selectedValue.textContent =
+                selectedOption ? selectedOption.textContent : "Select";
+
+            renderOptions();
+
+        }
+
+
+        trigger.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            document.querySelectorAll(".im-combo.open").forEach(
+                function (item) {
+
+                    if (item !== wrapper) {
+                        item.classList.remove("open");
+                    }
+
+                }
+            );
+
+            wrapper.classList.toggle("open");
+
+            if (wrapper.classList.contains("open")) {
+
+                dropdownSearch.value = "";
+
+                renderOptions();
+
+                setTimeout(function () {
+                    dropdownSearch.focus();
+                }, 30);
+
+            }
+
+        });
+
+
+        dropdownSearch.addEventListener("input", renderOptions);
+
+        selectElement.addEventListener("change", updateSelected);
+
+        updateSelected();
+
+    }
+
+
+    createSearchableDropdown(statusFilter);
+    createSearchableDropdown(sortFilter);
+
+
+    /* =====================================
+       CLOSE DROPDOWNS OUTSIDE
+    ===================================== */
+
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".im-combo")) {
+
+            document.querySelectorAll(".im-combo.open").forEach(
+                function (item) {
+                    item.classList.remove("open");
+                }
+            );
+
+        }
+
+    });
+
+
+    /* =====================================
+       ESCAPE KEY
+    ===================================== */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            document.querySelectorAll(".im-combo.open").forEach(
+                function (item) {
+                    item.classList.remove("open");
+                }
+            );
+
+        }
+
+    });
+
+
+    /* INITIALISE */
+
+    filterIndustries();
+
+});
+</script>
+
+{% endblock %}

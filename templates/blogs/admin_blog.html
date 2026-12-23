@@ -1,0 +1,1251 @@
+
+{% extends "accounts/admin_base.html" %}
+{% load static %}
+
+{% block title %}Blog Management | Eternal Group{% endblock %}
+
+{% block content %}
+
+<style>
+/* =====================================================
+   ETERNAL GROUP — BLOG ADMIN
+===================================================== */
+.blog-admin,
+.blog-admin * {
+    box-sizing: border-box;
+}
+
+.blog-admin {
+    --navy: #061b2e;
+    --navy-light: #102f49;
+    --red: #c82e28;
+    --red-dark: #a9211d;
+    --bg: #f4f6f9;
+    --border: #e7ebf0;
+    --muted: #788697;
+    --text: #253448;
+    width: 100%;
+    max-width: 1500px;
+    margin: auto;
+    padding: 30px;
+    color: var(--text);
+    font-family: "DM Sans", "Segoe UI", Arial, sans-serif;
+}
+
+/* Header */
+.blog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-bottom: 28px;
+}
+
+.blog-header-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.blog-header-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 15px;
+    background: #fcebea;
+    color: var(--red);
+    font-size: 23px;
+}
+
+.blog-header h1 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 27px;
+    font-weight: 850;
+    letter-spacing: -.7px;
+}
+
+.blog-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.blog-header-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Buttons */
+.blog-btn {
+    min-height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 18px;
+    border: 1px solid var(--red);
+    border-radius: 8px;
+    background: var(--red);
+    color: #fff !important;
+    text-decoration: none !important;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s ease;
+}
+
+.blog-btn:hover {
+    background: var(--red-dark);
+    border-color: var(--red-dark);
+    transform: translateY(-2px);
+}
+
+.blog-btn-secondary {
+    color: var(--navy) !important;
+    background: #fff;
+    border-color: var(--border);
+}
+
+.blog-btn-secondary:hover {
+    background: #f1f4f8;
+    border-color: #cbd4df;
+}
+
+.blog-btn-danger {
+    background: #dc3545;
+    border-color: #dc3545;
+}
+
+.blog-btn-danger:hover {
+    background: #b42332;
+    border-color: #b42332;
+}
+
+/* Statistics */
+.blog-stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.blog-stat {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    min-height: 135px;
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: 0 5px 20px rgba(6, 27, 46, .035);
+    transition: .25s ease;
+}
+
+.blog-stat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(6, 27, 46, .08);
+}
+
+.blog-stat-label {
+    display: block;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+.blog-stat h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.blog-stat-icon {
+    width: 51px;
+    height: 51px;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    border-radius: 13px;
+    background: #fcebea;
+    color: var(--red);
+    font-size: 21px;
+}
+
+.blog-stat:nth-child(2) .blog-stat-icon {
+    background: #e8f7ef;
+    color: #16834b;
+}
+
+.blog-stat:nth-child(3) .blog-stat-icon {
+    background: #fff4df;
+    color: #b77a12;
+}
+
+/* Messages */
+.blog-messages {
+    margin-bottom: 20px;
+}
+
+.blog-message {
+    padding: 14px 17px;
+    margin-bottom: 10px;
+    border: 1px solid #c7ead5;
+    border-radius: 9px;
+    background: #eaf8ef;
+    color: #176c3b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.blog-message.error {
+    border-color: #f5c6cb;
+    background: #fff0f1;
+    color: #b42318;
+}
+
+.blog-message.warning {
+    border-color: #f3dfb0;
+    background: #fff8e9;
+    color: #9a6700;
+}
+
+/* Main panel */
+.blog-panel {
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 5px 22px rgba(6, 27, 46, .035);
+}
+
+.blog-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.blog-panel-header h2 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 18px;
+    font-weight: 850;
+}
+
+.blog-panel-header p {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Search */
+.blog-search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.blog-search input {
+    flex: 1;
+    min-width: 0;
+    height: 44px;
+    padding: 0 15px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #fafbfd;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.blog-search input:focus {
+    border-color: var(--red);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(200, 46, 40, .07);
+}
+
+/* Table */
+.blog-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.blog-table {
+    width: 100%;
+    min-width: 850px;
+    border-collapse: collapse;
+}
+
+.blog-table th {
+    padding: 15px 13px;
+    border-bottom: 1px solid var(--border);
+    background: #f7f9fb;
+    color: #657589;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: .8px;
+    text-align: left;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+
+.blog-table td {
+    padding: 16px 13px;
+    border-bottom: 1px solid #edf0f4;
+    color: #526174;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.blog-table tbody tr {
+    transition: .2s ease;
+}
+
+.blog-table tbody tr:hover {
+    background: #fafbfd;
+}
+
+.blog-thumb {
+    width: 75px;
+    height: 55px;
+    display: block;
+    object-fit: cover;
+    border-radius: 8px;
+    background: #f0f2f5;
+}
+
+.blog-title-cell {
+    max-width: 260px;
+    min-width: 190px;
+    color: var(--navy) !important;
+    font-size: 13px !important;
+    font-weight: 800;
+    line-height: 1.5;
+}
+
+.blog-category {
+    display: inline-block;
+    padding: 6px 10px;
+    border-radius: 6px;
+    background: #eef2f7;
+    color: #526174;
+    font-size: 10px;
+    font-weight: 750;
+}
+
+.blog-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 11px;
+    border-radius: 30px;
+    font-size: 10px;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.blog-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.status-published {
+    background: #e7f7ee;
+    color: #16834b;
+}
+
+.status-draft {
+    background: #fff4df;
+    color: #a36a00;
+}
+
+.blog-featured-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: #b77a12;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.blog-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.blog-actions .blog-btn {
+    min-height: 33px;
+    padding: 0 11px;
+    font-size: 11px;
+}
+
+/* Form */
+.blog-form-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 290px;
+    gap: 22px;
+    align-items: start;
+}
+
+.blog-form-main,
+.blog-form-side {
+    display: grid;
+    gap: 20px;
+    min-width: 0;
+}
+
+.blog-form-section {
+    padding: 24px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.blog-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding-bottom: 17px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.blog-section-heading i {
+    width: 39px;
+    height: 39px;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #fcebea;
+    color: var(--red);
+    font-size: 15px;
+}
+
+.blog-section-heading h3 {
+    margin: 0;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.blog-section-heading p {
+    margin: 4px 0 0;
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.blog-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 19px;
+}
+
+.blog-field {
+    min-width: 0;
+}
+
+.blog-field.full {
+    grid-column: 1 / -1;
+}
+
+.blog-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: #344054;
+    font-size: 12px;
+    font-weight: 750;
+}
+
+.blog-field input:not([type="checkbox"]):not([type="file"]),
+.blog-field select,
+.blog-field textarea {
+    width: 100%;
+    min-height: 44px;
+    padding: 11px 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #fafbfd;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 12px;
+    transition: .2s;
+}
+
+.blog-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.blog-field input:focus,
+.blog-field select:focus,
+.blog-field textarea:focus {
+    border-color: var(--red);
+    background: #fff;
+    box-shadow: 0 0 0 3px rgba(200, 46, 40, .07);
+}
+
+.blog-field input[type="file"] {
+    width: 100%;
+    font-size: 12px;
+}
+
+.blog-field .errorlist,
+.blog-field ul.errorlist {
+    padding-left: 18px;
+    margin: 6px 0;
+    color: #dc3545;
+    font-size: 11px;
+}
+
+.blog-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: #fafbfd;
+}
+
+.blog-checkbox input {
+    width: 17px;
+    height: 17px;
+    accent-color: var(--red);
+}
+
+.blog-checkbox label {
+    margin: 0;
+    cursor: pointer;
+}
+
+.blog-current-image {
+    width: 100%;
+    max-width: 190px;
+    height: 115px;
+    display: block;
+    margin-bottom: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    object-fit: cover;
+}
+
+/* SEO side card */
+.blog-seo-card {
+    padding: 22px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fafbfd;
+}
+
+.blog-seo-card h3 {
+    margin: 0 0 7px;
+    color: var(--navy);
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.blog-seo-card > p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.blog-seo-card .blog-field {
+    margin-bottom: 17px;
+}
+
+.blog-seo-card textarea {
+    min-height: 110px;
+}
+
+.blog-form-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 22px;
+}
+
+/* Empty state */
+.blog-empty {
+    padding: 55px 20px;
+    text-align: center;
+}
+
+.blog-empty-icon {
+    width: 65px;
+    height: 65px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 18px;
+    border-radius: 18px;
+    background: #fcebea;
+    color: var(--red);
+    font-size: 25px;
+}
+
+.blog-empty h3 {
+    margin: 0 0 8px;
+    color: var(--navy);
+    font-size: 17px;
+}
+
+.blog-empty p {
+    margin: 0 0 20px;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* Delete confirmation */
+.blog-confirm {
+    max-width: 620px;
+    margin: 45px auto;
+    padding: 45px 30px;
+    text-align: center;
+}
+
+.blog-confirm-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    margin: 0 auto 22px;
+    border-radius: 22px;
+    background: #fff0f1;
+    color: #dc3545;
+    font-size: 28px;
+}
+
+.blog-confirm h2 {
+    margin: 0 0 13px;
+    color: var(--navy);
+    font-size: 23px;
+    font-weight: 850;
+}
+
+.blog-confirm p {
+    margin: 0 auto 25px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+.blog-confirm-actions {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+/* Responsive */
+@media(max-width: 1100px) {
+    .blog-form-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-form-side {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media(max-width: 800px) {
+    .blog-admin {
+        padding: 22px 16px;
+    }
+
+    .blog-stats {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .blog-form-side {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 560px) {
+    .blog-admin {
+        padding: 18px 12px;
+    }
+
+    .blog-header h1 {
+        font-size: 22px;
+    }
+
+    .blog-header-actions,
+    .blog-header-actions .blog-btn {
+        width: 100%;
+    }
+
+    .blog-stats {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .blog-stat {
+        min-height: 110px;
+        padding: 19px;
+    }
+
+    .blog-panel {
+        padding: 16px;
+    }
+
+    .blog-search {
+        flex-direction: column;
+    }
+
+    .blog-search .blog-btn {
+        width: 100%;
+    }
+
+    .blog-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .blog-field.full {
+        grid-column: auto;
+    }
+
+    .blog-form-section {
+        padding: 17px;
+    }
+
+    .blog-form-actions {
+        flex-direction: column;
+    }
+
+    .blog-form-actions .blog-btn {
+        width: 100%;
+    }
+
+    .blog-confirm {
+        padding: 30px 15px;
+    }
+
+    .blog-confirm-actions {
+        flex-direction: column;
+    }
+
+    .blog-confirm-actions .blog-btn {
+        width: 100%;
+    }
+}
+</style>
+
+<div class="blog-admin">
+
+    <!-- PAGE HEADER -->
+    <header class="blog-header">
+
+        <div class="blog-header-left">
+            <div class="blog-header-icon">
+                <i class="fas fa-newspaper"></i>
+            </div>
+
+            <div>
+                <h1>
+                    {% if action == 'create' %}
+                        Create Blog
+                    {% elif action == 'edit' %}
+                        Edit Blog
+                    {% elif action == 'delete' %}
+                        Delete Blog
+                    {% else %}
+                        Blog Management
+                    {% endif %}
+                </h1>
+
+                <p>Manage articles, publishing and SEO for Eternal Group.</p>
+            </div>
+        </div>
+
+        <div class="blog-header-actions">
+            {% if action == 'list' %}
+                <a href="{% url 'main:blog_create' %}" class="blog-btn">
+                    <i class="fas fa-plus"></i>
+                    Create New Blog
+                </a>
+            {% else %}
+                <a href="{% url 'main:blog_manage' %}" class="blog-btn blog-btn-secondary">
+                    <i class="fas fa-arrow-left"></i>
+                    Back to Blogs
+                </a>
+            {% endif %}
+        </div>
+
+    </header>
+
+    <!-- DJANGO MESSAGES -->
+    {% if messages %}
+        <div class="blog-messages">
+            {% for message in messages %}
+                <div class="blog-message
+                    {% if message.tags == 'error' %}error
+                    {% elif message.tags == 'warning' %}warning
+                    {% endif %}">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    <!-- BLOG LIST -->
+    {% if action == 'list' %}
+
+        <section class="blog-stats">
+
+            <div class="blog-stat">
+                <div>
+                    <span class="blog-stat-label">Total Articles</span>
+                    <h2>{{ total_blogs|default:0 }}</h2>
+                </div>
+                <div class="blog-stat-icon">
+                    <i class="fas fa-newspaper"></i>
+                </div>
+            </div>
+
+            <div class="blog-stat">
+                <div>
+                    <span class="blog-stat-label">Published Articles</span>
+                    <h2>{{ published_count|default:0 }}</h2>
+                </div>
+                <div class="blog-stat-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+            </div>
+
+            <div class="blog-stat">
+                <div>
+                    <span class="blog-stat-label">Draft Articles</span>
+                    <h2>{{ draft_count|default:0 }}</h2>
+                </div>
+                <div class="blog-stat-icon">
+                    <i class="fas fa-file-pen"></i>
+                </div>
+            </div>
+
+        </section>
+
+        <section class="blog-panel">
+
+            <div class="blog-panel-header">
+                <div>
+                    <h2>All Blog Articles</h2>
+                    <p>View and manage your published and draft articles.</p>
+                </div>
+            </div>
+
+            <form method="GET" class="blog-search">
+                <input
+                    type="text"
+                    name="q"
+                    placeholder="Search by blog title or category..."
+                    value="{{ request.GET.q|default:'' }}"
+                >
+
+                <button type="submit" class="blog-btn">
+                    <i class="fas fa-search"></i>
+                    Search
+                </button>
+
+                {% if request.GET.q %}
+                    <a href="{% url 'main:blog_manage' %}"
+                       class="blog-btn blog-btn-secondary">
+                        Clear
+                    </a>
+                {% endif %}
+            </form>
+
+            <div class="blog-table-wrapper">
+                <table class="blog-table">
+
+                    <thead>
+                        <tr>
+                            <th>Featured Image</th>
+                            <th>Article Details</th>
+                            <th>Category</th>
+                            <th>Status</th>
+                            <th>Featured</th>
+                            <th>Created</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        {% for item in blogs %}
+                            <tr>
+
+                                <td>
+                                    {% if item.featured_image %}
+                                        <img
+                                            src="{{ item.featured_image.url }}"
+                                            class="blog-thumb"
+                                            alt="{{ item.title }}"
+                                        >
+                                    {% else %}
+                                        <div class="blog-thumb"
+                                             style="display:grid;place-items:center;color:#9aa7b5;">
+                                            <i class="fas fa-image"></i>
+                                        </div>
+                                    {% endif %}
+                                </td>
+
+                                <td class="blog-title-cell">
+                                    {{ item.title }}
+                                </td>
+
+                                <td>
+                                    <span class="blog-category">
+                                        {{ item.category|default:"Uncategorized" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <span class="blog-status
+                                        {% if item.status == 'published' %}
+                                            status-published
+                                        {% else %}
+                                            status-draft
+                                        {% endif %}">
+                                        {{ item.get_status_display }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    {% if item.is_featured %}
+                                        <span class="blog-featured-label">
+                                            <i class="fas fa-star"></i> Featured
+                                        </span>
+                                    {% else %}
+                                        <span style="color:#9aa7b5;">—</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {{ item.created_at|date:"d M Y" }}
+                                </td>
+
+                                <td>
+                                    <div class="blog-actions">
+
+                                        <a
+                                            href="{% url 'main:blog_edit' item.pk %}"
+                                            class="blog-btn"
+                                            title="Edit blog"
+                                        >
+                                            <i class="fas fa-pen"></i>
+                                            Edit
+                                        </a>
+
+                                        <a
+                                            href="{% url 'main:blog_delete' item.pk %}"
+                                            class="blog-btn blog-btn-danger"
+                                            title="Delete blog"
+                                        >
+                                            <i class="fas fa-trash"></i>
+                                        </a>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7">
+                                    <div class="blog-empty">
+                                        <div class="blog-empty-icon">
+                                            <i class="fas fa-newspaper"></i>
+                                        </div>
+
+                                        <h3>No Blog Articles Found</h3>
+
+                                        <p>
+                                            Start publishing your first Eternal Group article.
+                                        </p>
+
+                                        <a href="{% url 'main:blog_create' %}"
+                                           class="blog-btn">
+                                            <i class="fas fa-plus"></i>
+                                            Create First Blog
+                                        </a>
+                                    </div>
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    <!-- CREATE / EDIT FORM -->
+    {% elif action == 'create' or action == 'edit' %}
+
+        <section class="blog-panel">
+
+            <div class="blog-panel-header">
+                <div>
+                    <h2>
+                        {% if action == 'create' %}
+                            New Blog Article
+                        {% else %}
+                            Update Blog Article
+                        {% endif %}
+                    </h2>
+                    <p>Enter your article details and publishing information.</p>
+                </div>
+            </div>
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                {{ form.non_field_errors }}
+
+                <div class="blog-form-layout">
+
+                    <!-- MAIN CONTENT -->
+                    <div class="blog-form-main">
+
+                        <section class="blog-form-section">
+
+                            <div class="blog-section-heading">
+                                <i class="fas fa-pen-to-square"></i>
+                                <div>
+                                    <h3>Article Content</h3>
+                                    <p>Write and organise your blog article.</p>
+                                </div>
+                            </div>
+
+                            <div class="blog-form-grid">
+
+                                <div class="blog-field full">
+                                    <label for="{{ form.title.id_for_label }}">
+                                        Blog Title *
+                                    </label>
+                                    {{ form.title }}
+                                    {{ form.title.errors }}
+                                </div>
+
+                                <div class="blog-field">
+                                    <label for="{{ form.category.id_for_label }}">
+                                        Category *
+                                    </label>
+                                    {{ form.category }}
+                                    {{ form.category.errors }}
+                                </div>
+
+                                <div class="blog-field">
+                                    <label for="{{ form.status.id_for_label }}">
+                                        Publishing Status *
+                                    </label>
+                                    {{ form.status }}
+                                    {{ form.status.errors }}
+                                </div>
+
+                                <div class="blog-field full">
+                                    <label for="{{ form.short_description.id_for_label }}">
+                                        Short Description *
+                                    </label>
+                                    {{ form.short_description }}
+                                    {{ form.short_description.errors }}
+                                </div>
+
+                                <div class="blog-field full">
+                                    <label for="{{ form.content.id_for_label }}">
+                                        Full Article Content *
+                                    </label>
+                                    {{ form.content }}
+                                    {{ form.content.errors }}
+                                </div>
+
+                            </div>
+
+                        </section>
+
+                        <section class="blog-form-section">
+
+                            <div class="blog-section-heading">
+                                <i class="fas fa-image"></i>
+                                <div>
+                                    <h3>Featured Image</h3>
+                                    <p>Upload the main image for your article.</p>
+                                </div>
+                            </div>
+
+                            <div class="blog-field">
+
+                                <label for="{{ form.featured_image.id_for_label }}">
+                                    Article Featured Image
+                                </label>
+
+                                {% if blog and blog.featured_image %}
+                                    <img
+                                        src="{{ blog.featured_image.url }}"
+                                        class="blog-current-image"
+                                        alt="{{ blog.title }}"
+                                    >
+                                {% endif %}
+
+                                {{ form.featured_image }}
+                                {{ form.featured_image.errors }}
+
+                            </div>
+
+                            <div class="blog-checkbox">
+                                {{ form.is_featured }}
+                                <label for="{{ form.is_featured.id_for_label }}">
+                                    Display this article as a featured blog
+                                </label>
+                            </div>
+
+                            {{ form.is_featured.errors }}
+
+                        </section>
+
+                    </div>
+
+                    <!-- SEO SIDEBAR -->
+                    <aside class="blog-form-side">
+
+                        <section class="blog-seo-card">
+
+                            <div class="blog-section-heading">
+                                <i class="fas fa-magnifying-glass-chart"></i>
+                                <div>
+                                    <h3>SEO Settings</h3>
+                                    <p>Improve search visibility.</p>
+                                </div>
+                            </div>
+
+                            <div class="blog-field">
+                                <label for="{{ form.seo_title.id_for_label }}">
+                                    SEO Title
+                                </label>
+                                {{ form.seo_title }}
+                                {{ form.seo_title.errors }}
+                            </div>
+
+                            <div class="blog-field">
+                                <label for="{{ form.meta_description.id_for_label }}">
+                                    Meta Description
+                                </label>
+                                {{ form.meta_description }}
+                                {{ form.meta_description.errors }}
+                            </div>
+
+                        </section>
+
+                        <section class="blog-seo-card">
+
+                            <h3>Publishing Checklist</h3>
+
+                            <p>
+                                Before publishing, review your article details,
+                                featured image and search metadata.
+                            </p>
+
+                            <div style="font-size:12px;line-height:2.2;color:#526174;">
+                                <div><i class="fas fa-check-circle" style="color:#16834b;"></i> Article title</div>
+                                <div><i class="fas fa-check-circle" style="color:#16834b;"></i> Article content</div>
+                                <div><i class="fas fa-check-circle" style="color:#16834b;"></i> Featured image</div>
+                                <div><i class="fas fa-check-circle" style="color:#16834b;"></i> SEO information</div>
+                            </div>
+
+                        </section>
+
+                    </aside>
+
+                </div>
+
+                <div class="blog-form-actions">
+
+                    <button type="submit" class="blog-btn">
+                        <i class="fas fa-save"></i>
+
+                        {% if action == 'create' %}
+                            Save Blog Article
+                        {% else %}
+                            Update Blog Article
+                        {% endif %}
+                    </button>
+
+                    <a href="{% url 'main:blog_manage' %}"
+                       class="blog-btn blog-btn-secondary">
+                        Cancel
+                    </a>
+
+                </div>
+
+            </form>
+
+        </section>
+
+    <!-- DELETE CONFIRMATION -->
+    {% elif action == 'delete' %}
+
+        <section class="blog-panel blog-confirm">
+
+            <div class="blog-confirm-icon">
+                <i class="fas fa-trash-can"></i>
+            </div>
+
+            <h2>Delete Blog Article?</h2>
+
+            <p>
+                Are you sure you want to permanently delete
+                <strong>{{ blog.title }}</strong>?
+
+                <br><br>
+
+                This action cannot be undone.
+            </p>
+
+            <div class="blog-confirm-actions">
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <button type="submit" class="blog-btn blog-btn-danger">
+                        <i class="fas fa-trash"></i>
+                        Yes, Delete Article
+                    </button>
+                </form>
+
+                <a href="{% url 'main:blog_manage' %}"
+                   class="blog-btn blog-btn-secondary">
+                    Cancel
+                </a>
+
+            </div>
+
+        </section>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

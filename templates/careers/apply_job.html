@@ -1,0 +1,606 @@
+
+{% extends "base.html" %}
+
+{% block title %}Apply for {{ job.title }} | Eternal Group Careers{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --apply-red: #C82E28;
+    --apply-red-dark: #A9211D;
+    --apply-navy: #06192D;
+    --apply-muted: #68717C;
+    --apply-border: #E6E8EC;
+    --apply-bg: #F8F7F4;
+}
+
+/* PAGE */
+.apply-page {
+    background: var(--apply-bg);
+    padding: 65px 20px 85px;
+    min-height: 75vh;
+}
+
+/* HERO */
+.apply-hero {
+    max-width: 1100px;
+    margin: 0 auto 35px;
+    background: var(--apply-navy);
+    border-radius: 20px;
+    padding: 42px 45px;
+    position: relative;
+    overflow: hidden;
+    color: #fff;
+}
+
+.apply-hero::before {
+    content: "";
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    border: 1px solid rgba(255,255,255,.09);
+    border-radius: 50%;
+    right: -80px;
+    top: -140px;
+}
+
+.apply-hero::after {
+    content: "";
+    position: absolute;
+    width: 220px;
+    height: 220px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    right: 70px;
+    bottom: -160px;
+}
+
+.apply-hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 750px;
+}
+
+.apply-breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-wrap: wrap;
+    color: #C6CED8;
+    font-size: 13px;
+    margin-bottom: 22px;
+}
+
+.apply-breadcrumb a {
+    color: #fff;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.apply-breadcrumb a:hover {
+    color: #F5CF55;
+}
+
+.apply-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: #F5CF55;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 13px;
+}
+
+.apply-eyebrow::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--apply-red);
+}
+
+.apply-hero h1 {
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 750;
+    margin: 0 0 14px;
+    color: #fff;
+}
+
+.apply-hero h1 span {
+    color: #F5CF55;
+}
+
+.apply-hero-description {
+    color: #C5CFD9;
+    font-size: 15px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.apply-job-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.apply-meta-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 7px;
+    color: #E3E9F0;
+    font-size: 13px;
+}
+
+.apply-meta-item svg {
+    width: 16px;
+    height: 16px;
+    stroke: #F5CF55;
+}
+
+/* MAIN CONTAINER */
+.apply-container {
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    gap: 28px;
+    align-items: start;
+}
+
+/* FORM CARD */
+.apply-form-card {
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-radius: 16px;
+    padding: 35px;
+    box-shadow: 0 8px 30px rgba(6,25,45,.045);
+}
+
+.apply-form-heading {
+    padding-bottom: 23px;
+    margin-bottom: 27px;
+    border-bottom: 1px solid var(--apply-border);
+}
+
+.apply-form-heading h2 {
+    color: var(--apply-navy);
+    font-size: 23px;
+    font-weight: 750;
+    margin: 0 0 9px;
+}
+
+.apply-form-heading p {
+    color: var(--apply-muted);
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* DJANGO FORM */
+.apply-form p {
+    margin: 0 0 21px;
+}
+
+.apply-form label {
+    display: block;
+    color: var(--apply-navy);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 9px;
+}
+
+.apply-form input:not([type="checkbox"]):not([type="radio"]),
+.apply-form textarea,
+.apply-form select {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 15px;
+    border: 1px solid #DDE2E8;
+    border-radius: 8px;
+    background: #fff;
+    color: var(--apply-navy);
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color .25s, box-shadow .25s;
+}
+
+.apply-form input:focus,
+.apply-form textarea:focus,
+.apply-form select:focus {
+    border-color: var(--apply-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.09);
+}
+
+.apply-form input[type="file"] {
+    padding: 10px;
+    background: #FAFAFA;
+}
+
+.apply-form input[type="checkbox"],
+.apply-form input[type="radio"] {
+    accent-color: var(--apply-red);
+}
+
+.apply-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.apply-form .helptext {
+    display: block;
+    color: #87909B;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+.apply-form .errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 7px 0 0;
+    color: #C62828;
+    font-size: 12px;
+}
+
+.apply-form button {
+    width: 100%;
+    border: 0;
+    border-radius: 8px;
+    padding: 16px 22px;
+    background: var(--apply-red);
+    color: #fff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .25s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+.apply-form button:hover {
+    background: var(--apply-red-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(200,46,40,.2);
+}
+
+.apply-form button svg {
+    width: 17px;
+    height: 17px;
+}
+
+/* SIDEBAR */
+.apply-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.apply-info-card {
+    background: #fff;
+    border: 1px solid var(--apply-border);
+    border-radius: 14px;
+    padding: 24px;
+    box-shadow: 0 8px 25px rgba(6,25,45,.035);
+}
+
+.apply-info-icon {
+    width: 43px;
+    height: 43px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #FCEDEA;
+    color: var(--apply-red);
+    margin-bottom: 17px;
+}
+
+.apply-info-icon svg {
+    width: 22px;
+    height: 22px;
+    stroke: currentColor;
+}
+
+.apply-info-card h3 {
+    color: var(--apply-navy);
+    font-size: 16px;
+    font-weight: 750;
+    margin: 0 0 10px;
+}
+
+.apply-info-card p {
+    color: var(--apply-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.apply-steps {
+    margin-top: 19px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.apply-step {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.apply-step-number {
+    flex-shrink: 0;
+    width: 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #FCEDEA;
+    color: var(--apply-red);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.apply-step-text strong {
+    display: block;
+    color: var(--apply-navy);
+    font-size: 13px;
+    margin-bottom: 4px;
+}
+
+.apply-step-text span {
+    color: var(--apply-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* SECURITY NOTE */
+.apply-security {
+    display: flex;
+    gap: 12px;
+    padding: 17px;
+    border-radius: 10px;
+    background: #F0F5F8;
+    border: 1px solid #E2EAF0;
+}
+
+.apply-security svg {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+    stroke: #315F7D;
+}
+
+.apply-security p {
+    color: #526575;
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+@media(max-width: 850px) {
+    .apply-container {
+        grid-template-columns: 1fr;
+    }
+
+    .apply-sidebar {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .apply-security {
+        grid-column: 1 / -1;
+    }
+}
+
+@media(max-width: 600px) {
+    .apply-page {
+        padding: 35px 14px 55px;
+    }
+
+    .apply-hero {
+        padding: 30px 23px;
+        margin-bottom: 22px;
+        border-radius: 14px;
+    }
+
+    .apply-hero h1 {
+        font-size: 29px;
+    }
+
+    .apply-form-card {
+        padding: 24px 19px;
+    }
+
+    .apply-sidebar {
+        grid-template-columns: 1fr;
+    }
+
+    .apply-security {
+        grid-column: auto;
+    }
+
+    .apply-job-meta {
+        gap: 8px;
+    }
+
+    .apply-meta-item {
+        font-size: 12px;
+    }
+}
+</style>
+
+<section class="apply-page">
+
+    <!-- HERO SECTION -->
+    <div class="apply-hero">
+        <div class="apply-hero-content">
+
+            <div class="apply-breadcrumb">
+                <a href="/">Home</a>
+                <span>/</span>
+                <a href="{% url 'main:careers' %}">Careers</a>
+                <span>/</span>
+                <span>Apply Now</span>
+            </div>
+
+            <div class="apply-eyebrow">Join Our Team</div>
+
+            <h1>Take the Next Step in Your <span>Career.</span></h1>
+
+            <p class="apply-hero-description">
+                You're one step closer to becoming part of Eternal Group.
+                Complete your application and let us get to know you better.
+            </p>
+
+            <div class="apply-job-meta">
+
+                <div class="apply-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                    </svg>
+                    {{ job.title }}
+                </div>
+
+                <div class="apply-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                        <circle cx="12" cy="10" r="2.5"/>
+                    </svg>
+                    {{ job.location }}
+                </div>
+
+                <div class="apply-meta-item">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <rect x="3" y="4" width="18" height="17" rx="2"/>
+                        <path d="M16 2v4M8 2v4M3 10h18"/>
+                    </svg>
+                    {{ job.get_job_type_display }}
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="apply-container">
+
+        <!-- APPLICATION FORM -->
+        <div class="apply-form-card">
+
+            <div class="apply-form-heading">
+                <h2>Application Details</h2>
+                <p>
+                    Fill in the required information below. Make sure your
+                    contact details are correct so we can reach you.
+                </p>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="apply-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <button type="submit">
+                    <span>Verify Email & Continue</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M5 12h14M13 6l6 6-6 6"/>
+                    </svg>
+                </button>
+            </form>
+
+        </div>
+
+        <!-- SIDEBAR -->
+        <aside class="apply-sidebar">
+
+            <div class="apply-info-card">
+
+                <div class="apply-info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                        <path d="m9 12 2 2 4-4"/>
+                    </svg>
+                </div>
+
+                <h3>Secure Application Process</h3>
+
+                <p>
+                    Your information is handled securely. We use email
+                    verification to help protect your application.
+                </p>
+
+            </div>
+
+            <div class="apply-info-card">
+
+                <div class="apply-info-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                        <circle cx="12" cy="12" r="9"/>
+                        <path d="M12 7v5l3 2"/>
+                    </svg>
+                </div>
+
+                <h3>What Happens Next?</h3>
+
+                <div class="apply-steps">
+
+                    <div class="apply-step">
+                        <div class="apply-step-number">1</div>
+                        <div class="apply-step-text">
+                            <strong>Submit Your Details</strong>
+                            <span>Complete the application form.</span>
+                        </div>
+                    </div>
+
+                    <div class="apply-step">
+                        <div class="apply-step-number">2</div>
+                        <div class="apply-step-text">
+                            <strong>Verify Your Email</strong>
+                            <span>Enter the OTP sent to your email address.</span>
+                        </div>
+                    </div>
+
+                    <div class="apply-step">
+                        <div class="apply-step-number">3</div>
+                        <div class="apply-step-text">
+                            <strong>Application Submitted</strong>
+                            <span>Your application proceeds after successful verification.</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="apply-security">
+                <svg viewBox="0 0 24 24" fill="none" stroke-width="1.8">
+                    <rect x="4" y="10" width="16" height="11" rx="2"/>
+                    <path d="M8 10V7a4 4 0 1 1 8 0v3M12 14v3"/>
+                </svg>
+                <p>
+                    Please ensure your email address is active.
+                    The OTP verification link or code will be sent there.
+                </p>
+            </div>
+
+        </aside>
+
+    </div>
+
+</section>
+
+{% endblock %}

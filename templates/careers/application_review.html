@@ -1,0 +1,525 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block content %}
+<style>
+/* ==============================
+   CANDIDATE REVIEW
+============================== */
+
+.cr-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    min-width: 0;
+    color: #172b3d;
+}
+
+.cr-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+}
+
+.cr-heading h1 {
+    margin: 0;
+    color: #071b2c;
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.cr-heading p {
+    margin: 6px 0 0;
+    color: #718096;
+    font-size: 13px;
+}
+
+.cr-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    color: #34465a;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    background: #fff;
+    transition: .2s;
+}
+
+.cr-back:hover {
+    border-color: #c82e28;
+    color: #c82e28;
+}
+
+/* Main card */
+
+.cr-card {
+    background: #fff;
+    border: 1px solid #edf0f4;
+    border-radius: 13px;
+    box-shadow: 0 5px 22px rgba(7, 27, 44, .045);
+    overflow: hidden;
+}
+
+.cr-candidate-header {
+    padding: 25px 28px;
+    background: #f8fafc;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cr-candidate-header h2 {
+    margin: 0;
+    color: #071b2c;
+    font-size: 22px;
+    font-weight: 800;
+}
+
+.cr-job-details {
+    margin-top: 8px;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.cr-job-details strong {
+    color: #c82e28;
+}
+
+/* Information grid */
+
+.cr-section {
+    padding: 25px 28px;
+    border-bottom: 1px solid #edf0f4;
+}
+
+.cr-section-title {
+    margin: 0 0 18px;
+    color: #071b2c;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.cr-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 13px;
+}
+
+.cr-info-item {
+    min-width: 0;
+    padding: 15px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+}
+
+.cr-info-item small {
+    display: block;
+    margin-bottom: 7px;
+    color: #8290a2;
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.cr-info-item span {
+    display: block;
+    color: #24384b;
+    font-size: 13px;
+    font-weight: 650;
+    overflow-wrap: anywhere;
+}
+
+.cr-verified {
+    color: #16834b !important;
+}
+
+.cr-not-verified {
+    color: #c82e28 !important;
+}
+
+/* Resume */
+
+.cr-resume {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    padding: 17px;
+    background: #fff8f7;
+    border: 1px solid #f5d9d6;
+    border-radius: 10px;
+}
+
+.cr-resume-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.cr-resume-icon {
+    width: 42px;
+    height: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background: #fce8e6;
+    color: #c82e28;
+    border-radius: 9px;
+    font-size: 19px;
+}
+
+.cr-resume-info strong {
+    display: block;
+    color: #24384b;
+    font-size: 13px;
+}
+
+.cr-resume-info small {
+    display: block;
+    margin-top: 4px;
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.cr-resume-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 10px 15px;
+    background: #c82e28;
+    color: #fff;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 750;
+    transition: .2s;
+}
+
+.cr-resume-link:hover {
+    background: #a9231e;
+    color: #fff;
+}
+
+/* Cover letter */
+
+.cr-cover-letter {
+    padding: 17px;
+    background: #f8fafc;
+    border: 1px solid #edf0f4;
+    border-radius: 9px;
+    color: #4a5b6d;
+    font-size: 13px;
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+
+/* Review form */
+
+.cr-form-section {
+    padding: 25px 28px 28px;
+}
+
+.cr-form-section > p {
+    margin: -9px 0 20px;
+    color: #8290a2;
+    font-size: 13px;
+}
+
+.cr-form {
+    width: 100%;
+}
+
+.cr-form p {
+    margin: 0 0 17px;
+}
+
+.cr-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.cr-form input,
+.cr-form select,
+.cr-form textarea {
+    width: 100%;
+    min-height: 43px;
+    padding: 11px 13px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: #24384b;
+    font-family: inherit;
+    font-size: 13px;
+    box-sizing: border-box;
+    transition: .2s;
+}
+
+.cr-form textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.cr-form input:focus,
+.cr-form select:focus,
+.cr-form textarea:focus {
+    border-color: #c82e28;
+    box-shadow: 0 0 0 3px rgba(200, 46, 40, .08);
+}
+
+.cr-form ul.errorlist {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #c82e28;
+    font-size: 12px;
+}
+
+.cr-form .helptext {
+    display: block;
+    margin-top: 5px;
+    color: #8290a2;
+    font-size: 11px;
+}
+
+.cr-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 23px;
+    padding-top: 20px;
+    border-top: 1px solid #edf0f4;
+}
+
+.cr-cancel {
+    padding: 12px 18px;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    background: #fff;
+    color: #526274;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.cr-save {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #c82e28;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.cr-save:hover {
+    background: #a9231e;
+}
+
+/* Responsive */
+
+@media (max-width: 850px) {
+    .cr-info-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .cr-heading {
+        align-items: flex-start;
+    }
+
+    .cr-heading h1 {
+        font-size: 21px;
+    }
+
+    .cr-section,
+    .cr-form-section,
+    .cr-candidate-header {
+        padding: 19px;
+    }
+
+    .cr-info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .cr-resume {
+        align-items: flex-start;
+    }
+
+    .cr-resume-link {
+        width: 100%;
+        justify-content: center;
+        box-sizing: border-box;
+    }
+
+    .cr-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .cr-cancel,
+    .cr-save {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        box-sizing: border-box;
+    }
+}
+</style>
+
+<div class="cr-page">
+
+    <!-- Page Heading -->
+    <div class="cr-heading">
+        <div>
+            <h1>Candidate Review</h1>
+            <p>Review candidate details, application documents and recruitment status.</p>
+        </div>
+
+        <a href="{% url 'main:candidate_applications' %}" class="cr-back">
+            <i class="fas fa-arrow-left"></i>
+            Back to Applications
+        </a>
+    </div>
+
+    <div class="cr-card">
+
+        <!-- Candidate Header -->
+        <div class="cr-candidate-header">
+            <h2>{{ application.full_name }}</h2>
+            <div class="cr-job-details">
+                Applied for <strong>{{ application.job.title }}</strong>
+                — {{ application.job.company.name }}
+            </div>
+        </div>
+
+        <!-- Candidate Information -->
+        <div class="cr-section">
+            <h3 class="cr-section-title">Candidate Information</h3>
+
+            <div class="cr-info-grid">
+
+                <div class="cr-info-item">
+                    <small>Email Address</small>
+                    <span>{{ application.email }}</span>
+                </div>
+
+                <div class="cr-info-item">
+                    <small>Phone Number</small>
+                    <span>{{ application.phone }}</span>
+                </div>
+
+                <div class="cr-info-item">
+                    <small>Current Location</small>
+                    <span>{{ application.current_location|default:"Not provided" }}</span>
+                </div>
+
+                <div class="cr-info-item">
+                    <small>Experience</small>
+                    <span>{{ application.experience|default:"Not provided" }}</span>
+                </div>
+
+                <div class="cr-info-item">
+                    <small>Application Date</small>
+                    <span>{{ application.submitted_at|date:"d M Y, H:i" }}</span>
+                </div>
+
+                <div class="cr-info-item">
+                    <small>Email Verification</small>
+                    <span class="{% if application.email_verified %}cr-verified{% else %}cr-not-verified{% endif %}">
+                        {% if application.email_verified %}
+                            <i class="fas fa-check-circle"></i> Verified
+                        {% else %}
+                            <i class="fas fa-exclamation-circle"></i> Not verified
+                        {% endif %}
+                    </span>
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Resume -->
+        <div class="cr-section">
+            <h3 class="cr-section-title">Resume / CV</h3>
+
+            {% if application.resume %}
+                <div class="cr-resume">
+                    <div class="cr-resume-info">
+                        <div class="cr-resume-icon">
+                            <i class="fas fa-file-pdf"></i>
+                        </div>
+                        <div>
+                            <strong>Candidate Resume</strong>
+                            <small>View or download the submitted document</small>
+                        </div>
+                    </div>
+
+                    <a class="cr-resume-link"
+                       href="{{ application.resume.url }}"
+                       target="_blank"
+                       rel="noopener">
+                        <i class="fas fa-external-link-alt"></i>
+                        View / Download Resume
+                    </a>
+                </div>
+            {% else %}
+                <div class="cr-cover-letter">
+                    No resume has been uploaded by this candidate.
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Cover Letter -->
+        <div class="cr-section">
+            <h3 class="cr-section-title">Cover Letter</h3>
+
+            <div class="cr-cover-letter">
+                {{ application.cover_letter|default:"No cover letter provided."|linebreaksbr }}
+            </div>
+        </div>
+
+        <!-- Review Form -->
+        <div class="cr-form-section">
+            <h3 class="cr-section-title">Recruitment Review</h3>
+            <p>Update the candidate's application status and add your review comments.</p>
+
+            <form method="post" class="cr-form">
+                {% csrf_token %}
+
+                {{ form.as_p }}
+
+                <div class="cr-form-actions">
+                    <a href="{% url 'main:candidate_applications' %}" class="cr-cancel">
+                        Cancel
+                    </a>
+
+                    <button type="submit" class="cr-save">
+                        <i class="fas fa-save"></i>
+                        Save Candidate Review
+                    </button>
+                </div>
+            </form>
+        </div>
+
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Verify Reset OTP | Eternal Group{% endblock %}
+
+{% block content %}
+
+<h2>Verify Reset OTP</h2>
+
+<p class="auth-subtitle">
+    Enter the OTP sent to your email address to continue resetting your password.
+</p>
+
+<form method="POST">
+
+    {% csrf_token %}
+
+    <div class="form-group">
+
+        <label for="{{ form.otp.id_for_label }}">
+            Six-digit OTP
+        </label>
+
+        {{ form.otp }}
+
+        {% for error in form.otp.errors %}
+            <div class="field-errors">
+                {{ error }}
+            </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="auth-btn" type="submit">
+        Verify OTP
+    </button>
+
+</form>
+
+{% endblock %}

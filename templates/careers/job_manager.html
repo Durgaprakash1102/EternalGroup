@@ -1,0 +1,806 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}Job Postings | Eternal Group Admin{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --jm-red: #C82E28;
+    --jm-red-dark: #A9211D;
+    --jm-navy: #06192D;
+    --jm-muted: #68717C;
+    --jm-border: #E8E8E8;
+}
+
+.job-manager {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+    overflow-x: hidden;
+    box-sizing: border-box;
+}
+
+.job-manager *,
+.job-manager *::before,
+.job-manager *::after {
+    box-sizing: border-box;
+}
+
+/* PAGE HEADER */
+
+.jm-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 0 0 25px;
+}
+
+.jm-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.jm-heading-icon {
+    width: 49px;
+    height: 49px;
+    flex-shrink: 0;
+    background: #FCEDEA;
+    color: var(--jm-red);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jm-heading-icon svg {
+    width: 24px;
+    height: 24px;
+    stroke: currentColor;
+}
+
+.jm-heading h1 {
+    margin: 0 0 6px;
+    color: var(--jm-navy);
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.jm-heading p {
+    margin: 0;
+    color: var(--jm-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.jm-create-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 19px;
+    background: var(--jm-red);
+    color: #fff;
+    text-decoration: none;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.jm-create-btn:hover {
+    background: var(--jm-red-dark);
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.jm-create-btn svg {
+    width: 17px;
+    height: 17px;
+    stroke: currentColor;
+}
+
+/* SUMMARY */
+
+.jm-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    width: 100%;
+    margin-bottom: 25px;
+}
+
+.jm-summary-card {
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--jm-border);
+    border-radius: 12px;
+    padding: 21px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 4px 15px rgba(6,25,45,.025);
+    transition: .25s;
+}
+
+.jm-summary-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 22px rgba(6,25,45,.07);
+}
+
+.jm-summary-icon {
+    width: 47px;
+    height: 47px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jm-summary-icon svg {
+    width: 23px;
+    height: 23px;
+    stroke: currentColor;
+}
+
+.jm-icon-red {
+    color: var(--jm-red);
+    background: #FCEDEA;
+}
+
+.jm-icon-blue {
+    color: #315E91;
+    background: #EAF1FA;
+}
+
+.jm-icon-green {
+    color: #21865A;
+    background: #E9F6EF;
+}
+
+.jm-summary-info {
+    min-width: 0;
+}
+
+.jm-summary-info span {
+    display: block;
+    color: var(--jm-muted);
+    font-size: 13px;
+    margin-bottom: 6px;
+    line-height: 1.5;
+}
+
+.jm-summary-info strong {
+    display: block;
+    color: var(--jm-navy);
+    font-size: 26px;
+    font-weight: 800;
+}
+
+/* TABLE PANEL */
+
+.jm-table-panel {
+    width: 100%;
+    min-width: 0;
+    background: #fff;
+    border: 1px solid var(--jm-border);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 20px rgba(6,25,45,.035);
+}
+
+.jm-table-header {
+    padding: 20px 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    border-bottom: 1px solid var(--jm-border);
+    flex-wrap: wrap;
+}
+
+.jm-table-header h2 {
+    margin: 0 0 5px;
+    font-size: 17px;
+    color: var(--jm-navy);
+    font-weight: 750;
+}
+
+.jm-table-header p {
+    margin: 0;
+    color: var(--jm-muted);
+    font-size: 12px;
+}
+
+.jm-record-count {
+    padding: 7px 12px;
+    background: #FCEDEA;
+    color: var(--jm-red);
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 6px;
+    white-space: nowrap;
+}
+
+.jm-table-wrap {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+}
+
+.jm-table {
+    width: 100%;
+    min-width: 1050px;
+    border-collapse: collapse;
+}
+
+.jm-table th {
+    padding: 15px 17px;
+    text-align: left;
+    background: #F8F9FB;
+    color: #657080;
+    font-size: 11px;
+    font-weight: 750;
+    text-transform: uppercase;
+    letter-spacing: .6px;
+    white-space: nowrap;
+}
+
+.jm-table td {
+    padding: 16px 17px;
+    border-bottom: 1px solid #EFF0F2;
+    color: #465363;
+    font-size: 13px;
+    vertical-align: middle;
+}
+
+.jm-table tbody tr:hover {
+    background: #FCFCFD;
+}
+
+.jm-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* JOB DETAILS */
+
+.jm-job-name {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-width: 180px;
+}
+
+.jm-job-icon {
+    width: 38px;
+    height: 38px;
+    flex-shrink: 0;
+    border-radius: 9px;
+    background: #FCEDEA;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--jm-red);
+}
+
+.jm-job-icon svg {
+    width: 19px;
+    height: 19px;
+    stroke: currentColor;
+}
+
+.jm-job-name strong {
+    color: var(--jm-navy);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.jm-company {
+    color: #465363;
+    font-weight: 600;
+}
+
+.jm-location {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    white-space: nowrap;
+}
+
+.jm-location svg {
+    width: 15px;
+    height: 15px;
+    stroke: #929BA7;
+    flex-shrink: 0;
+}
+
+/* APPLICATION COUNT */
+
+.jm-application-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 32px;
+    height: 29px;
+    padding: 0 8px;
+    background: #EEF3FA;
+    color: #315E91;
+    font-size: 12px;
+    font-weight: 800;
+    border-radius: 7px;
+}
+
+/* STATUS */
+
+.jm-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 750;
+    white-space: nowrap;
+}
+
+.jm-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+.jm-status-published {
+    background: #EAF6EE;
+    color: #23834C;
+}
+
+.jm-status-draft {
+    background: #FFF4E5;
+    color: #A76A13;
+}
+
+/* ACTION BUTTONS */
+
+.jm-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.jm-actions form {
+    margin: 0;
+}
+
+.jm-edit-btn,
+.jm-delete-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 8px 11px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.jm-edit-btn {
+    background: #FCEDEA;
+    color: var(--jm-red);
+    border: 1px solid transparent;
+}
+
+.jm-edit-btn:hover {
+    background: var(--jm-red);
+    color: #fff;
+}
+
+.jm-delete-btn {
+    background: #FFF0EF;
+    color: #C62828;
+    border: 1px solid transparent;
+}
+
+.jm-delete-btn:hover {
+    background: #C62828;
+    color: #fff;
+}
+
+.jm-actions svg {
+    width: 14px;
+    height: 14px;
+    stroke: currentColor;
+}
+
+/* EMPTY STATE */
+
+.jm-empty {
+    text-align: center !important;
+    padding: 60px 20px !important;
+}
+
+.jm-empty-icon {
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 15px;
+    background: #FCEDEA;
+    color: var(--jm-red);
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.jm-empty-icon svg {
+    width: 26px;
+    height: 26px;
+    stroke: currentColor;
+}
+
+.jm-empty strong {
+    display: block;
+    color: var(--jm-navy);
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.jm-empty span {
+    color: var(--jm-muted);
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.jm-table-footer {
+    padding: 14px 22px;
+    border-top: 1px solid var(--jm-border);
+    color: var(--jm-muted);
+    font-size: 12px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1200px) {
+    .jm-summary {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 700px) {
+    .jm-header {
+        align-items: flex-start;
+        margin-bottom: 20px;
+    }
+
+    .jm-heading {
+        gap: 11px;
+    }
+
+    .jm-heading-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .jm-heading h1 {
+        font-size: 21px;
+    }
+
+    .jm-heading p {
+        font-size: 12px;
+    }
+
+    .jm-create-btn {
+        width: 100%;
+    }
+
+    .jm-summary {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .jm-summary-card {
+        padding: 17px;
+    }
+
+    .jm-table-header {
+        padding: 17px;
+    }
+}
+
+@media(max-width: 400px) {
+    .jm-actions {
+        flex-wrap: wrap;
+    }
+}
+</style>
+
+
+<div class="job-manager">
+
+    <!-- PAGE HEADER -->
+    <div class="jm-header">
+
+        <div class="jm-heading">
+
+            <div class="jm-heading-icon">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                </svg>
+            </div>
+
+            <div>
+                <h1>Job Postings</h1>
+                <p>Manage job openings, track applications and update listings.</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'main:job_create' %}" class="jm-create-btn">
+            <svg viewBox="0 0 24 24" fill="none"
+                 stroke-width="2" stroke-linecap="round">
+                <path d="M12 5v14M5 12h14"/>
+            </svg>
+            Create New Job
+        </a>
+
+    </div>
+
+
+    <!-- SUMMARY CARDS -->
+    <div class="jm-summary">
+
+        <div class="jm-summary-card">
+
+            <div class="jm-summary-icon jm-icon-red">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke-width="1.8" stroke-linecap="round">
+                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                    <path d="M8 7V4h8v3M3 12h18"/>
+                </svg>
+            </div>
+
+            <div class="jm-summary-info">
+                <span>Total Job Postings</span>
+                <strong>{{ jobs.count }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="jm-summary-card">
+
+            <div class="jm-summary-icon jm-icon-green">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke-width="1.8" stroke-linecap="round"
+                     stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"/>
+                    <path d="m8 12 2.5 2.5L16 9"/>
+                </svg>
+            </div>
+
+            <div class="jm-summary-info">
+                <span>Published Jobs</span>
+                <strong>{{ published_count|default:0 }}</strong>
+            </div>
+
+        </div>
+
+
+        <div class="jm-summary-card">
+
+            <div class="jm-summary-icon jm-icon-blue">
+                <svg viewBox="0 0 24 24" fill="none"
+                     stroke-width="1.8" stroke-linecap="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                    <circle cx="9" cy="7" r="4"/>
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+                </svg>
+            </div>
+
+            <div class="jm-summary-info">
+                <span>Total Applications</span>
+                <strong>{{ total_applications|default:0 }}</strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- JOB LISTINGS -->
+    <div class="jm-table-panel">
+
+        <div class="jm-table-header">
+
+            <div>
+                <h2>All Job Listings</h2>
+                <p>View and manage all jobs created in your organization.</p>
+            </div>
+
+            <span class="jm-record-count">
+                {{ jobs.count }} Records
+            </span>
+
+        </div>
+
+
+        <div class="jm-table-wrap">
+
+            <table class="jm-table">
+
+                <thead>
+                    <tr>
+                        <th>Job Details</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Applications</th>
+                        <th>Publication Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for job in jobs %}
+
+                    <tr>
+
+                        <td>
+                            <div class="jm-job-name">
+
+                                <div class="jm-job-icon">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke-width="1.8">
+                                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                        <path d="M8 7V4h8v3M3 12h18"/>
+                                    </svg>
+                                </div>
+
+                                <strong>{{ job.title }}</strong>
+
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="jm-company">
+                                {{ job.company.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <div class="jm-location">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8">
+                                    <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                    <circle cx="12" cy="10" r="2.5"/>
+                                </svg>
+                                {{ job.location }}
+                            </div>
+                        </td>
+
+                        <td>
+                            <span class="jm-application-count">
+                                {{ job.applications.count }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if job.is_published and job.is_active %}
+                                <span class="jm-status jm-status-published">
+                                    Published
+                                </span>
+                            {% else %}
+                                <span class="jm-status jm-status-draft">
+                                    Draft / Inactive
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- EDIT AND DELETE -->
+                        <td>
+
+                            <div class="jm-actions">
+
+                                <a href="{% url 'main:job_edit' job.pk %}"
+                                   class="jm-edit-btn"
+                                   title="Edit job">
+
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke-width="1.8" stroke-linecap="round"
+                                         stroke-linejoin="round">
+                                        <path d="m16 4 4 4M4 20l4-.8L19 8a2.8 2.8 0 0 0-4-4L4 16l-.8 4Z"/>
+                                    </svg>
+
+                                    Edit
+                                </a>
+
+
+                                <form method="POST"
+                                      action="{% url 'main:job_delete' job.pk %}"
+                                      onsubmit="return confirm('Are you sure you want to permanently delete {{ job.title|escapejs }}? This action cannot be undone.');">
+
+                                    {% csrf_token %}
+
+                                    <button type="submit"
+                                            class="jm-delete-btn"
+                                            title="Delete job">
+
+                                        <svg viewBox="0 0 24 24" fill="none"
+                                             stroke-width="1.8"
+                                             stroke-linecap="round"
+                                             stroke-linejoin="round">
+                                            <path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6"/>
+                                            <path d="M10 11v5M14 11v5"/>
+                                        </svg>
+
+                                        Delete
+
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="6" class="jm-empty">
+
+                            <div class="jm-empty-icon">
+                                <svg viewBox="0 0 24 24" fill="none"
+                                     stroke-width="1.8">
+                                    <rect x="3" y="7" width="18" height="14" rx="2"/>
+                                    <path d="M8 7V4h8v3M3 12h18"/>
+                                </svg>
+                            </div>
+
+                            <strong>No job postings found</strong>
+
+                            <span>
+                                Create your first job posting to get started.
+                            </span>
+
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        <div class="jm-table-footer">
+            Showing {{ jobs.count }} job posting{{ jobs.count|pluralize }}
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

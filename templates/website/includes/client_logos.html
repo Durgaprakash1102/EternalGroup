@@ -1,0 +1,383 @@
+
+{% if clients %}
+<section class="eg-clients-section">
+
+    <div class="eg-clients-container">
+
+        <!-- Section Heading -->
+        <div class="eg-clients-heading">
+
+            <div class="eg-heading-label">
+                <span class="eg-label-line"></span>
+                <span>OUR CLIENTS & PARTNERS</span>
+                <span class="eg-label-line"></span>
+            </div>
+
+            {% if company == "all" %}
+                <h2>Trusted by <span>Leading Brands</span></h2>
+                <p>Strong partnerships. Shared ambitions. Lasting impact. Discover the brands that trust the Eternal Group.</p>
+
+            {% elif company == "eternal_digi" %}
+                <h2>Brands That Trust <span>Eternal Digi</span></h2>
+                <p>Partnering with ambitious businesses to create meaningful digital experiences and measurable growth.</p>
+
+            {% elif company == "eternal_infra" %}
+                <h2>Our <span>Trusted Partners</span></h2>
+                <p>Building lasting relationships through quality, reliability and real estate expertise.</p>
+
+            {% elif company == "eternalpace" %}
+                <h2>Our Technology <span>Partners</span></h2>
+                <p>Collaborating with forward-thinking businesses to deliver innovative technology solutions.</p>
+            {% endif %}
+
+        </div>
+
+        <!-- Logo Marquee -->
+        <div class="eg-marquee">
+
+            <div class="eg-marquee-track">
+
+                <!-- Original Logos -->
+                <div class="eg-marquee-group">
+
+                    {% for client in clients %}
+                    <div class="eg-client-card">
+
+                        {% if client.website %}
+                            <a href="{{ client.website }}"
+                               target="_blank"
+                               rel="noopener noreferrer"
+                               aria-label="Visit {{ client.name }} website">
+                                <img src="{{ client.logo.url }}"
+                                     alt="{{ client.name }}"
+                                     loading="lazy">
+                            </a>
+                        {% else %}
+                            <div class="eg-client-logo">
+                                <img src="{{ client.logo.url }}"
+                                     alt="{{ client.name }}"
+                                     loading="lazy">
+                            </div>
+                        {% endif %}
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+                <!-- Duplicate Logos for Seamless Animation -->
+                <div class="eg-marquee-group" aria-hidden="true">
+
+                    {% for client in clients %}
+                    <div class="eg-client-card">
+
+                        <div class="eg-client-logo">
+                            <img src="{{ client.logo.url }}"
+                                 alt=""
+                                 loading="lazy">
+                        </div>
+
+                    </div>
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Bottom Accent -->
+        <div class="eg-clients-bottom">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+
+    </div>
+
+</section>
+
+<style>
+/* =========================================
+   CLIENTS & PARTNERS
+========================================= */
+
+.eg-clients-section {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    padding: 90px 0 75px;
+    background:
+        radial-gradient(ellipse at 50% 0%, rgba(200,46,40,.045), transparent 55%),
+        #ffffff;
+    box-sizing: border-box;
+}
+
+.eg-clients-container {
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Heading */
+
+.eg-clients-heading {
+    max-width: 760px;
+    margin: 0 auto 52px;
+    padding: 0 22px;
+    text-align: center;
+}
+
+.eg-heading-label {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 19px;
+    color: #c82e28;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2.4px;
+}
+
+.eg-label-line {
+    width: 30px;
+    height: 1px;
+    background: #c82e28;
+    opacity: .65;
+}
+
+.eg-clients-heading h2 {
+    margin: 0 0 15px;
+    color: #071b2c;
+    font-size: clamp(30px, 4vw, 43px);
+    line-height: 1.2;
+    font-weight: 850;
+    letter-spacing: -1.3px;
+}
+
+.eg-clients-heading h2 span {
+    color: #c82e28;
+    position: relative;
+    display: inline-block;
+}
+
+.eg-clients-heading p {
+    max-width: 650px;
+    margin: 0 auto;
+    color: #718096;
+    font-size: 15px;
+    line-height: 1.85;
+}
+
+/* Marquee */
+
+.eg-marquee {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    padding: 17px 0 22px;
+}
+
+/* Soft fade at both edges */
+
+.eg-marquee::before,
+.eg-marquee::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    width: 100px;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.eg-marquee::before {
+    left: 0;
+    background: linear-gradient(to right, #fff, transparent);
+}
+
+.eg-marquee::after {
+    right: 0;
+    background: linear-gradient(to left, #fff, transparent);
+}
+
+.eg-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: eg-client-scroll 38s linear infinite;
+    will-change: transform;
+}
+
+.eg-marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.eg-marquee:hover .eg-marquee-track {
+    animation-play-state: paused;
+}
+
+/* Logo Cards */
+
+.eg-client-card {
+    width: 195px;
+    height: 112px;
+    margin: 0 13px;
+    padding: 19px 22px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border: 1px solid #edf0f4;
+    border-radius: 14px;
+    background: #fff;
+    transition: transform .3s ease,
+                border-color .3s ease,
+                box-shadow .3s ease;
+}
+
+.eg-client-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(200,46,40,.35);
+    box-shadow: 0 15px 32px rgba(7,27,44,.085);
+}
+
+.eg-client-logo,
+.eg-client-card a {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eg-client-card img {
+    display: block;
+    max-width: 100%;
+    max-height: 68px;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    filter: grayscale(100%);
+    opacity: .72;
+    transition: filter .35s ease, opacity .35s ease, transform .35s ease;
+}
+
+.eg-client-card:hover img {
+    filter: grayscale(0%);
+    opacity: 1;
+    transform: scale(1.06);
+}
+
+/* Bottom Decorative Accent */
+
+.eg-clients-bottom {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 6px;
+    margin-top: 32px;
+}
+
+.eg-clients-bottom span {
+    display: block;
+    height: 4px;
+    width: 5px;
+    border-radius: 10px;
+    background: #c82e28;
+    opacity: .35;
+}
+
+.eg-clients-bottom span:nth-child(2) {
+    width: 28px;
+    opacity: 1;
+}
+
+/* Animation */
+
+@keyframes eg-client-scroll {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* Responsive */
+
+@media(max-width: 768px) {
+    .eg-clients-section {
+        padding: 65px 0 55px;
+    }
+
+    .eg-clients-heading {
+        margin-bottom: 35px;
+    }
+
+    .eg-clients-heading p {
+        font-size: 14px;
+    }
+
+    .eg-marquee::before,
+    .eg-marquee::after {
+        width: 45px;
+    }
+
+    .eg-client-card {
+        width: 155px;
+        height: 90px;
+        margin: 0 9px;
+        padding: 15px;
+    }
+
+    .eg-client-card img {
+        max-height: 55px;
+    }
+
+    .eg-marquee-track {
+        animation-duration: 32s;
+    }
+}
+
+@media(max-width: 480px) {
+    .eg-clients-section {
+        padding: 55px 0 45px;
+    }
+
+    .eg-heading-label {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .eg-label-line {
+        width: 20px;
+    }
+
+    .eg-clients-heading h2 {
+        font-size: 29px;
+    }
+
+    .eg-client-card {
+        width: 140px;
+        height: 82px;
+        margin: 0 7px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .eg-marquee-track {
+        animation: none;
+    }
+
+    .eg-client-card,
+    .eg-client-card img {
+        transition: none;
+    }
+}
+</style>
+</section>
+{% endif %}

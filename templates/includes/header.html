@@ -1,0 +1,1826 @@
+
+{% load static %}
+
+<style>
+:root {
+    --eternal-red: #c82e28;
+    --eternal-red-dark: #a9211d;
+    --eternal-navy: #06192d;
+    --eternal-dark: #26384a;
+    --eternal-light: #f8f7f4;
+    --eternal-border: #eaeaea;
+}
+
+.site-header,
+.site-header * {
+    box-sizing: border-box;
+}
+
+.site-header {
+    width: 100%;
+    max-width: 100%;
+    position: sticky;
+    top: 0;
+    left: 0;
+    z-index: 9999;
+    background: #fff;
+    font-family: "DM Sans", "Open Sans", Arial, sans-serif;
+}
+
+.site-header a {
+    text-decoration: none;
+}
+
+.site-header button {
+    font-family: inherit;
+}
+
+/* TOP BAR */
+
+.header-topbar {
+    height: 37px;
+    width: 100%;
+    background: var(--eternal-navy);
+    color: #fff;
+    overflow: hidden;
+}
+
+.topbar-container {
+    width: min(1300px, 94%);
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.topbar-marquee {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    overflow: hidden;
+}
+
+.marquee-arrow {
+    color: #e78a83;
+    font-size: 20px;
+    font-weight: 800;
+    flex-shrink: 0;
+}
+
+.marquee-window {
+    flex: 1;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+    animation: eternal-scroll 26s linear infinite;
+}
+
+.marquee-track span {
+    padding-right: 60px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+}
+
+.marquee-track i {
+    color: #e78a83;
+    font-style: normal;
+    margin: 0 12px;
+}
+
+.topbar-marquee:hover .marquee-track {
+    animation-play-state: paused;
+}
+
+@keyframes eternal-scroll {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+}
+
+.topbar-contact {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+    flex-shrink: 0;
+}
+
+.topbar-contact a {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #fff;
+    font-size: 11px;
+    transition: .25s;
+}
+
+.topbar-contact a:hover {
+    color: #f3aaa4;
+}
+
+.topbar-contact svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+}
+
+.topbar-divider {
+    width: 1px;
+    height: 15px;
+    background: rgba(255,255,255,.3);
+}
+
+/* MAIN HEADER */
+
+.main-header {
+    width: 100%;
+    background: #fff;
+    border-bottom: 1px solid var(--eternal-border);
+    box-shadow: 0 3px 15px rgba(30,45,60,.04);
+}
+
+.header-container {
+    width: min(1300px, 94%);
+    min-height: 80px;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+/* LOGO */
+
+.site-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.site-logo img {
+    width: 70px;
+    height: 63px;
+    object-fit: contain;
+}
+
+.logo-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.logo-content h2 {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 20px;
+    font-weight: 850;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    white-space: nowrap;
+}
+
+.logo-eternal {
+    color: var(--eternal-red);
+}
+
+.logo-group {
+    color: var(--eternal-navy);
+}
+
+.logo-content p {
+    margin: 0;
+    color: #111;
+    font-size: 8px;
+    font-weight: 750;
+    letter-spacing: 1.2px;
+    white-space: nowrap;
+}
+
+/* DESKTOP NAVIGATION */
+
+.main-navigation {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex: 1;
+    min-width: 0;
+    gap: clamp(10px, 1.35vw, 19px);
+}
+
+.main-navigation > a,
+.nav-dropdown > button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 29px 0;
+    background: transparent;
+    border: none;
+    color: var(--eternal-dark);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color .25s;
+}
+
+.main-navigation > a::after,
+.nav-dropdown > button::after {
+    content: "";
+    position: absolute;
+    bottom: 19px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--eternal-red);
+    transition: width .25s;
+}
+
+.main-navigation > a:hover,
+.nav-dropdown > button:hover {
+    color: var(--eternal-red);
+}
+
+.main-navigation > a:hover::after,
+.nav-dropdown:hover > button::after,
+.nav-dropdown.open > button::after {
+    width: 100%;
+}
+
+.nav-main-icon {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+}
+
+.dropdown-chevron {
+    width: 14px;
+    height: 14px;
+    transition: transform .25s;
+}
+
+.nav-dropdown.open > button .dropdown-chevron {
+    transform: rotate(180deg);
+}
+
+/* DROPDOWN BASE */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: calc(100% - 2px);
+    left: -14px;
+    min-width: 250px;
+    padding: 7px;
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-top: 3px solid var(--eternal-red);
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 22px 55px rgba(6,25,45,.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(12px);
+    transition: opacity .22s ease, transform .22s ease, visibility .22s;
+    z-index: 1000;
+}
+
+.nav-dropdown.open > .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.dropdown-menu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 9px 11px;
+    color: var(--eternal-dark);
+    font-size: 12px;
+    font-weight: 650;
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+.dropdown-menu > a:hover {
+    background: #fff2f0;
+    color: var(--eternal-red);
+    padding-left: 17px;
+}
+
+/* SERVICES DROPDOWN */
+
+.services-dropdown > .company-services-menu {
+    left: 0;
+    right: auto;
+    width: 285px;
+    min-width: 285px;
+    padding: 11px;
+    overflow: visible;
+    border-radius: 0 0 12px 12px;
+}
+
+.service-menu-all {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    margin-bottom: 5px;
+    border-bottom: 1px solid var(--eternal-border);
+    border-radius: 8px;
+    background: #fff8f7;
+    color: var(--eternal-red) !important;
+    font-weight: 750 !important;
+}
+
+.service-menu-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+}
+
+.service-menu-label svg {
+    width: 17px;
+    height: 17px;
+    flex-shrink: 0;
+    color: var(--eternal-red);
+}
+
+.company-submenu {
+    position: relative;
+}
+
+.company-submenu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 39px;
+    padding: 9px 11px;
+    border-radius: 8px;
+    color: var(--eternal-dark);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.company-submenu > a:hover {
+    background: #fff2f0;
+    color: var(--eternal-red);
+}
+
+.submenu-arrow {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+}
+
+/* SERVICE CATEGORY SECOND PANEL */
+
+.company-category-menu {
+    position: absolute;
+    top: -3px;
+    left: calc(100% + 5px);
+    width: 365px;
+    max-width: min(365px, 75vw);
+    max-height: 60vh;
+    overflow-y: auto;
+    padding: 13px;
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-left: 3px solid var(--eternal-red);
+    border-radius: 10px;
+    box-shadow: 0 12px 30px rgba(25,40,55,.14);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(7px);
+    transition: .2s ease;
+    z-index: 1001;
+}
+
+.company-submenu.active > .company-category-menu {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.category-menu-group {
+    padding-bottom: 9px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid #eee;
+}
+
+.category-menu-group:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.category-menu-heading {
+    display: flex;
+    align-items: center;
+    padding: 7px 9px !important;
+    color: var(--eternal-red) !important;
+    border-radius: 7px;
+    font-size: 13px !important;
+    font-weight: 800 !important;
+}
+
+.category-service-link {
+    display: flex;
+    align-items: center;
+    padding: 7px 9px 7px 25px !important;
+    color: var(--eternal-dark) !important;
+    border-radius: 7px;
+    font-size: 12px !important;
+    font-weight: 550 !important;
+}
+
+.category-menu-group a:hover {
+    background: #fff3f1;
+    color: var(--eternal-red) !important;
+}
+
+/* PROJECTS DROPDOWN */
+
+.projects-dropdown > .company-projects-menu {
+    left: auto;
+    right: 0;
+    width: 238px;
+    min-width: 238px;
+    max-width: calc(100vw - 24px);
+    padding: 8px;
+    overflow: visible;
+    border-radius: 0 0 12px 12px;
+}
+
+.project-company-submenu {
+    position: relative;
+}
+
+.project-company-submenu > a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 39px;
+    padding: 9px 10px;
+    color: var(--eternal-dark);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    border-radius: 8px;
+    transition: .2s ease;
+}
+
+.project-company-submenu > a:hover {
+    color: var(--eternal-red);
+    background: #fff2f0;
+}
+
+.company-project-list {
+    position: absolute;
+    top: 0;
+    left: calc(100% + 4px);
+    right: auto;
+    width: 265px;
+    min-width: 265px;
+    max-width: min(265px, calc(100vw - 270px));
+    max-height: min(390px, 65vh);
+    overflow-y: auto;
+    padding: 8px;
+    background: #fff;
+    border: 1px solid #e8eaf0;
+    border-left: 3px solid var(--eternal-red);
+    border-radius: 10px;
+    box-shadow: 0 18px 42px rgba(6,25,45,.16);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateX(-5px);
+    transition: .2s ease;
+    z-index: 1001;
+}
+
+.project-company-submenu.active > .company-project-list {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateX(0);
+}
+
+.company-project-list > a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 9px;
+    color: var(--eternal-dark);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.45;
+    border-radius: 7px;
+    transition: .2s ease;
+}
+
+.company-project-list > a:hover {
+    color: var(--eternal-red);
+    background: #fff2f0;
+    padding-left: 15px;
+}
+
+.project-list-dot {
+    width: 7px;
+    height: 7px;
+    flex: 0 0 7px;
+    border-radius: 50%;
+    background: var(--eternal-red);
+    margin-top: 5px;
+}
+
+.project-menu-empty {
+    padding: 11px;
+    color: #7a8490;
+    font-size: 12px;
+}
+
+.projects-dropdown .dropdown-menu,
+.about-dropdown .dropdown-menu {
+    min-width: 220px;
+}
+
+/* HEADER ACTIONS */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+}
+
+.header-cta,
+.header-dashboard {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 13px 17px;
+    border: 1px solid var(--eternal-red);
+    border-radius: 5px;
+    color: #fff !important;
+    font-size: 13px;
+    font-weight: 750;
+    white-space: nowrap;
+    transition: .25s;
+}
+
+.header-cta {
+    background: var(--eternal-red);
+}
+
+.header-cta:hover {
+    background: var(--eternal-red-dark);
+    transform: translateY(-2px);
+}
+
+.header-dashboard {
+    background: var(--eternal-navy);
+    border-color: var(--eternal-navy);
+}
+
+.header-dashboard:hover {
+    background: var(--eternal-red);
+    border-color: var(--eternal-red);
+    transform: translateY(-2px);
+}
+
+/* MOBILE BUTTON */
+
+.menu-toggle {
+    display: none;
+    width: 42px;
+    height: 42px;
+    align-items: center;
+    justify-content: center;
+    background: var(--eternal-light);
+    border: 1px solid var(--eternal-border);
+    border-radius: 5px;
+    color: var(--eternal-navy);
+    cursor: pointer;
+}
+
+.menu-toggle svg {
+    width: 23px;
+    height: 23px;
+}
+
+/* MOBILE NAVIGATION */
+
+.mobile-navigation {
+    display: none;
+}
+
+.mobile-navigation > a,
+.mobile-dropdown-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 47px;
+    padding: 12px 8px;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #eee;
+    color: var(--eternal-dark);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-dropdown-toggle > span:first-child,
+.mobile-nested-title > span:first-child,
+.mobile-link-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.mobile-nav-icon {
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    color: var(--eternal-red);
+}
+
+.mobile-arrow {
+    color: var(--eternal-red);
+    font-size: 19px;
+}
+
+.mobile-dropdown-content {
+    display: none;
+    flex-direction: column;
+    padding: 7px 0 9px 12px;
+    background: #faf9f7;
+    border-left: 2px solid var(--eternal-red);
+}
+
+.mobile-dropdown-content.show {
+    display: flex;
+}
+
+.mobile-nested-content {
+    display: none;
+    flex-direction: column;
+    padding: 5px 0 5px 12px;
+    margin-left: 12px;
+    border-left: 1px solid #e6d6d3;
+}
+
+.mobile-nested-content.show {
+    display: flex;
+}
+
+.mobile-nested-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    padding: 11px 12px;
+    background: transparent;
+    border: none;
+    color: var(--eternal-dark);
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+}
+
+.mobile-dropdown-content > a,
+.mobile-nested-content > a {
+    padding: 10px 12px;
+    color: var(--eternal-dark);
+    font-size: 13px;
+}
+
+.mobile-dropdown-content a:hover,
+.mobile-nested-title:hover {
+    color: var(--eternal-red);
+}
+
+.mobile-service-link {
+    display: flex;
+    justify-content: space-between;
+    color: var(--eternal-red) !important;
+    font-weight: 750 !important;
+}
+
+.mobile-category-title {
+    color: var(--eternal-red);
+}
+
+.mobile-category-service {
+    padding-left: 20px !important;
+}
+
+.mobile-contact-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 17px;
+    padding: 13px;
+    background: var(--eternal-red);
+    border-radius: 5px;
+    color: #fff !important;
+    font-size: 14px;
+    font-weight: 750;
+    transition: .25s;
+}
+
+.mobile-dashboard-button {
+    background: var(--eternal-navy);
+}
+
+.mobile-dashboard-button:hover {
+    background: var(--eternal-red);
+}
+
+.mobile-contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 20px 8px 5px;
+}
+
+.mobile-contact-details a {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--eternal-navy);
+    font-size: 12px;
+}
+
+.mobile-contact-details svg {
+    width: 16px;
+    height: 16px;
+}
+
+/* TABLET AND LAPTOP */
+
+@media (min-width: 901px) and (max-width: 1250px) {
+    .header-container {
+        width: 96%;
+        gap: 9px;
+    }
+
+    .site-logo img {
+        width: 52px;
+        height: 53px;
+    }
+
+    .logo-content h2 {
+        font-size: 15px;
+    }
+
+    .logo-content p {
+        font-size: 6.5px;
+        letter-spacing: .35px;
+    }
+
+    .main-navigation {
+        gap: 8px;
+    }
+
+    .main-navigation > a,
+    .nav-dropdown > button {
+        gap: 4px;
+        font-size: 10.5px;
+    }
+
+    .header-cta,
+    .header-dashboard {
+        padding: 10px 11px;
+        font-size: 10.5px;
+    }
+
+    .services-dropdown > .company-services-menu {
+        left: auto;
+        right: 0;
+    }
+
+    .company-category-menu {
+        left: auto;
+        right: calc(100% + 4px);
+        max-width: min(340px, calc(100vw - 270px));
+    }
+
+    .company-project-list {
+        max-width: min(265px, calc(100vw - 270px));
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 900px) {
+    .header-container {
+        min-height: 72px;
+    }
+
+    .main-navigation,
+    .header-actions {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    .mobile-navigation {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        max-width: 100vw;
+        max-height: calc(100vh - 110px);
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        padding: 10px 4% 22px;
+        background: #fff;
+        border-top: 1px solid var(--eternal-border);
+        box-shadow: 0 15px 30px rgba(25,40,55,.12);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+        transform: translateY(-8px);
+        transition: .25s ease;
+    }
+
+    .mobile-navigation.show {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transform: translateY(0);
+    }
+
+    .projects-dropdown > .company-projects-menu,
+    .company-project-list {
+        display: none;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 600px) {
+    .header-topbar {
+        height: 34px;
+    }
+
+    .topbar-contact {
+        display: none;
+    }
+
+    .marquee-track span {
+        font-size: 9px;
+        letter-spacing: 1px;
+    }
+
+    .header-container {
+        width: 92%;
+        min-height: 66px;
+    }
+
+    .site-logo {
+        gap: 6px;
+    }
+
+    .site-logo img {
+        width: 49px;
+        height: 47px;
+    }
+
+    .logo-content h2 {
+        font-size: 15px;
+        letter-spacing: .4px;
+    }
+
+    .logo-content p {
+        font-size: 7px;
+        letter-spacing: .4px;
+    }
+
+    .menu-toggle {
+        width: 39px;
+        height: 39px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+    .marquee-track {
+        animation: none;
+    }
+
+    .site-header *,
+    .site-header *::before,
+    .site-header *::after {
+        transition-duration: .01ms !important;
+    }
+}
+
+/* FINAL DROPDOWN POLISH */
+.category-menu-heading { justify-content: space-between; gap: 8px; }
+.category-view-all { margin-left: auto; color: var(--eternal-red); font-size: 10px; font-weight: 750; white-space: nowrap; }
+.about-dropdown .dropdown-menu > a { justify-content: flex-start; gap: 10px; }
+.about-dropdown .dropdown-menu > a > span { width: 20px; color: var(--eternal-red); text-align: center; font-size: 15px; }
+.company-category-menu, .company-project-list { scrollbar-width: thin; }
+@media (hover: hover) and (pointer: fine) {
+    .company-submenu.active > .company-category-menu,
+    .project-company-submenu.active > .company-project-list { pointer-events: auto; }
+}
+/* FIX MOBILE DASHBOARD VISIBILITY */
+
+@media (max-width: 900px) {
+
+    .mobile-navigation .mobile-contact-button {
+        display: flex !important;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        min-height: 46px;
+        visibility: visible !important;
+        opacity: 1 !important;
+        pointer-events: auto !important;
+        margin-top: 15px;
+        padding: 13px 16px;
+        background: var(--eternal-navy);
+        color: #fff !important;
+        border-radius: 5px;
+        font-size: 14px;
+        font-weight: 750;
+        text-decoration: none;
+    }
+
+    .mobile-navigation .mobile-dashboard-button {
+        background: var(--eternal-navy) !important;
+    }
+
+    .mobile-navigation .mobile-dashboard-button:hover {
+        background: var(--eternal-red) !important;
+    }
+
+    .mobile-navigation .mobile-dashboard-button span {
+        color: #fff !important;
+    }
+}
+</style>
+
+
+<header class="site-header">
+
+    <!-- TOP BAR -->
+
+    <div class="header-topbar">
+        <div class="topbar-container">
+
+            <div class="topbar-marquee">
+                <span class="marquee-arrow">»</span>
+
+                <div class="marquee-window">
+                    <div class="marquee-track">
+                        <span>
+                            ONE VISION <i>•</i>
+                            MULTIPLE INDUSTRIES <i>•</i>
+                            ONE ETERNAL GROUP <i>•</i>
+                            BUILDING OPPORTUNITIES <i>•</i>
+                        </span>
+
+                        <span aria-hidden="true">
+                            ONE VISION <i>•</i>
+                            MULTIPLE INDUSTRIES <i>•</i>
+                            ONE ETERNAL GROUP <i>•</i>
+                            BUILDING OPPORTUNITIES <i>•</i>
+                        </span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="topbar-contact">
+                <a href="tel:+910000000000">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2
+                        19.79 19.79 0 0 1-8.63-3.07
+                        19.5 19.5 0 0 1-6-6
+                        19.79 19.79 0 0 1-3.07-8.67
+                        A2 2 0 0 1 4.11 2h3
+                        a2 2 0 0 1 2 1.72
+                        c.12.96.34 1.9.66 2.81
+                        a2 2 0 0 1-.45 2.11L8.05 9.91
+                        a16 16 0 0 0 6 6l1.27-1.27
+                        a2 2 0 0 1 2.11-.45
+                        c.91.32 1.85.54 2.81.66
+                        A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    +91 90754 23456
+                </a>
+
+                <span class="topbar-divider"></span>
+
+                <a href="mailto:info@eternalgroup.com">
+                    <svg viewBox="0 0 24 24">
+                        <rect x="3" y="5" width="18" height="14" rx="2"/>
+                        <path d="m3 7 9 6 9-6"/>
+                    </svg>
+                    info@eternalgroup.com
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- MAIN HEADER -->
+
+    <div class="main-header">
+        <div class="header-container">
+
+            <!-- LOGO -->
+
+            <a href="{% url 'main:home' %}" class="site-logo">
+                <img src="{% static 'images/EternalLogo.png' %}"
+                     alt="Eternal Group Logo">
+
+                <div class="logo-content">
+                    <h2>
+                        <span class="logo-eternal">ETERNAL</span>
+                        <span class="logo-group">GROUP</span>
+                    </h2>
+
+                    <p>ONE VISION · MULTIPLE INDUSTRIES</p>
+                </div>
+            </a>
+
+
+            <!-- DESKTOP NAVIGATION -->
+
+            <nav class="main-navigation">
+
+                <!-- HOME -->
+
+                <a href="{% url 'main:home' %}">
+                    <svg class="nav-main-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="m3 10 9-7 9 7"/>
+                        <path d="M5 9v11h14V9"/>
+                        <path d="M9 20v-7h6v7"/>
+                    </svg>
+                    Home
+                </a>
+
+
+                <!-- ABOUT -->
+
+                <div class="nav-dropdown about-dropdown">
+                    <button type="button" aria-haspopup="true">
+                        <svg class="nav-main-icon" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="1.8">
+                            <circle cx="12" cy="12" r="9"/>
+                            <circle cx="12" cy="9" r="3"/>
+                            <path d="M6.5 19c1-3 3-4.5 5.5-4.5s4.5 1.5 5.5 4.5"/>
+                        </svg>
+
+                        About Us
+
+                        <svg class="dropdown-chevron" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-menu">
+                        <a href="/about/"><span>◉</span> About Us</a>
+                        <a href="/about/eternal-digi/"><span>✦</span> About Eternal Digi</a>
+                        <a href="/about/eternal-pace-tech/"><span>⌘</span> About Eternal Pace Tech</a>
+                        <a href="/about/eternal-infra/"><span>▦</span> About Eternal Infra</a>
+                    </div>
+                </div>
+
+
+                <!-- SERVICES -->
+
+                <div class="nav-dropdown services-dropdown">
+                    <button type="button" aria-haspopup="true">
+                        <svg class="nav-main-icon" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="1.8">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+
+                        Services
+
+                        <svg class="dropdown-chevron" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-menu company-services-menu">
+
+                        <a href="/services/" class="service-menu-all">
+                            <span>All Services</span>
+                            <span>→</span>
+                        </a>
+
+                        {% for company_data in service_navigation_companies %}
+
+                        <div class="dropdown-submenu company-submenu">
+
+                            <a href="{{ company_data.url }}">
+                                <span class="service-menu-label">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                        <path d="M9 21v-5h6v5"/>
+                                    </svg>
+                                    {{ company_data.object.name }}
+                                </span>
+
+                                <svg class="submenu-arrow" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+
+                            <div class="company-category-menu">
+
+                                {% for category_data in company_data.categories %}
+
+                                <div class="category-menu-group">
+
+                                    <a class="category-menu-heading"
+                                       href="{{ category_data.url }}">
+
+                                        <span class="service-menu-label">
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                 stroke="currentColor" stroke-width="1.8">
+                                                <path d="M4 4h16v16H4z"/>
+                                                <path d="M8 8h8M8 12h8M8 16h5"/>
+                                            </svg>
+                                            {{ category_data.object.title }}
+                                        </span>
+                                        <span class="category-view-all">View all →</span>
+                                    </a>
+
+                                    {% for service_data in category_data.services %}
+
+                                    <a class="category-service-link"
+                                       href="{{ service_data.url }}">
+
+                                        <span class="service-menu-label">
+                                            <svg viewBox="0 0 24 24" fill="none"
+                                                 stroke="currentColor" stroke-width="1.8">
+                                                <circle cx="12" cy="12" r="9"/>
+                                                <path d="m8 12 2.5 2.5L16 9"/>
+                                            </svg>
+                                            {{ service_data.object.title }}
+                                        </span>
+                                    </a>
+
+                                    {% endfor %}
+
+                                </div>
+
+                                {% empty %}
+
+                                <div class="category-menu-group">
+                                    <a href="{{ company_data.url }}">
+                                        View company services
+                                    </a>
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+                        </div>
+
+                        {% endfor %}
+                    </div>
+                </div>
+
+
+                <!-- PROJECTS -->
+
+                <div class="nav-dropdown projects-dropdown">
+                    <button type="button" aria-haspopup="true">
+
+                        <svg class="nav-main-icon" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V8l7-5 7 5v13"/>
+                            <path d="M9 21v-6h6v6"/>
+                        </svg>
+
+                        Projects
+
+                        <svg class="dropdown-chevron" viewBox="0 0 24 24"
+                             fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="m6 9 6 6 6-6"/>
+                        </svg>
+                    </button>
+
+                    <div class="dropdown-menu company-projects-menu">
+
+                        <a href="/projects/" class="service-menu-all">
+                            <span>All Projects</span>
+                            <span>→</span>
+                        </a>
+
+                        {% for company_data in project_navigation_companies %}
+
+                        <div class="project-company-submenu">
+
+                            <a href="{{ company_data.url }}">
+                                <span class="service-menu-label">
+                                    <svg viewBox="0 0 24 24" fill="none"
+                                         stroke="currentColor" stroke-width="1.8">
+                                        <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                                        <path d="M9 21v-5h6v5"/>
+                                    </svg>
+                                    {{ company_data.object.name }}
+                                </span>
+
+                                <svg class="submenu-arrow" viewBox="0 0 24 24"
+                                     fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="m9 18 6-6-6-6"/>
+                                </svg>
+                            </a>
+
+                            <div class="company-project-list">
+
+                                <a href="{{ company_data.url }}">
+                                    <span class="project-list-dot"></span>
+                                    View all {{ company_data.object.name }} projects
+                                </a>
+
+                                {% for project_data in company_data.projects %}
+
+                                <a href="{{ project_data.url }}">
+                                    <span class="project-list-dot"></span>
+                                    {{ project_data.object.title }}
+                                </a>
+
+                                {% empty %}
+
+                                <div class="project-menu-empty">
+                                    No projects published yet.
+                                </div>
+
+                                {% endfor %}
+
+                            </div>
+                        </div>
+
+                        {% endfor %}
+                    </div>
+                </div>
+
+
+                <!-- INDUSTRIES -->
+
+                <a href="/industries/">
+                    <svg class="nav-main-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 21h18"/>
+                        <path d="M5 21V7h14v14"/>
+                        <path d="M8 11h2M14 11h2M8 15h2M14 15h2"/>
+                        <path d="M9 7V3h6v4"/>
+                    </svg>
+                    Industries
+                </a>
+
+
+                <!-- CAREERS -->
+
+                <a href="/careers/">
+                    <svg class="nav-main-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8">
+                        <rect x="3" y="7" width="18" height="14" rx="2"/>
+                        <path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/>
+                    </svg>
+                    Careers
+                </a>
+
+
+                <!-- CONTACT -->
+
+                <a href="/contact/">
+                    <svg class="nav-main-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8
+                        8.5 8.5 0 0 1-7.6 4.7
+                        8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7
+                        a8.4 8.4 0 0 1-.9-3.8
+                        8.5 8.5 0 0 1 4.7-7.6
+                        8.4 8.4 0 0 1 3.8-.9h.5
+                        a8.5 8.5 0 0 1 8 8z"/>
+                    </svg>
+                    Contact
+                </a>
+
+            </nav>
+
+
+            <!-- DESKTOP ACTION:
+                 DASHBOARD IF AUTHENTICATED,
+                 OTHERWISE GET IN TOUCH -->
+
+            <div class="header-actions">
+
+                {% if request.user.is_authenticated %}
+
+                <a href="{% url 'accounts:dashboard' %}"
+                   class="header-dashboard">
+
+                    <svg width="16" height="16" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="3" width="8" height="8" rx="1"/>
+                        <rect x="13" y="3" width="8" height="8" rx="1"/>
+                        <rect x="3" y="13" width="8" height="8" rx="1"/>
+                        <rect x="13" y="13" width="8" height="8" rx="1"/>
+                    </svg>
+
+                    Dashboard
+
+                </a>
+
+                {% else %}
+
+                <a href="/contact/" class="header-cta">
+
+                    Get in Touch
+
+                    <svg width="15" height="15" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M7 17 17 7M7 7h10v10"/>
+                    </svg>
+
+                </a>
+
+                {% endif %}
+
+            </div>
+
+
+            <!-- MOBILE MENU BUTTON -->
+
+            <button class="menu-toggle"
+                    id="menuToggle"
+                    aria-label="Toggle navigation"
+                    aria-expanded="false"
+                    aria-controls="mainNavigation">
+
+                <svg id="menuIcon" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 6h18M3 12h18M3 18h18"/>
+                </svg>
+
+            </button>
+
+        </div>
+    </div>
+
+
+    <!-- MOBILE NAVIGATION -->
+
+    <nav class="mobile-navigation" id="mainNavigation">
+
+        <a href="{% url 'main:home' %}">
+            <span class="mobile-link-label">
+                <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m3 10 9-7 9 7v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                Home
+            </span>
+        </a>
+
+
+        <!-- MOBILE ABOUT -->
+
+        <button type="button"
+                class="mobile-dropdown-toggle"
+                data-target="mobileAbout">
+
+            <span>
+                <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+                About Us
+            </span>
+            <span class="mobile-arrow">⌄</span>
+
+        </button>
+
+        <div class="mobile-dropdown-content" id="mobileAbout">
+            <a href="/about/">About Us</a>
+            <a href="/about/eternal-digi/">About Eternal Digi</a>
+            <a href="/about/eternal-pace-tech/">About Eternal Pace Tech</a>
+            <a href="/about/eternal-infra/">About Eternal Infra</a>
+        </div>
+
+
+        <!-- MOBILE SERVICES -->
+
+        <button type="button"
+                class="mobile-dropdown-toggle"
+                data-target="mobileServices">
+
+            <span>
+                <svg class="mobile-nav-icon" viewBox="0 0 24 24"
+                     fill="none" stroke="currentColor" stroke-width="1.8">
+                    <rect x="3" y="3" width="7" height="7" rx="1"/>
+                    <rect x="14" y="3" width="7" height="7" rx="1"/>
+                    <rect x="3" y="14" width="7" height="7" rx="1"/>
+                    <rect x="14" y="14" width="7" height="7" rx="1"/>
+                </svg>
+                Services
+            </span>
+
+            <span class="mobile-arrow">⌄</span>
+
+        </button>
+
+        <div class="mobile-dropdown-content" id="mobileServices">
+
+            <a href="/services/" class="mobile-service-link">
+                All Services <span>→</span>
+            </a>
+
+            {% for company_data in service_navigation_companies %}
+
+            <button type="button"
+                    class="mobile-nested-title"
+                    data-target="mobileCompany{{ company_data.object.id }}">
+
+                <span>
+                    <svg class="mobile-nav-icon" viewBox="0 0 24 24"
+                         fill="none" stroke="currentColor" stroke-width="1.8">
+                        <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                        <path d="M9 21v-5h6v5"/>
+                    </svg>
+                    {{ company_data.object.name }}
+                </span>
+
+                <span class="mobile-arrow">⌄</span>
+
+            </button>
+
+            <div class="mobile-nested-content"
+                 id="mobileCompany{{ company_data.object.id }}">
+
+                <a href="{{ company_data.url }}">
+                    View all {{ company_data.object.name }} services
+                </a>
+
+                {% for category_data in company_data.categories %}
+
+                <div class="mobile-category-group">
+
+                    <button type="button"
+                            class="mobile-nested-title mobile-category-title"
+                            data-target="mobileCategory{{ category_data.object.id }}">
+
+                        <span>
+                            <svg class="mobile-nav-icon" viewBox="0 0 24 24"
+                                 fill="none" stroke="currentColor" stroke-width="1.8">
+                                <path d="M4 4h16v16H4z"/>
+                                <path d="M8 8h8M8 12h8M8 16h5"/>
+                            </svg>
+                            {{ category_data.object.title }}
+                        </span>
+
+                        <span class="mobile-arrow">⌄</span>
+
+                    </button>
+
+                    <div class="mobile-nested-content"
+                         id="mobileCategory{{ category_data.object.id }}">
+
+                        <a href="{{ category_data.url }}">View category</a>
+
+                        {% for service_data in category_data.services %}
+
+                        <a class="mobile-category-service"
+                           href="{{ service_data.url }}">
+                            › {{ service_data.object.title }}
+                        </a>
+
+                        {% endfor %}
+
+                    </div>
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- MOBILE PROJECTS -->
+
+        <button type="button"
+                class="mobile-dropdown-toggle"
+                data-target="mobileProjects">
+
+            <span>
+                <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/><path d="M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg>
+                Projects
+            </span>
+            <span class="mobile-arrow">⌄</span>
+
+        </button>
+
+        <div class="mobile-dropdown-content" id="mobileProjects">
+
+            <a href="/projects/" class="mobile-service-link">
+                All Projects <span>→</span>
+            </a>
+
+            {% for company_data in project_navigation_companies %}
+
+            <button type="button"
+                    class="mobile-nested-title"
+                    data-target="mobileProjectCompany{{ company_data.object.id }}">
+
+                <span>
+                    <svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>
+                    {{ company_data.object.name }}
+                </span>
+                <span class="mobile-arrow">⌄</span>
+
+            </button>
+
+            <div class="mobile-nested-content"
+                 id="mobileProjectCompany{{ company_data.object.id }}">
+
+                <a href="{{ company_data.url }}">
+                    View all {{ company_data.object.name }} projects
+                </a>
+
+                {% for project_data in company_data.projects %}
+
+                <a href="{{ project_data.url }}">
+                    › {{ project_data.object.title }}
+                </a>
+
+                {% empty %}
+
+                <span class="project-menu-empty">
+                    No projects published yet.
+                </span>
+
+                {% endfor %}
+
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+
+        <!-- OTHER LINKS -->
+
+        <a href="/industries/"><span class="mobile-link-label"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 21h18M5 21V7h14v14M8 11h2m4 0h2m-8 4h2m4 0h2"/><path d="M9 7V3h6v4"/></svg>Industries</span></a>
+        <a href="/careers/"><span class="mobile-link-label"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="7" width="18" height="14" rx="2"/><path d="M8 7V4h8v3M3 12h18M10 12v2h4v-2"/></svg>Careers</span></a>
+        <a href="/contact/"><span class="mobile-link-label"><svg class="mobile-nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>Contact</span></a>
+
+
+        <!-- MOBILE DASHBOARD OR GET IN TOUCH -->
+
+        {% if request.user.is_authenticated %}
+
+        <a href="{% url 'accounts:dashboard' %}"
+           class="mobile-contact-button mobile-dashboard-button">
+
+            <span>Dashboard</span>
+            <span>↗</span>
+
+        </a>
+
+        {% else %}
+
+        <a href="/contact/" class="mobile-contact-button">
+            Get in Touch <span>↗</span>
+        </a>
+
+        {% endif %}
+
+
+        <!-- MOBILE CONTACT DETAILS -->
+
+        <div class="mobile-contact-details">
+
+            <a href="tel:+910000000000">
+                +91 90754 23456
+            </a>
+
+            <a href="mailto:info@eternalgroup.com">
+                info@eternalgroup.com
+            </a>
+
+        </div>
+
+    </nav>
+
+</header>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const menuToggle = document.getElementById("menuToggle");
+    const menuIcon = document.getElementById("menuIcon");
+    const mobileNav = document.getElementById("mainNavigation");
+
+    if (!menuToggle || !mobileNav) return;
+
+
+    /* MOBILE MENU */
+
+    function closeMobileMenu() {
+
+        mobileNav.classList.remove("show");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuIcon.innerHTML =
+            '<path d="M3 6h18M3 12h18M3 18h18"/>';
+
+    }
+
+    menuToggle.addEventListener("click", function () {
+
+        const isOpen = mobileNav.classList.toggle("show");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuIcon.innerHTML = isOpen
+            ? '<path d="m6 6 12 12M18 6 6 18"/>'
+            : '<path d="M3 6h18M3 12h18M3 18h18"/>';
+
+    });
+
+
+    /* MOBILE ACCORDIONS */
+
+    document.querySelectorAll(
+        ".mobile-dropdown-toggle, .mobile-nested-title"
+    ).forEach(button => {
+
+        button.addEventListener("click", function () {
+
+            const target = document.getElementById(
+                this.dataset.target
+            );
+
+            if (!target) return;
+
+            const isOpen = target.classList.toggle("show");
+
+            const arrow = this.querySelector(".mobile-arrow");
+
+            if (arrow) {
+                arrow.textContent = isOpen ? "⌃" : "⌄";
+            }
+
+        });
+
+    });
+
+
+    /* CLOSE MOBILE AFTER LINK CLICK */
+
+    mobileNav.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", closeMobileMenu);
+
+    });
+
+
+    /* DESKTOP DROPDOWN CLICK */
+
+    document.querySelectorAll(
+        ".main-navigation > .nav-dropdown > button"
+    ).forEach(button => {
+
+        button.addEventListener("click", function (event) {
+
+            event.stopPropagation();
+
+            const parent = this.closest(".nav-dropdown");
+
+            const wasOpen = parent.classList.contains("open");
+
+            document.querySelectorAll(
+                ".main-navigation > .nav-dropdown"
+            ).forEach(dropdown => {
+                dropdown.classList.remove("open");
+            });
+
+            if (!wasOpen) {
+                parent.classList.add("open");
+            }
+
+        });
+
+    });
+
+
+    /* DESKTOP NESTED MENUS: click the arrow area to expand; text navigates */
+    document.querySelectorAll(".company-submenu > a, .project-company-submenu > a").forEach(link => {
+        link.addEventListener("click", function (event) {
+            const parent = this.parentElement;
+            const panel = parent.querySelector(".company-category-menu, .company-project-list");
+            if (!panel) return;
+            const rect = this.getBoundingClientRect();
+            const arrowArea = event.clientX >= rect.right - 38;
+            if (arrowArea) {
+                event.preventDefault();
+                event.stopPropagation();
+                const isOpen = parent.classList.contains("active");
+                parent.parentElement.querySelectorAll(":scope > .company-submenu.active, :scope > .project-company-submenu.active").forEach(item => item.classList.remove("active"));
+                if (!isOpen) parent.classList.add("active");
+            }
+        });
+    });
+
+    /* DESKTOP OUTSIDE CLICK */
+
+    document.addEventListener("click", function (event) {
+
+        if (!event.target.closest(".main-navigation")) {
+
+            document.querySelectorAll(
+                ".main-navigation > .nav-dropdown"
+            ).forEach(dropdown => {
+                dropdown.classList.remove("open");
+            });
+
+        }
+
+    });
+
+
+    /* ESCAPE KEY */
+
+    document.addEventListener("keydown", function (event) {
+
+        if (event.key === "Escape") {
+
+            closeMobileMenu();
+
+            document.querySelectorAll(
+                ".main-navigation > .nav-dropdown"
+            ).forEach(dropdown => {
+                dropdown.classList.remove("open");
+            });
+
+        }
+
+    });
+
+
+    /* MOBILE RESIZE CLEANUP */
+
+    window.addEventListener("resize", function () {
+
+        if (window.innerWidth > 900) {
+            closeMobileMenu();
+        }
+
+    });
+
+});
+</script>

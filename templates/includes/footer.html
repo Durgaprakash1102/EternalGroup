@@ -1,0 +1,899 @@
+
+{% load static %}
+
+<style>
+:root {
+    --eternal-red: #C82E28;
+    --eternal-red-dark: #A9211D;
+    --eternal-navy: #06192d;
+    --eternal-dark: #26384A;
+    --eternal-light: #F8F7F4;
+    --eternal-border: #EAEAEA;
+}
+
+/* =========================================
+   MAIN FOOTER
+========================================= */
+
+.site-footer {
+    position: relative;
+    width: 100%;
+    background: var(--eternal-navy);
+    color: #fff;
+    padding: 70px 0 0;
+    overflow: hidden;
+    font-family: "DM Sans", "Open Sans", sans-serif;
+}
+
+.footer-container {
+    width: min(1300px, 92%);
+    margin: auto;
+}
+
+/* TOP ACCENT LINE */
+
+.site-footer::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: linear-gradient(
+        90deg,
+        var(--eternal-red) 0%,
+        var(--eternal-red) 35%,
+        var(--eternal-navy) 75%
+    );
+}
+
+/* BACKGROUND DECORATION */
+
+.site-footer::after {
+    content: "EG";
+    position: absolute;
+    right: -25px;
+    bottom: 30px;
+    font-size: 240px;
+    line-height: 1;
+    font-weight: 900;
+    letter-spacing: -15px;
+    color: rgba(255,255,255,.025);
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================
+   FOOTER TOP GRID
+========================================= */
+
+.footer-top {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: 1.65fr 1fr 1.15fr 1.35fr;
+    gap: 45px;
+    padding-bottom: 55px;
+}
+
+/* =========================================
+   BRAND SECTION
+========================================= */
+
+.footer-brand {
+    max-width: 350px;
+}
+
+.footer-brand-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 25px;
+    text-decoration: none;
+}
+
+.footer-brand-logo img {
+    width: 85px;
+    height: 72px;
+    padding: 5px;
+    background: #fff;
+    border-radius: 5px;
+    object-fit: contain;
+}
+
+.footer-brand-content {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.footer-brand-content h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 850;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    white-space: nowrap;
+}
+
+.footer-brand-content .brand-eternal {
+    color: var(--eternal-red);
+}
+
+.footer-brand-content .brand-group {
+    color: #fff;
+}
+
+.footer-brand-content span {
+    color: #C2CBD4;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    white-space: nowrap;
+}
+
+.footer-brand > p {
+    margin: 0 0 23px;
+    color: #C5CFD9;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+/* =========================================
+   SOCIAL LINKS
+========================================= */
+
+.footer-socials {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-socials a {
+    width: 39px;
+    height: 39px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 5px;
+    color: #D5DDE5;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s ease;
+}
+
+.footer-socials a:hover {
+    background: var(--eternal-red);
+    border-color: var(--eternal-red);
+    color: white;
+    transform: translateY(-3px);
+}
+
+/* =========================================
+   FOOTER HEADINGS
+========================================= */
+
+.footer-links h4,
+.footer-contact h4 {
+    position: relative;
+    margin: 0 0 26px;
+    padding-bottom: 13px;
+    color: #fff;
+    font-size: 18px;
+    font-weight: 750;
+    letter-spacing: .3px;
+}
+
+.footer-links h4::after,
+.footer-contact h4::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 35px;
+    height: 2px;
+    background: var(--eternal-red);
+}
+
+/* =========================================
+   FOOTER LINKS
+========================================= */
+
+.footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    margin-bottom: 15px;
+    color: #B8C4D0;
+    font-size: 15px;
+    font-weight: 450;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color .3s ease, padding .3s ease;
+}
+
+.footer-links a::before {
+    content: "";
+    width: 5px;
+    height: 5px;
+    background: var(--eternal-red);
+    border-radius: 50%;
+    opacity: .8;
+    flex-shrink: 0;
+}
+
+.footer-links a:hover {
+    color: #fff;
+    padding-left: 5px;
+}
+
+/* =========================================
+   CONTACT SECTION
+========================================= */
+
+.footer-contact {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.footer-contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 19px;
+}
+
+.footer-contact-icon {
+    width: 39px;
+    height: 39px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(200,46,40,.12);
+    border: 1px solid rgba(200,46,40,.25);
+    border-radius: 5px;
+    color: #EF716B;
+    font-size: 17px;
+}
+
+.footer-contact-item div:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.footer-contact-item span {
+    color: #8F9EAC;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: .8px;
+}
+
+.footer-contact-item a,
+.footer-contact-item p {
+    margin: 0;
+    color: #D5DDE5;
+    font-size: 14px;
+    line-height: 1.7;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.footer-contact-item a:hover {
+    color: #EF716B;
+}
+
+/* =========================================
+   FOOTER CTA STRIP
+========================================= */
+
+.footer-cta-strip {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    padding: 23px 28px;
+    margin-bottom: 45px;
+    background: rgba(255,255,255,.045);
+    border: 1px solid rgba(255,255,255,.09);
+    border-left: 3px solid var(--eternal-red);
+    border-radius: 5px;
+}
+
+.footer-cta-content h3 {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 21px;
+    font-weight: 750;
+}
+
+.footer-cta-content p {
+    margin: 0;
+    color: #B8C4D0;
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.footer-cta-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 14px 23px;
+    background: var(--eternal-red);
+    border: 1px solid var(--eternal-red);
+    border-radius: 5px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: .3s ease;
+}
+
+.footer-cta-button:hover {
+    background: var(--eternal-red-dark);
+    border-color: var(--eternal-red-dark);
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   FOOTER BOTTOM
+========================================= */
+
+.footer-bottom {
+    position: relative;
+    z-index: 1;
+    min-height: 75px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding: 20px 0;
+}
+
+.footer-bottom p {
+    margin: 0;
+    color: #AAB7C4;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.footer-bottom strong {
+    color: #fff;
+    font-weight: 700;
+}
+
+/* =========================================
+   LEGAL NAVIGATION
+========================================= */
+
+.footer-legal {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px 20px;
+    flex-wrap: wrap;
+    max-width: 750px;
+}
+
+.footer-legal a {
+    position: relative;
+    color: #AAB7C4;
+    font-size: 12px;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+    transition: color .3s ease;
+}
+
+.footer-legal a:hover {
+    color: #EF716B;
+}
+
+.footer-legal a:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    right: -11px;
+    top: 50%;
+    width: 3px;
+    height: 3px;
+    border-radius: 50%;
+    background: var(--eternal-red);
+    transform: translateY(-50%);
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1050px) {
+
+    .footer-top {
+        grid-template-columns: 1.4fr 1fr 1fr;
+        gap: 40px 30px;
+    }
+
+    .footer-brand {
+        grid-column: span 3;
+        max-width: 550px;
+    }
+
+    .footer-brand > p {
+        max-width: 450px;
+    }
+}
+
+/* =========================================
+   MOBILE / TABLET
+========================================= */
+
+@media (max-width: 768px) {
+
+    .site-footer {
+        padding-top: 50px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr 1fr;
+        gap: 35px 25px;
+        padding-bottom: 40px;
+    }
+
+    .footer-brand {
+        grid-column: span 2;
+    }
+
+    .footer-brand-logo img {
+        width: 75px;
+        height: 65px;
+    }
+
+    .footer-brand-content h3 {
+        font-size: 20px;
+    }
+
+    .footer-brand > p {
+        font-size: 14px;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+        font-size: 17px;
+    }
+
+    .footer-links a {
+        font-size: 14px;
+    }
+
+    .footer-contact-item a,
+    .footer-contact-item p {
+        font-size: 13px;
+    }
+
+    .footer-cta-strip {
+        padding: 20px;
+        margin-bottom: 35px;
+    }
+
+    .footer-cta-content h3 {
+        font-size: 19px;
+    }
+
+    .footer-cta-content p {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        align-items: flex-start;
+    }
+
+    .footer-legal {
+        justify-content: flex-start;
+        gap: 12px 18px;
+        max-width: 100%;
+    }
+
+    .site-footer::after {
+        font-size: 150px;
+    }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .site-footer {
+        padding-top: 42px;
+    }
+
+    .footer-top {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .footer-brand {
+        grid-column: auto;
+    }
+
+    .footer-brand-logo img {
+        width: 65px;
+        height: 58px;
+    }
+
+    .footer-brand-content h3 {
+        font-size: 17px;
+    }
+
+    .footer-brand-content span {
+        font-size: 7px;
+    }
+
+    .footer-brand > p {
+        font-size: 14px;
+    }
+
+    .footer-links h4,
+    .footer-contact h4 {
+        font-size: 17px;
+    }
+
+    .footer-links a {
+        font-size: 14px;
+    }
+
+    .footer-contact-item a,
+    .footer-contact-item p {
+        font-size: 13px;
+    }
+
+    .footer-cta-strip {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 17px;
+        padding: 18px;
+    }
+
+    .footer-cta-content h3 {
+        font-size: 18px;
+    }
+
+    .footer-cta-button {
+        width: 100%;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+        padding: 20px 0;
+    }
+
+    .footer-legal {
+        justify-content: flex-start;
+        gap: 12px 17px;
+    }
+
+    .footer-legal a {
+        font-size: 11px;
+    }
+
+    .site-footer::after {
+        font-size: 110px;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .site-footer *,
+    .site-footer *::before,
+    .site-footer *::after {
+        transition-duration: .01ms !important;
+    }
+}
+</style>
+
+
+<footer class="site-footer">
+
+    <div class="footer-container">
+
+        <!-- =================================
+             FOOTER TOP
+        ================================== -->
+
+        <div class="footer-top">
+
+            <!-- BRAND INFORMATION -->
+
+            <div class="footer-brand">
+
+                <a href="{% url 'main:home' %}"
+                   class="footer-brand-logo">
+
+                    <img
+                        src="{% static 'images/EternalLogo.png' %}"
+                        alt="Eternal Group Logo"
+                    >
+
+                    <div class="footer-brand-content">
+
+                        <h3>
+                            <span class="brand-eternal">ETERNAL</span>
+                            <span class="brand-group">GROUP</span>
+                        </h3>
+
+                        <span>
+                            ONE VISION · MULTIPLE INDUSTRIES
+                        </span>
+
+                    </div>
+
+                </a>
+
+                <p>
+                    Eternal Group brings together diverse business
+                    capabilities and initiatives under one shared vision.
+                    We believe in building meaningful relationships,
+                    pursuing new opportunities and creating lasting value
+                    through commitment and professional excellence.
+                </p>
+
+                <!-- SOCIAL MEDIA -->
+
+                <div class="footer-socials">
+
+                    <!-- Replace # with actual social media URLs -->
+
+                    <a href="#" aria-label="Facebook">f</a>
+
+                    <a href="#" aria-label="Instagram">ig</a>
+
+                    <a href="#" aria-label="LinkedIn">in</a>
+
+                    <a href="#" aria-label="YouTube">▶</a>
+
+                </div>
+
+            </div>
+
+
+            <!-- QUICK LINKS -->
+
+            <div class="footer-links">
+
+                <h4>Quick Links</h4>
+
+                <a href="{% url 'main:home' %}">
+                    Home
+                </a>
+
+                <a href="/about/">
+                    About Us
+                </a>
+
+                <a href="/services/">
+                    Services
+                </a>
+
+                <a href="/projects/">
+                    Projects
+                </a>
+
+                <a href="/industries/">
+                    Industries
+                </a>
+
+                <a href="/careers/">
+                    Careers
+                </a>
+
+                <a href="/contact/">
+                    Contact Us
+                </a>
+
+            </div>
+
+
+            <!-- OUR BUSINESSES -->
+
+            <div class="footer-links">
+
+                <h4>Our Businesses</h4>
+
+                <a href="/about/eternal-digi/">
+                    Eternal Digi
+                </a>
+
+                <a href="/about/eternal-pace-tech/">
+                    Eternal Pace Tech
+                </a>
+
+                <a href="/about/eternal-infra/">
+                    Eternal Infra
+                </a>
+
+                <a href="/services/digital-marketing/">
+                    Digital Solutions
+                </a>
+
+                <a href="/services/it-staffing/">
+                    Technology & Staffing
+                </a>
+
+                <a href="/services/real-estate-services/">
+                    Infrastructure & Realty
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT INFORMATION -->
+
+            <div class="footer-contact">
+
+                <h4>Get in Touch</h4>
+
+                <div class="footer-contact-item">
+
+                    <div class="footer-contact-icon">
+                        ✉
+                    </div>
+
+                    <div>
+
+                        <span>Email Address</span>
+
+                        <a href="mailto:info@eternalgroup.com">
+                            info@eternalgroup.com
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-contact-item">
+
+                    <div class="footer-contact-icon">
+                        ☎
+                    </div>
+
+                    <div>
+
+                        <span>Phone Number</span>
+
+                        <a href="tel:+919075423456">
+                            +91 90754 23456
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <div class="footer-contact-item">
+
+                    <div class="footer-contact-icon">
+                        ⌖
+                    </div>
+
+                    <div>
+
+                        <span>Location</span>
+
+                        <p>
+                            INDIA, USA
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- =================================
+             FOOTER CTA STRIP
+        ================================== -->
+
+        <div class="footer-cta-strip">
+
+            <div class="footer-cta-content">
+
+                <h3>
+                    Let's Build Something Great Together
+                </h3>
+
+                <p>
+                    Have a business idea or project in mind?
+                    Connect with the Eternal Group team.
+                </p>
+
+            </div>
+
+            <a href="/contact/" class="footer-cta-button">
+
+                Get in Touch
+
+                <span>↗</span>
+
+            </a>
+
+        </div>
+
+
+        <!-- =================================
+             FOOTER BOTTOM
+        ================================== -->
+
+        <div class="footer-bottom">
+
+            <p>
+                © {% now "Y" %}
+                <strong>Eternal Group.</strong>
+                All Rights Reserved.
+            </p>
+
+            <!-- LEGAL & SUPPORT LINKS -->
+
+            <div class="footer-legal">
+
+                <a href="{% url 'main:privacy_policy' %}">
+                    Privacy Policy
+                </a>
+
+                <a href="{% url 'main:terms_conditions' %}">
+                    Terms & Conditions
+                </a>
+
+                <a href="{% url 'main:cookie_policy' %}">
+                    Cookie Policy
+                </a>
+
+                <a href="{% url 'main:disclaimer' %}">
+                    Disclaimer
+                </a>
+
+                <a href="{% url 'main:refund_policy' %}">
+                    Refund & Cancellation
+                </a>
+
+                <a href="{% url 'main:faqs' %}">
+                    FAQs
+                </a>
+
+                <a href="{% url 'main:sitemap' %}">
+                    Sitemap
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</footer>

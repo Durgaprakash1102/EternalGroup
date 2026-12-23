@@ -1,0 +1,2148 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eternal Group | One Vision. Multiple Industries.{% endblock %}
+
+{% block meta_description %}
+Discover Eternal Group – a collective of businesses across technology,
+digital innovation, infrastructure, engineering and hospitality.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+
+/* =====================================================
+   ETERNAL GROUP DESIGN SYSTEM
+===================================================== */
+
+:root {
+    --eg-red: #C82E28;
+    --eg-red-dark: #A9211D;
+    --eg-red-light: #FCEDEA;
+    --eg-navy: #06192D;
+    --eg-navy-light: #102B46;
+    --eg-ivory: #F8F7F4;
+    --eg-white: #FFFFFF;
+    --eg-text: #202020;
+    --eg-muted: #555555;
+    --eg-border: #E8E8E8;
+    --eg-shadow: 0 20px 50px rgba(6,25,45,.08);
+    --eg-transition: .4s cubic-bezier(.22,.7,.2,1);
+}
+
+.home-page,
+.home-page * {
+    box-sizing: border-box;
+}
+
+.home-page {
+    width: 100%;
+    overflow: clip;
+    background: var(--eg-white);
+    color: var(--eg-text);
+    font-family: "DM Sans", "Open Sans", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+}
+
+.home-container {
+    width: min(1240px, 92%);
+    margin: 0 auto;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* =====================================================
+   COMMON TYPOGRAPHY
+===================================================== */
+
+.eg-section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--eg-red);
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.eg-section-label::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--eg-red);
+    flex-shrink: 0;
+}
+
+.eg-section-title {
+    color: var(--eg-navy);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 850;
+    line-height: 1.15;
+    letter-spacing: -1.6px;
+    margin: 0 0 18px;
+}
+
+.eg-section-title span {
+    color: var(--eg-red);
+}
+
+.eg-section-description {
+    max-width: 650px;
+    color: var(--eg-muted);
+    font-size: 14px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.eg-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 13px;
+    min-height: 54px;
+    padding: 0 26px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+    position: relative;
+    overflow: hidden;
+    transition: var(--eg-transition);
+    box-sizing: border-box;
+}
+
+.eg-btn::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        105deg,
+        transparent 40%,
+        rgba(255,255,255,.2) 50%,
+        transparent 60%
+    );
+    transform: translateX(-120%);
+    transition: .55s ease;
+    pointer-events: none;
+}
+
+.eg-btn:hover::before {
+    transform: translateX(120%);
+}
+
+.eg-btn span {
+    position: relative;
+    display: inline-block;
+    transition: transform .3s ease;
+}
+
+.eg-btn:hover span {
+    transform: translate(4px, -3px);
+}
+
+.eg-btn-primary {
+    color: #FFFFFF;
+    background: var(--eg-red);
+    border: 1px solid var(--eg-red);
+    box-shadow: 0 12px 28px rgba(200,46,40,.22);
+}
+
+.eg-btn-primary:hover {
+    background: var(--eg-red-dark);
+    color: #FFFFFF;
+    transform: translateY(-4px);
+    box-shadow: 0 16px 35px rgba(200,46,40,.3);
+}
+
+.eg-btn-outline {
+    color: #FFFFFF;
+    background: rgba(255,255,255,.08);
+    border: 1px solid rgba(255,255,255,.6);
+    backdrop-filter: blur(8px);
+}
+
+.eg-btn-outline:hover {
+    color: var(--eg-navy);
+    background: #FFFFFF;
+    transform: translateY(-4px);
+}
+
+/* =====================================================
+   HERO SECTION
+   Content-aware height – CTA buttons never get clipped
+===================================================== */
+
+.eg-hero {
+    position: relative;
+    width: 100%;
+    height: auto;
+    min-height: 680px;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    isolation: isolate;
+
+    background-image:
+        linear-gradient(
+            90deg,
+            rgba(4,19,36,.96) 0%,
+            rgba(4,19,36,.88) 45%,
+            rgba(4,19,36,.48) 100%
+        ),
+        url("{% static 'images/hero.png' %}");
+
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+}
+
+.eg-hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+        radial-gradient(
+            circle at 85% 25%,
+            rgba(200,46,40,.25),
+            transparent 35%
+        );
+    animation: egHeroGlow 8s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+.eg-hero::after {
+    content: "";
+    position: absolute;
+    width: 450px;
+    height: 450px;
+    right: -200px;
+    bottom: -280px;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 50px rgba(255,255,255,.025),
+        0 0 0 100px rgba(255,255,255,.02);
+    animation: egRotate 40s linear infinite;
+    pointer-events: none;
+}
+
+.eg-hero-inner {
+    width: min(1240px, 92%);
+    margin: 0 auto;
+    padding: 85px 0 75px;
+    position: relative;
+    z-index: 2;
+}
+
+.eg-hero-content {
+    width: 100%;
+    max-width: 850px;
+    animation: egHeroIn .9s ease both;
+}
+
+.eg-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #FF827C;
+    font-size: 11px;
+    font-weight: 850;
+    letter-spacing: 2.5px;
+    margin-bottom: 22px;
+}
+
+.eg-hero-eyebrow::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--eg-red);
+    flex-shrink: 0;
+}
+
+.eg-hero-content h1 {
+    color: #FFFFFF;
+    font-size: clamp(43px, 5.5vw, 72px);
+    font-weight: 900;
+    letter-spacing: -2.5px;
+    line-height: 1.12;
+    margin: 0 0 22px;
+}
+
+.eg-hero-content h1 span {
+    display: block;
+    color: #F05A52;
+}
+
+.eg-hero-content p {
+    max-width: 690px;
+    color: rgba(255,255,255,.86);
+    font-size: 15px;
+    line-height: 1.85;
+    margin: 0 0 30px;
+}
+
+.eg-hero-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex-wrap: wrap;
+    gap: 16px;
+    width: 100%;
+    position: relative;
+    z-index: 5;
+}
+
+.eg-hero-actions .eg-btn {
+    flex: 0 0 auto;
+    min-height: 54px;
+    white-space: nowrap;
+}
+
+.eg-hero-note {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 30px;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+}
+
+.eg-hero-note span {
+    width: 30px;
+    height: 2px;
+    background: var(--eg-red);
+    flex-shrink: 0;
+}
+
+@keyframes egHeroGlow {
+    from {
+        opacity: .45;
+        transform: scale(1);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.08);
+    }
+}
+
+@keyframes egHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =====================================================
+   INDUSTRY MARQUEE
+===================================================== */
+
+.eg-marquee {
+    position: relative;
+    width: 100%;
+    background: var(--eg-navy);
+    border-top: 3px solid var(--eg-red);
+    padding: 19px 0;
+    overflow: hidden;
+    z-index: 2;
+}
+
+.eg-marquee-track {
+    display: flex;
+    width: max-content;
+    animation: egMarquee 35s linear infinite;
+}
+
+.eg-marquee:hover .eg-marquee-track {
+    animation-play-state: paused;
+}
+
+.eg-marquee-group {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.eg-marquee-item {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+    padding: 0 30px;
+    white-space: nowrap;
+    color: #E7ECF1;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+}
+
+.eg-marquee-item::after {
+    content: "✦";
+    color: var(--eg-red);
+    font-size: 17px;
+}
+
+@keyframes egMarquee {
+    from {
+        transform: translateX(0);
+    }
+    to {
+        transform: translateX(-50%);
+    }
+}
+
+/* =====================================================
+   GROUP OVERVIEW
+===================================================== */
+
+.eg-glance {
+    padding: 100px 0;
+    background: #FFFFFF;
+}
+
+.eg-glance-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.eg-glance-header-left {
+    max-width: 680px;
+}
+
+.eg-glance-note {
+    max-width: 240px;
+    padding: 8px 0 8px 18px;
+    border-left: 3px solid var(--eg-red);
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.eg-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.eg-stat {
+    padding: 32px 24px;
+    background: var(--eg-ivory);
+    border: 1px solid transparent;
+    border-radius: 9px;
+    position: relative;
+    overflow: hidden;
+    transition: var(--eg-transition);
+}
+
+.eg-stat::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -40px;
+    bottom: -40px;
+    border-radius: 50%;
+    background: rgba(200,46,40,.08);
+    transition: transform .5s ease;
+}
+
+.eg-stat:hover {
+    background: #FFFFFF;
+    border-color: rgba(200,46,40,.25);
+    transform: translateY(-8px);
+    box-shadow: var(--eg-shadow);
+}
+
+.eg-stat:hover::after {
+    transform: scale(2.1);
+}
+
+.eg-stat-number {
+    display: block;
+    color: var(--eg-red);
+    font-size: 48px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2.5px;
+    margin-bottom: 15px;
+}
+
+.eg-stat h3 {
+    position: relative;
+    z-index: 1;
+    color: var(--eg-navy);
+    font-size: 15px;
+    font-weight: 850;
+    margin: 0 0 7px;
+}
+
+.eg-stat p {
+    position: relative;
+    z-index: 1;
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.7;
+    margin: 0;
+}
+
+/* =====================================================
+   BUSINESS ECOSYSTEM
+===================================================== */
+
+.eg-ecosystem {
+    padding: 100px 0;
+    background: var(--eg-ivory);
+    position: relative;
+}
+
+.eg-ecosystem::before {
+    content: "";
+    position: absolute;
+    width: 380px;
+    height: 380px;
+    right: -190px;
+    top: 120px;
+    border: 1px solid rgba(200,46,40,.1);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.eg-ecosystem-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 250px;
+    align-items: end;
+    gap: 48px;
+    margin-bottom: 48px;
+}
+
+.eg-ecosystem-heading {
+    max-width: 760px;
+    min-width: 0;
+}
+
+.eg-ecosystem-title {
+    max-width: 760px;
+    font-size: clamp(42px, 4.7vw, 64px);
+    line-height: 1.12;
+    letter-spacing: -2.2px;
+    margin-bottom: 18px;
+}
+
+.eg-ecosystem-title span {
+    display: block;
+}
+
+.eg-ecosystem-heading .eg-section-description {
+    max-width: 650px;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.eg-ecosystem-aside {
+    width: 100%;
+    max-width: 250px;
+    align-self: end;
+    margin: 0 0 4px;
+    padding: 12px 0 12px 18px;
+    border-left: 3px solid var(--eg-red);
+    font-size: 13px;
+    line-height: 1.9;
+    color: var(--eg-muted);
+}
+
+.eg-ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.eg-business {
+    min-height: 280px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-decoration: none;
+    background: #FFFFFF;
+    border: 1px solid rgba(6,25,45,.06);
+    border-radius: 10px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition: var(--eg-transition);
+}
+
+.eg-business::before {
+    content: "";
+    position: absolute;
+    inset: auto 0 0;
+    height: 4px;
+    background: var(--eg-red);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .45s ease;
+}
+
+.eg-business::after {
+    content: "";
+    position: absolute;
+    width: 160px;
+    height: 160px;
+    right: -80px;
+    top: -80px;
+    border: 1px solid rgba(200,46,40,.13);
+    border-radius: 50%;
+    z-index: -1;
+    transition: transform .6s ease;
+}
+
+.eg-business:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 55px rgba(6,25,45,.12);
+    border-color: rgba(200,46,40,.22);
+}
+
+.eg-business:hover::before {
+    transform: scaleX(1);
+}
+
+.eg-business:hover::after {
+    transform: scale(2);
+}
+
+.eg-business-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.eg-business-number {
+    color: var(--eg-red);
+    font-size: 43px;
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -2px;
+}
+
+.eg-business-category {
+    color: var(--eg-navy);
+    background: var(--eg-red-light);
+    padding: 8px 11px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: 850;
+    letter-spacing: 1px;
+}
+
+.eg-business h3 {
+    max-width: 320px;
+    color: var(--eg-navy);
+    font-size: 20px;
+    font-weight: 850;
+    line-height: 1.4;
+    margin: 0 0 10px;
+    transition: color .3s ease;
+}
+
+.eg-business:hover h3 {
+    color: var(--eg-red);
+}
+
+.eg-business p {
+    color: var(--eg-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.eg-business-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--eg-red);
+    font-size: 12px;
+    font-weight: 850;
+    margin-top: 20px;
+    transition: gap .3s ease;
+}
+
+.eg-business:hover .eg-business-link {
+    gap: 17px;
+}
+
+/* =====================================================
+   EXPERTISE SECTION
+===================================================== */
+
+.eg-expertise {
+    padding: 100px 0;
+    background: #FFFFFF;
+}
+
+.eg-expertise-header {
+    width: 100%;
+    margin-bottom: 48px;
+}
+
+.eg-expertise-heading-row {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(280px, .75fr);
+    align-items: center;
+    gap: 42px;
+    width: 100%;
+}
+
+.eg-expertise-heading-row .eg-section-title {
+    min-width: 0;
+    margin: 0;
+    white-space: normal;
+    font-size: clamp(36px, 3.8vw, 54px);
+    line-height: 1.18;
+    letter-spacing: -1.8px;
+}
+
+.eg-expertise-heading-row .eg-section-title span {
+    display: inline;
+}
+
+.eg-expertise-heading-row .eg-section-description {
+    width: 100%;
+    max-width: 440px;
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.eg-expertise-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.eg-expertise-card {
+    background: #FFFFFF;
+    border: 1px solid var(--eg-border);
+    border-radius: 9px;
+    overflow: hidden;
+    transition: var(--eg-transition);
+}
+
+.eg-expertise-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--eg-shadow);
+    border-color: rgba(200,46,40,.2);
+}
+
+.eg-expertise-photo {
+    height: 215px;
+    overflow: hidden;
+    position: relative;
+    background: #E8EAEC;
+}
+
+.eg-expertise-photo img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.eg-expertise-card:hover .eg-expertise-photo img {
+    transform: scale(1.08);
+}
+
+.eg-expertise-photo::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(6,25,45,.4),
+        transparent 60%
+    );
+    pointer-events: none;
+}
+
+.eg-expertise-body {
+    padding: 25px 23px 28px;
+}
+
+.eg-expertise-index {
+    color: var(--eg-red);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.5px;
+}
+
+.eg-expertise-body h3 {
+    color: var(--eg-navy);
+    font-size: 18px;
+    font-weight: 850;
+    line-height: 1.4;
+    margin: 12px 0;
+}
+
+.eg-expertise-body p {
+    color: var(--eg-muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* =====================================================
+   WHAT DEFINES US
+===================================================== */
+
+.eg-difference {
+    padding: 105px 0;
+    position: relative;
+    overflow: hidden;
+    background: var(--eg-navy);
+}
+
+.eg-difference::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -200px;
+    top: -240px;
+    border-radius: 50%;
+    border: 1px solid rgba(200,46,40,.28);
+    box-shadow:
+        0 0 0 50px rgba(200,46,40,.04),
+        0 0 0 100px rgba(200,46,40,.025);
+    animation: egRotate 40s linear infinite;
+}
+
+.eg-difference::after {
+    content: "";
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    left: -160px;
+    bottom: -160px;
+    background: rgba(200,46,40,.12);
+    border-radius: 50%;
+    filter: blur(50px);
+}
+
+.eg-difference-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+    align-items: center;
+    gap: 48px;
+    width: 100%;
+    margin-bottom: 48px;
+    position: relative;
+    z-index: 1;
+}
+
+.eg-difference-heading {
+    min-width: 0;
+}
+
+.eg-difference-heading .eg-section-label {
+    margin-bottom: 16px;
+}
+
+.eg-difference-heading .eg-section-title {
+    max-width: 850px;
+    margin: 0;
+    color: #FFFFFF;
+    font-size: clamp(38px, 4.1vw, 60px);
+    line-height: 1.16;
+    letter-spacing: -1.9px;
+}
+
+.eg-difference-heading .eg-section-title span {
+    color: #F05A52;
+}
+
+.eg-difference-header .eg-section-description {
+    width: 100%;
+    max-width: 350px;
+    margin: 0;
+    color: rgba(255,255,255,.78);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.eg-difference-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 18px;
+    position: relative;
+    z-index: 1;
+}
+
+.eg-difference-card {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    min-height: 255px;
+    padding: 30px 24px;
+    margin: 0;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: var(--eg-ivory);
+    box-shadow: none;
+    transition: var(--eg-transition);
+}
+
+.eg-difference-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -40px;
+    bottom: -40px;
+    border-radius: 50%;
+    background: rgba(200,46,40,.08);
+    transition: transform .5s ease;
+    z-index: 0;
+}
+
+.eg-difference-card:hover {
+    background: #FFFFFF;
+    border-color: rgba(200,46,40,.25);
+    transform: translateY(-8px);
+    box-shadow: var(--eg-shadow);
+}
+
+.eg-difference-card:hover::after {
+    transform: scale(2.1);
+}
+
+.eg-difference-icon {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    border-radius: 10px;
+    background: rgba(200,46,40,.12);
+    border: 1px solid rgba(200,46,40,.25);
+    color: var(--eg-red);
+    font-size: 22px;
+    position: relative;
+    z-index: 1;
+    transition: var(--eg-transition);
+}
+
+.eg-difference-card:hover .eg-difference-icon {
+    background: var(--eg-red);
+    color: #FFFFFF;
+    transform: rotate(-6deg) scale(1.05);
+}
+
+.eg-difference-card h3 {
+    position: relative;
+    z-index: 1;
+    color: var(--eg-navy);
+    font-size: 17px;
+    font-weight: 850;
+    line-height: 1.4;
+    margin: 0 0 12px;
+}
+
+.eg-difference-card p {
+    position: relative;
+    z-index: 1;
+    color: var(--eg-muted);
+    font-size: 13px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* =====================================================
+   FINAL CTA
+===================================================== */
+
+.eg-final-cta {
+    padding: 95px 0;
+    background: var(--eg-ivory);
+}
+
+.eg-cta-box {
+    min-height: 285px;
+    padding: 55px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    overflow: hidden;
+    background: #FFFFFF;
+    border: 1px solid var(--eg-border);
+    border-radius: 10px;
+    box-shadow: 0 18px 50px rgba(6,25,45,.05);
+}
+
+.eg-cta-box::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(
+        to bottom,
+        var(--eg-red),
+        var(--eg-red-dark)
+    );
+}
+
+.eg-cta-box::after {
+    content: "EG";
+    position: absolute;
+    right: 20px;
+    bottom: -90px;
+    color: rgba(6,25,45,.035);
+    font-size: 210px;
+    font-weight: 950;
+    letter-spacing: -12px;
+    pointer-events: none;
+}
+
+.eg-cta-content {
+    max-width: 620px;
+    position: relative;
+    z-index: 1;
+}
+
+.eg-cta-content p {
+    color: var(--eg-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.eg-cta-actions {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    flex-shrink: 0;
+}
+
+.eg-cta-secondary {
+    color: var(--eg-navy);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 850;
+    transition: color .3s ease;
+}
+
+.eg-cta-secondary:hover {
+    color: var(--eg-red);
+}
+
+/* =====================================================
+   ANIMATIONS
+===================================================== */
+
+@keyframes egRotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.home-page.motion-ready .eg-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .75s ease var(--delay, 0ms),
+        transform .75s cubic-bezier(.2,.7,.2,1) var(--delay, 0ms);
+}
+
+.home-page.motion-ready .eg-reveal.eg-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* =====================================================
+   RESPONSIVE – TABLET
+===================================================== */
+
+@media (max-width: 1100px) {
+
+    .eg-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eg-ecosystem-grid,
+    .eg-expertise-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .eg-ecosystem-header {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    .eg-ecosystem-aside {
+        max-width: 520px;
+    }
+
+    .eg-expertise-heading-row {
+        grid-template-columns: 1fr;
+        gap: 18px;
+    }
+
+    .eg-expertise-heading-row .eg-section-description {
+        max-width: 680px;
+    }
+
+    .eg-difference-header {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .eg-difference-header .eg-section-description {
+        max-width: 680px;
+    }
+
+    .eg-difference-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 850px) {
+
+    .eg-hero {
+        min-height: 650px;
+        height: auto;
+        align-items: center;
+    }
+
+    .eg-hero-inner {
+        padding: 75px 0 65px;
+    }
+
+    .eg-hero-content {
+        max-width: 720px;
+    }
+
+    .eg-hero-content h1 {
+        font-size: clamp(42px, 7vw, 60px);
+    }
+
+    .eg-glance-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 25px;
+    }
+
+    .eg-glance-note {
+        max-width: 500px;
+    }
+
+    .eg-cta-box {
+        padding: 40px;
+    }
+}
+
+/* =====================================================
+   RESPONSIVE – MOBILE
+===================================================== */
+
+@media (max-width: 600px) {
+
+    .home-container {
+        width: 90%;
+    }
+
+    .eg-glance,
+    .eg-ecosystem,
+    .eg-expertise,
+    .eg-difference {
+        padding: 65px 0;
+    }
+
+    .eg-section-title {
+        font-size: clamp(30px, 8vw, 38px);
+        letter-spacing: -1.2px;
+    }
+
+    /* Hero automatically expands to fit content */
+
+    .eg-hero {
+        min-height: 0;
+        height: auto;
+        align-items: flex-start;
+        background-position: 60% center;
+    }
+
+    .eg-hero-inner {
+        width: 90%;
+        padding: 65px 0 55px;
+    }
+
+    .eg-hero-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.8px;
+        margin-bottom: 20px;
+    }
+
+    .eg-hero-content h1 {
+        font-size: clamp(37px, 10vw, 48px);
+        letter-spacing: -1.5px;
+        line-height: 1.15;
+        margin-bottom: 20px;
+    }
+
+    .eg-hero-content p {
+        font-size: 13px;
+        line-height: 1.85;
+        margin-bottom: 25px;
+    }
+
+    .eg-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .eg-hero-actions .eg-btn {
+        width: 100%;
+        min-height: 52px;
+        white-space: normal;
+    }
+
+    .eg-hero-note {
+        margin-top: 25px;
+        font-size: 9px;
+        letter-spacing: 1.2px;
+    }
+
+    .eg-marquee {
+        padding: 16px 0;
+    }
+
+    .eg-marquee-item {
+        padding: 0 20px;
+        font-size: 9px;
+    }
+
+    .eg-glance-header {
+        margin-bottom: 32px;
+    }
+
+    .eg-stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 11px;
+    }
+
+    .eg-stat {
+        padding: 22px 15px;
+    }
+
+    .eg-stat-number {
+        font-size: 37px;
+    }
+
+    .eg-stat h3 {
+        font-size: 13px;
+    }
+
+    .eg-stat p {
+        font-size: 11px;
+    }
+
+    .eg-ecosystem-header {
+        gap: 18px;
+        margin-bottom: 34px;
+    }
+
+    .eg-ecosystem-title {
+        font-size: clamp(36px, 10vw, 46px);
+        line-height: 1.13;
+        letter-spacing: -1.5px;
+    }
+
+    .eg-ecosystem-title span {
+        display: block;
+    }
+
+    .eg-ecosystem-aside {
+        max-width: 100%;
+        font-size: 12px;
+    }
+
+    .eg-ecosystem-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .eg-business {
+        min-height: 235px;
+        padding: 25px;
+    }
+
+    .eg-business h3 {
+        font-size: 20px;
+    }
+
+    .eg-expertise-heading-row {
+        gap: 16px;
+    }
+
+    .eg-expertise-heading-row .eg-section-title {
+        font-size: clamp(31px, 8.5vw, 38px);
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+    }
+
+    .eg-expertise-heading-row .eg-section-title span {
+        display: block;
+    }
+
+    .eg-expertise-heading-row .eg-section-description {
+        font-size: 13px;
+    }
+
+    .eg-expertise-grid {
+        grid-template-columns: 1fr;
+        gap: 17px;
+    }
+
+    .eg-expertise-photo {
+        height: 220px;
+    }
+
+    .eg-difference-header {
+        gap: 17px;
+        margin-bottom: 32px;
+    }
+
+    .eg-difference-heading .eg-section-title {
+        font-size: clamp(32px, 8.8vw, 39px);
+        line-height: 1.2;
+        letter-spacing: -1.2px;
+    }
+
+    .eg-difference-heading .eg-section-title span {
+        display: block;
+    }
+
+    .eg-difference-header .eg-section-description {
+        font-size: 13px;
+    }
+
+    .eg-difference-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+
+    .eg-difference-card {
+        min-height: 0;
+        padding: 25px;
+    }
+
+    .eg-difference-icon {
+        margin-bottom: 20px;
+    }
+
+    .eg-final-cta {
+        padding: 65px 0;
+    }
+
+    .eg-cta-box {
+        padding: 35px 24px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 28px;
+    }
+
+    .eg-cta-box::after {
+        font-size: 130px;
+        bottom: -55px;
+        right: 8px;
+    }
+
+    .eg-cta-actions {
+        width: 100%;
+    }
+
+    .eg-cta-actions .eg-btn {
+        width: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+
+    .eg-hero-content h1 {
+        font-size: 35px;
+    }
+
+    .eg-stat-number {
+        font-size: 32px;
+    }
+
+    .eg-ecosystem-title {
+        font-size: 34px;
+    }
+
+    .eg-expertise-heading-row .eg-section-title {
+        font-size: 30px;
+    }
+
+    .eg-difference-heading .eg-section-title {
+        font-size: 31px;
+    }
+}
+
+/* =====================================================
+   ACCESSIBILITY
+===================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .home-page *,
+    .home-page *::before,
+    .home-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .home-page.motion-ready .eg-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="home-page">
+
+    <!-- =================================================
+         HERO
+    ================================================== -->
+
+    <section class="eg-hero">
+
+        <div class="eg-hero-inner">
+
+            <div class="eg-hero-content">
+
+                <span class="eg-hero-eyebrow">
+                    WELCOME TO ETERNAL GROUP
+                </span>
+
+                <h1>
+                    One Vision.
+                    <span>Multiple Expertise.</span>
+                    Endless Possibilities.
+                </h1>
+
+                <p>
+                    Eternal Group brings together diverse businesses,
+                    capabilities and initiatives under one shared vision.
+                    From technology and digital innovation to real estate,
+                    engineering and hospitality, we create opportunities,
+                    build meaningful partnerships and contribute to a
+                    future driven by progress.
+                </p>
+
+                <div class="eg-hero-actions">
+
+                    <a href="#ecosystem" class="eg-btn eg-btn-primary">
+                        Explore Our Ecosystem <span>↗</span>
+                    </a>
+
+                    <a href="/contact/" class="eg-btn eg-btn-outline">
+                        Start a Conversation <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="eg-hero-note">
+                    <span></span>
+                    ONE VISION · MULTIPLE INDUSTRIES
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         INDUSTRY MARQUEE
+    ================================================== -->
+
+    <div class="eg-marquee">
+
+        <div class="eg-marquee-track">
+
+            <div class="eg-marquee-group">
+                <span class="eg-marquee-item">TECHNOLOGY</span>
+                <span class="eg-marquee-item">DIGITAL INNOVATION</span>
+                <span class="eg-marquee-item">REAL ESTATE</span>
+                <span class="eg-marquee-item">ENGINEERING</span>
+                <span class="eg-marquee-item">HOSPITALITY</span>
+                <span class="eg-marquee-item">BUSINESS SOLUTIONS</span>
+            </div>
+
+            <div class="eg-marquee-group" aria-hidden="true">
+                <span class="eg-marquee-item">TECHNOLOGY</span>
+                <span class="eg-marquee-item">DIGITAL INNOVATION</span>
+                <span class="eg-marquee-item">REAL ESTATE</span>
+                <span class="eg-marquee-item">ENGINEERING</span>
+                <span class="eg-marquee-item">HOSPITALITY</span>
+                <span class="eg-marquee-item">BUSINESS SOLUTIONS</span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =================================================
+         OUR PRESENCE
+    ================================================== -->
+
+    <section class="eg-glance">
+
+        <div class="home-container">
+
+            <div class="eg-glance-header eg-reveal">
+
+                <div class="eg-glance-header-left">
+
+                    <span class="eg-section-label">OUR PRESENCE</span>
+
+                    <h2 class="eg-section-title">
+                        A Collective Vision.
+                        <span>Diverse Capabilities.</span>
+                    </h2>
+
+                    <p class="eg-section-description">
+                        Our strength comes from the collective expertise
+                        of businesses operating across different industries.
+                        Each contributes its own capabilities, experience
+                        and perspective to the larger Eternal Group ecosystem.
+                    </p>
+
+                </div>
+
+                <div class="eg-glance-note">
+                    Different industries. Complementary capabilities.
+                    One connected group working towards progress.
+                </div>
+
+            </div>
+
+
+            <div class="eg-stat-grid">
+
+                <div class="eg-stat eg-reveal">
+                    <span class="eg-stat-number">03+</span>
+                    <h3>Core Businesses</h3>
+                    <p>Established business verticals.</p>
+                </div>
+
+                <div class="eg-stat eg-reveal">
+                    <span class="eg-stat-number">06</span>
+                    <h3>Ecosystem Entries</h3>
+                    <p>Featured group initiatives.</p>
+                </div>
+
+                <div class="eg-stat eg-reveal">
+                    <span class="eg-stat-number">02</span>
+                    <h3>Markets</h3>
+                    <p>India and United States.</p>
+                </div>
+
+                <div class="eg-stat eg-reveal">
+                    <span class="eg-stat-number">01</span>
+                    <h3>Shared Vision</h3>
+                    <p>One connected group ecosystem.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         BUSINESS ECOSYSTEM
+    ================================================== -->
+
+    <section class="eg-ecosystem" id="ecosystem">
+
+        <div class="home-container">
+
+            <div class="eg-ecosystem-header eg-reveal">
+
+                <div class="eg-ecosystem-heading">
+
+                    <span class="eg-section-label">
+                        EXPLORE OUR ECOSYSTEM
+                    </span>
+
+                    <h2 class="eg-section-title eg-ecosystem-title">
+                        One Group.
+                        <span>Many Directions.</span>
+                    </h2>
+
+                    <p class="eg-section-description">
+                        Explore the companies and initiatives connected through
+                        the Eternal Group ecosystem. Each business contributes
+                        distinct expertise, creating a wider network of
+                        capabilities and opportunities.
+                    </p>
+
+                </div>
+
+                <div class="eg-ecosystem-aside">
+                    One Vision. Multiple Industries.
+                    A collective of diverse capabilities and opportunities.
+                </div>
+
+            </div>
+
+
+            <div class="eg-ecosystem-grid">
+
+                <a href="/about/eternal-pace-tech/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">01</span>
+                        <span class="eg-business-category">TECHNOLOGY</span>
+                    </div>
+
+                    <div>
+                        <h3>Eternalpace Technologies Private Limited</h3>
+                        <p>Technology-led business solutions.</p>
+                        <span class="eg-business-link">
+                            Explore Business ↗
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="/about/eternal-digi/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">02</span>
+                        <span class="eg-business-category">DIGITAL MARKETING</span>
+                    </div>
+
+                    <div>
+                        <h3>Eternal Digi</h3>
+                        <p>Digital marketing and creative solutions.</p>
+                        <span class="eg-business-link">
+                            Explore Business ↗
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="/about/eternal-infra/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">03</span>
+                        <span class="eg-business-category">REAL ESTATE</span>
+                    </div>
+
+                    <div>
+                        <h3>Eternal Homes Infra & Realty</h3>
+                        <p>Thoughtfully planned homes and developments.</p>
+                        <span class="eg-business-link">
+                            Explore Business ↗
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="/businesses/eternal-engineering/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">04</span>
+                        <span class="eg-business-category">ENGINEERING</span>
+                    </div>
+
+                    <div>
+                        <h3>Eternal Engineering Solutions</h3>
+                        <p>Engineering solutions and services.</p>
+                        <span class="eg-business-link">
+                            Explore Business ↗
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="/businesses/eternal-hospitalities/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">05</span>
+                        <span class="eg-business-category">HOSPITALITY</span>
+                    </div>
+
+                    <div>
+                        <h3>Eternal Hospitalities</h3>
+                        <p>Hospitality ventures and food brands.</p>
+                        <span class="eg-business-link">
+                            Explore Business ↗
+                        </span>
+                    </div>
+
+                </a>
+
+
+                <a href="/initiatives/"
+                   class="eg-business eg-reveal">
+
+                    <div class="eg-business-top">
+                        <span class="eg-business-number">06</span>
+                        <span class="eg-business-category">GROUP INITIATIVES</span>
+                    </div>
+
+                    <div>
+                        <h3>Political & Federation Works</h3>
+                        <p>Political projects and federation initiatives.</p>
+                        <span class="eg-business-link">
+                            Explore Initiatives ↗
+                        </span>
+                    </div>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         OUR COLLECTIVE STRENGTH
+    ================================================== -->
+
+    <section class="eg-expertise">
+
+        <div class="home-container">
+
+            <div class="eg-expertise-header eg-reveal">
+
+                <span class="eg-section-label">
+                    OUR COLLECTIVE STRENGTH
+                </span>
+
+                <div class="eg-expertise-heading-row">
+
+                    <h2 class="eg-section-title">
+                        Different Capabilities.
+                        <span>One Shared Direction.</span>
+                    </h2>
+
+                    <p class="eg-section-description">
+                        Every business brings something different to the table.
+                        Together, they represent a wider ecosystem of expertise,
+                        ideas and opportunities.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="eg-expertise-grid">
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-digital.png' %}"
+                            alt="Digital marketing and creative technology"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">01 / DIGITAL</span>
+                        <h3>Digital Thinking</h3>
+                        <p>
+                            Bringing brands, audiences and opportunities
+                            together through digital creativity, strategy
+                            and technology.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-development.png' %}"
+                            alt="Real estate development"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">02 / DEVELOPMENT</span>
+                        <h3>Development & Infrastructure</h3>
+                        <p>
+                            Creating spaces and real estate opportunities
+                            with an emphasis on thoughtful planning
+                            and development.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-engineering.png' %}"
+                            alt="Engineering and structural design"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">03 / ENGINEERING</span>
+                        <h3>Engineering Expertise</h3>
+                        <p>
+                            Supporting ideas and opportunities through
+                            engineering-oriented capabilities and solutions.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-people.png' %}"
+                            alt="Professional talent and workforce"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">04 / PEOPLE</span>
+                        <h3>People & Technology</h3>
+                        <p>
+                            Connecting organizations with professional
+                            talent and workforce solutions.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-hospitality.png' %}"
+                            alt="Hospitality and dining"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">05 / HOSPITALITY</span>
+                        <h3>Hospitality & Experiences</h3>
+                        <p>
+                            Bringing hospitality ventures and food-related
+                            experiences into the wider group ecosystem.
+                        </p>
+                    </div>
+
+                </article>
+
+
+                <article class="eg-expertise-card eg-reveal">
+
+                    <div class="eg-expertise-photo">
+                        <img
+                            src="{% static 'images/expertise-group.png' %}"
+                            alt="Corporate collaboration"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eg-expertise-body">
+                        <span class="eg-expertise-index">06 / GROUP</span>
+                        <h3>Collective Opportunities</h3>
+                        <p>
+                            Bringing different perspectives together
+                            to support collaboration, new initiatives
+                            and shared opportunities.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         WHAT DEFINES US
+    ================================================== -->
+
+    <section class="eg-difference">
+
+        <div class="home-container">
+
+            <div class="eg-difference-header eg-reveal">
+
+                <div class="eg-difference-heading">
+
+                    <span class="eg-section-label">
+                        WHAT DEFINES US
+                    </span>
+
+                    <h2 class="eg-section-title">
+                        Built on Vision.
+                        <span>Driven by Progress.</span>
+                    </h2>
+
+                </div>
+
+                <p class="eg-section-description">
+                    We believe lasting success is built through strong
+                    relationships, thoughtful decisions, uncompromising
+                    quality and a commitment to continuous progress.
+                </p>
+
+            </div>
+
+
+            <div class="eg-difference-grid">
+
+                <div class="eg-difference-card eg-reveal">
+                    <div class="eg-difference-icon">◈</div>
+                    <h3>Vision-Led Thinking</h3>
+                    <p>
+                        Recognizing opportunities and transforming
+                        forward-thinking ideas into meaningful
+                        business directions.
+                    </p>
+                </div>
+
+                <div class="eg-difference-card eg-reveal">
+                    <div class="eg-difference-icon">↗</div>
+                    <h3>Meaningful Partnerships</h3>
+                    <p>
+                        Creating lasting relationships through
+                        collaboration, trust and shared ambitions
+                        for sustainable growth.
+                    </p>
+                </div>
+
+                <div class="eg-difference-card eg-reveal">
+                    <div class="eg-difference-icon">✧</div>
+                    <h3>Quality & Excellence</h3>
+                    <p>
+                        Delivering thoughtful solutions with
+                        responsibility, dedication and attention
+                        to every detail.
+                    </p>
+                </div>
+
+                <div class="eg-difference-card eg-reveal">
+                    <div class="eg-difference-icon">◎</div>
+                    <h3>Continuous Progress</h3>
+                    <p>
+                        Embracing innovation, adapting to change
+                        and consistently pursuing better
+                        opportunities for the future.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- =================================================
+         FINAL CTA
+    ================================================== -->
+
+    <section class="eg-final-cta">
+
+        <div class="home-container">
+
+            <div class="eg-cta-box eg-reveal">
+
+                <div class="eg-cta-content">
+
+                    <span class="eg-section-label">
+                        YOUR NEXT OPPORTUNITY STARTS HERE
+                    </span>
+
+                    <h2 class="eg-section-title">
+                        Let's Build Something
+                        <span>Meaningful Together.</span>
+                    </h2>
+
+                    <p>
+                        Have a business enquiry, a collaboration idea
+                        or an opportunity to explore? Connect with
+                        Eternal Group and let's take the next step together.
+                    </p>
+
+                </div>
+
+                <div class="eg-cta-actions">
+
+                    <a href="/contact/" class="eg-btn eg-btn-primary">
+                        Get in Touch <span>↗</span>
+                    </a>
+
+                    <a href="#ecosystem" class="eg-cta-secondary">
+                        Explore Our Businesses ↗
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".home-page");
+
+    if (!page) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const revealElements = page.querySelectorAll(".eg-reveal");
+
+    page.classList.add("motion-ready");
+
+    revealElements.forEach(function (element, index) {
+        element.style.setProperty(
+            "--delay",
+            (index % 3) * 90 + "ms"
+        );
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        revealElements.forEach(function (element) {
+            element.classList.add("eg-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries, observerInstance) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("eg-visible");
+
+                    observerInstance.unobserve(entry.target);
+
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -30px 0px"
+        }
+    );
+
+    revealElements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+    page.querySelectorAll('a[href^="#"]').forEach(function (link) {
+
+        link.addEventListener("click", function (event) {
+
+            const targetId = this.getAttribute("href");
+
+            if (!targetId || targetId === "#") return;
+
+            const target = document.querySelector(targetId);
+
+            if (target) {
+
+                event.preventDefault();
+
+                target.scrollIntoView({
+                    behavior: "smooth",
+                    block: "start"
+                });
+
+            }
+
+        });
+
+    });
+
+});
+</script>
+{% endblock %}

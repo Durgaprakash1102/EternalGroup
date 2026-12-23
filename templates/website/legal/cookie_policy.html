@@ -1,0 +1,1073 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Cookie Policy | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Understand how Eternal Group uses cookies and similar technologies on its websites.
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   ETERNAL GROUP COOKIE POLICY
+========================================= */
+
+.legal-page {
+    --legal-navy: #06192D;
+    --legal-red: #C82E28;
+    --legal-red-dark: #A9211D;
+    --legal-text: #526174;
+    --legal-muted: #8490A0;
+    --legal-border: #E8ECF1;
+
+    width: 100%;
+    padding: 65px 20px 90px;
+    background: #fff;
+    color: var(--legal-text);
+    font-family: inherit;
+}
+
+.legal-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* =========================================
+   HERO
+========================================= */
+
+.legal-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 30px;
+    margin-bottom: 45px;
+    text-align: center;
+    background: var(--legal-navy);
+    border-radius: 12px;
+    isolation: isolate;
+}
+
+.legal-hero::before {
+    content: "";
+    position: absolute;
+    top: -170px;
+    right: -100px;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.025),
+        0 0 0 75px rgba(255,255,255,.018);
+    z-index: -1;
+}
+
+.legal-hero::after {
+    content: "";
+    position: absolute;
+    bottom: -160px;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(200,46,40,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(200,46,40,.04),
+        0 0 0 75px rgba(200,46,40,.025);
+    z-index: -1;
+}
+
+.legal-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: auto;
+}
+
+.legal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #F07872;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.legal-eyebrow::before,
+.legal-eyebrow::after {
+    content: "";
+    width: 23px;
+    height: 1px;
+    background: var(--legal-red);
+}
+
+.legal-hero h1 {
+    margin: 20px 0 14px;
+    color: #fff;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.legal-hero h1 span {
+    color: #E65B54;
+}
+
+.legal-hero p {
+    max-width: 670px;
+    margin: auto;
+    color: #C1CBD5;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.legal-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 9px 15px;
+    color: #D6DEE6;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.legal-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 30px;
+    color: var(--legal-muted);
+    font-size: 12px;
+}
+
+.legal-breadcrumb a {
+    color: var(--legal-text);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.legal-breadcrumb a:hover {
+    color: var(--legal-red);
+}
+
+.legal-breadcrumb span:last-child {
+    color: var(--legal-red);
+    font-weight: 700;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.legal-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0,1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+/* =========================================
+   SIDEBAR
+========================================= */
+
+.legal-nav {
+    position: sticky;
+    top: 25px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--legal-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(6,25,45,.045);
+}
+
+.legal-nav-heading {
+    padding: 22px 23px;
+    background: var(--legal-navy);
+    border-bottom: 3px solid var(--legal-red);
+}
+
+.legal-nav-heading span {
+    display: block;
+    margin-bottom: 5px;
+    color: #E66A63;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.legal-nav-heading h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.legal-nav-links {
+    padding: 12px;
+}
+
+.legal-nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px;
+    margin-bottom: 3px;
+    color: #667386;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.legal-nav a::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: #C9D0D9;
+    border-radius: 50%;
+    transition: .3s ease;
+}
+
+.legal-nav a:hover {
+    color: var(--legal-red);
+    background: #FFF5F4;
+}
+
+.legal-nav a:hover::before {
+    background: var(--legal-red);
+}
+
+.legal-nav a.active {
+    color: var(--legal-red);
+    background: #FFF2F1;
+    font-weight: 750;
+}
+
+.legal-nav a.active::before {
+    background: var(--legal-red);
+}
+
+/* =========================================
+   CONTENT
+========================================= */
+
+.legal-content {
+    min-width: 0;
+    padding: 38px 42px;
+    background: #fff;
+    border: 1px solid var(--legal-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(6,25,45,.035);
+}
+
+.legal-intro {
+    padding: 21px 24px;
+    margin-bottom: 30px;
+    background: #F7F8FA;
+    border-left: 4px solid var(--legal-red);
+    border-radius: 4px;
+}
+
+.legal-intro p {
+    margin: 0;
+    color: var(--legal-text);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.legal-section {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #EDF0F3;
+}
+
+.legal-section:last-of-type {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.legal-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 13px;
+}
+
+.legal-section-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--legal-red);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.legal-section h2 {
+    margin: 3px 0 0;
+    color: var(--legal-navy);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.legal-section h3 {
+    margin: 22px 0 8px;
+    color: var(--legal-navy);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.legal-section p {
+    margin: 0 0 12px;
+    color: var(--legal-text);
+    font-size: 13.5px;
+    line-height: 2;
+}
+
+.legal-section p:last-child {
+    margin-bottom: 0;
+}
+
+.legal-section ul {
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.legal-section li {
+    padding-left: 5px;
+    margin-bottom: 9px;
+    color: var(--legal-text);
+    font-size: 13.5px;
+    line-height: 1.85;
+}
+
+.legal-section li::marker {
+    color: var(--legal-red);
+}
+
+.legal-section strong {
+    color: var(--legal-navy);
+    font-weight: 750;
+}
+
+/* =========================================
+   COOKIE TYPE CARDS
+========================================= */
+
+.cookie-types {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+    margin: 18px 0 5px;
+}
+
+.cookie-type-card {
+    padding: 20px;
+    background: #F8F9FB;
+    border: 1px solid var(--legal-border);
+    border-top: 3px solid var(--legal-red);
+    border-radius: 6px;
+    transition: .3s ease;
+}
+
+.cookie-type-card:hover {
+    border-color: #E6C5C2;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(6,25,45,.05);
+}
+
+.cookie-type-card h3 {
+    margin: 0 0 9px;
+    color: var(--legal-navy);
+    font-size: 15px;
+    font-weight: 750;
+}
+
+.cookie-type-card p {
+    margin: 0;
+    color: var(--legal-text);
+    font-size: 12.5px;
+    line-height: 1.85;
+}
+
+/* =========================================
+   CONTACT CARD
+========================================= */
+
+.legal-contact {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 30px;
+    margin-top: 35px;
+    background: var(--legal-navy);
+    border-radius: 7px;
+    border-left: 4px solid var(--legal-red);
+}
+
+.legal-contact::after {
+    content: "EG";
+    position: absolute;
+    right: 10px;
+    bottom: -35px;
+    color: rgba(255,255,255,.035);
+    font-size: 115px;
+    font-weight: 900;
+    letter-spacing: -8px;
+    pointer-events: none;
+}
+
+.legal-contact-content {
+    position: relative;
+    z-index: 1;
+}
+
+.legal-contact-label {
+    color: #F07872;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.legal-contact h3 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.legal-contact p {
+    margin: 0;
+    color: #C1CBD5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.legal-contact a {
+    color: #F07872;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.legal-contact a:hover {
+    color: #fff;
+}
+
+/* =========================================
+   BOTTOM NOTE
+========================================= */
+
+.legal-bottom-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 20px;
+    margin-top: 25px;
+    background: #FFF7F6;
+    border: 1px solid #F5DEDC;
+    border-radius: 5px;
+}
+
+.legal-bottom-note span {
+    color: var(--legal-red);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.legal-bottom-note p {
+    margin: 0;
+    color: #786A69;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width:1000px) {
+
+    .legal-layout {
+        grid-template-columns: 225px minmax(0,1fr);
+        gap: 20px;
+    }
+
+    .legal-content {
+        padding: 30px;
+    }
+}
+
+@media(max-width:800px) {
+
+    .legal-page {
+        padding: 45px 18px 65px;
+    }
+
+    .legal-hero {
+        padding: 60px 22px;
+        margin-bottom: 30px;
+    }
+
+    .legal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-nav {
+        position: static;
+    }
+
+    .legal-nav-links {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 4px;
+    }
+
+    .legal-nav a {
+        margin: 0;
+    }
+
+    .legal-content {
+        padding: 28px;
+    }
+}
+
+@media(max-width:520px) {
+
+    .legal-page {
+        padding: 35px 13px 55px;
+    }
+
+    .legal-hero {
+        padding: 45px 17px;
+        border-radius: 7px;
+    }
+
+    .legal-hero h1 {
+        font-size: 35px;
+    }
+
+    .legal-hero p {
+        font-size: 13px;
+    }
+
+    .legal-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .legal-nav-links {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-content {
+        padding: 22px 18px;
+    }
+
+    .legal-section-heading {
+        gap: 10px;
+    }
+
+    .legal-section-number {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+    }
+
+    .legal-section h2 {
+        font-size: 17px;
+    }
+
+    .legal-section h3 {
+        font-size: 15px;
+    }
+
+    .legal-section p,
+    .legal-section li {
+        font-size: 13px;
+    }
+
+    .cookie-types {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-contact {
+        padding: 23px 19px;
+    }
+
+    .legal-contact h3 {
+        font-size: 19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+    .legal-page *,
+    .legal-page *::before,
+    .legal-page *::after {
+        transition: none !important;
+    }
+}
+</style>
+
+
+<section class="legal-page">
+
+    <div class="legal-container">
+
+        <!-- HERO -->
+
+        <header class="legal-hero">
+
+            <div class="legal-hero-content">
+
+                <div class="legal-eyebrow">
+                    ETERNAL GROUP · LEGAL
+                </div>
+
+                <h1>
+                    Cookie <span>Policy</span>
+                </h1>
+
+                <p>
+                    Understand how cookies and similar technologies
+                    may be used when you visit our websites and
+                    interact with our digital platforms.
+                </p>
+
+                <div class="legal-updated">
+                    <span>◷</span>
+                    Last Updated: 23 December 2026
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="legal-breadcrumb">
+
+            <a href="{% url 'main:home' %}">Home</a>
+
+            <span>/</span>
+
+            <span>Cookie Policy</span>
+
+        </div>
+
+
+        <!-- MAIN LAYOUT -->
+
+        <div class="legal-layout">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="legal-nav">
+
+                <div class="legal-nav-heading">
+
+                    <span>Information Centre</span>
+
+                    <h3>Legal & Support</h3>
+
+                </div>
+
+                <div class="legal-nav-links">
+
+                    <a href="{% url 'main:privacy_policy' %}">
+                        Privacy Policy
+                    </a>
+
+                    <a href="{% url 'main:terms_conditions' %}">
+                        Terms & Conditions
+                    </a>
+
+                    <a href="{% url 'main:cookie_policy' %}"
+                       class="active">
+                        Cookie Policy
+                    </a>
+
+                    <a href="{% url 'main:disclaimer' %}">
+                        Disclaimer
+                    </a>
+
+                    <a href="{% url 'main:refund_policy' %}">
+                        Refund & Cancellation
+                    </a>
+
+                    <a href="{% url 'main:faqs' %}">
+                        FAQs
+                    </a>
+
+                    <a href="{% url 'main:sitemap' %}">
+                        Sitemap
+                    </a>
+
+                </div>
+
+            </aside>
+
+
+            <!-- COOKIE POLICY CONTENT -->
+
+            <main class="legal-content">
+
+
+                <!-- INTRO -->
+
+                <div class="legal-intro">
+
+                    <p>
+                        This Cookie Policy explains how Eternal Group
+                        may use cookies and similar technologies when
+                        visitors access our websites. It describes
+                        the types of cookies that may be used and
+                        the options available to manage them.
+                    </p>
+
+                </div>
+
+
+                <!-- SECTION 1 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">01</span>
+
+                        <h2>Introduction</h2>
+
+                    </div>
+
+                    <p>
+                        This Cookie Policy explains how Eternal Group
+                        may use cookies and similar technologies when
+                        visitors access our websites.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 2 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">02</span>
+
+                        <h2>What Are Cookies?</h2>
+
+                    </div>
+
+                    <p>
+                        Cookies are small text files stored on your
+                        device when you visit a website. They help
+                        websites remember certain information about
+                        your visit and improve functionality.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 3 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">03</span>
+
+                        <h2>Types of Cookies</h2>
+
+                    </div>
+
+                    <p>
+                        Depending on the website features and services
+                        enabled, different categories of cookies may
+                        be used.
+                    </p>
+
+                    <div class="cookie-types">
+
+                        <div class="cookie-type-card">
+
+                            <h3>Essential Cookies</h3>
+
+                            <p>
+                                These cookies support important website
+                                functions, such as security, session
+                                management and form functionality.
+                                They are necessary for certain website
+                                features to work.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cookie-type-card">
+
+                            <h3>Functional Cookies</h3>
+
+                            <p>
+                                These cookies may remember preferences
+                                such as language or other settings to
+                                improve your browsing experience.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cookie-type-card">
+
+                            <h3>Analytics Cookies</h3>
+
+                            <p>
+                                Where enabled, analytics cookies help
+                                us understand how visitors use our
+                                website, including which pages are
+                                visited and how users interact with
+                                website content.
+                            </p>
+
+                        </div>
+
+
+                        <div class="cookie-type-card">
+
+                            <h3>Marketing Cookies</h3>
+
+                            <p>
+                                Where enabled and permitted, marketing
+                                cookies may help measure advertising
+                                campaigns and provide more relevant
+                                promotional content.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+
+                <!-- SECTION 4 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">04</span>
+
+                        <h2>How We Use Cookies</h2>
+
+                    </div>
+
+                    <p>
+                        Cookies may be used for the following purposes:
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            Maintain website functionality and security.
+                        </li>
+
+                        <li>
+                            Remember visitor preferences.
+                        </li>
+
+                        <li>
+                            Understand website traffic and performance.
+                        </li>
+
+                        <li>
+                            Improve website content and user experience.
+                        </li>
+
+                        <li>
+                            Measure marketing campaign effectiveness
+                            where applicable.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- SECTION 5 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">05</span>
+
+                        <h2>Third-Party Cookies</h2>
+
+                    </div>
+
+                    <p>
+                        Certain third-party services, such as analytics
+                        providers, advertising platforms, embedded
+                        content providers or other integrations, may
+                        use their own cookies when enabled on our website.
+                        Their use is governed by their respective policies.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 6 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">06</span>
+
+                        <h2>Managing Cookies</h2>
+
+                    </div>
+
+                    <p>
+                        You may manage cookies through your browser
+                        settings. Depending on your browser, you can
+                        block, delete or restrict certain cookies.
+                        Disabling essential cookies may affect website
+                        functionality.
+                    </p>
+
+                    <p>
+                        Where required by applicable law, we will seek
+                        consent before placing non-essential cookies
+                        on your device.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 7 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">07</span>
+
+                        <h2>Cookie Consent</h2>
+
+                    </div>
+
+                    <p>
+                        Where applicable, visitors may be provided
+                        with options to accept, reject or manage
+                        non-essential cookies. Your preferences may
+                        be stored so that they can be applied to
+                        subsequent visits.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 8 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">08</span>
+
+                        <h2>Changes to This Cookie Policy</h2>
+
+                    </div>
+
+                    <p>
+                        We may update this policy when our website
+                        technologies or applicable requirements change.
+                        The updated version will be published on this page.
+                    </p>
+
+                </section>
+
+
+                <!-- CONTACT -->
+
+                <div class="legal-contact">
+
+                    <div class="legal-contact-content">
+
+                        <span class="legal-contact-label">
+                            GET IN TOUCH
+                        </span>
+
+                        <h3>09. Contact Us</h3>
+
+                        <p>
+                            For questions about cookies, contact Eternal Group.
+                            <br>
+
+                            Email:
+                            <a href="mailto:info@eternalgroup.com">
+                                info@eternalgroup.com
+                            </a>
+
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTTOM NOTE -->
+
+                <div class="legal-bottom-note">
+
+                    <span>!</span>
+
+                    <p>
+                        This Cookie Policy may be updated periodically
+                        to reflect changes in website technologies
+                        and applicable requirements.
+                    </p>
+
+                </div>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

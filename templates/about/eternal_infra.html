@@ -1,0 +1,2281 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load company_sections %}
+{% block title %}Eternal Homes Infra & Realty | Building Dreams{% endblock %}
+
+{% block meta_description %}
+Eternal Homes Infra & Realty delivers real estate, residential property,
+construction and investment solutions with a commitment to quality and trust.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --eh-red: #C82E28;
+    --eh-red-dark: #A9211D;
+    --eh-red-light: #FCEDEA;
+    --eh-navy: #06192D;
+    --eh-ivory: #F8F7F4;
+    --eh-white: #fff;
+    --eh-text: #202020;
+    --eh-muted: #656B73;
+    --eh-border: #E8E8E8;
+    --eh-shadow: 0 20px 55px rgba(6,25,45,.09);
+    --eh-transition: .4s cubic-bezier(.22,.7,.2,1);
+}
+
+.eh-page,
+.eh-page * {
+    box-sizing: border-box;
+}
+
+.eh-page {
+    width: 100%;
+    overflow: clip;
+    color: var(--eh-text);
+    background: white;
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.eh-container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.eh-section {
+    padding: 76px 0;
+}
+
+.eh-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--eh-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.eh-eyebrow::before {
+    content: "";
+    width: 29px;
+    height: 2px;
+    background: var(--eh-red);
+}
+
+.eh-heading {
+    color: var(--eh-navy);
+    font-size: clamp(34px,4.2vw,53px);
+    line-height: 1.13;
+    font-weight: 950;
+    letter-spacing: -1.7px;
+    margin: 0 0 23px;
+}
+
+.eh-heading span {
+    color: var(--eh-red);
+}
+
+.eh-text {
+    color: var(--eh-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 16px;
+}
+
+.eh-btn {
+    min-height: 53px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    color: white;
+    background: var(--eh-red);
+    border: 1px solid var(--eh-red);
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: var(--eh-transition);
+}
+
+.eh-btn:hover {
+    background: var(--eh-red-dark);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(200,46,40,.22);
+}
+
+.eh-section-heading {
+    max-width: 780px;
+    margin-bottom: 45px;
+}
+
+/* ==========================================
+   1. HERO - ETERNALPACE STYLE
+========================================== */
+
+.eh-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid #f0eeee;
+}
+
+.eh-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -230px;
+    top: -280px;
+    border: 1px solid rgba(200,46,40,.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 55px rgba(200,46,40,.025),
+        0 0 0 110px rgba(200,46,40,.018);
+    pointer-events: none;
+}
+
+.eh-hero-inner {
+    width: min(1240px,92%);
+    margin: auto;
+    padding: 76px 0 82px;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.eh-hero-content {
+    max-width: 650px;
+    animation: ehHeroIn .8s ease both;
+}
+
+.eh-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--eh-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.eh-hero-label::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: var(--eh-red);
+}
+
+.eh-hero h1 {
+    color: var(--eh-navy);
+    font-size: clamp(39px,4.8vw,64px);
+    font-weight: 950;
+    line-height: 1.1;
+    letter-spacing: -2.4px;
+    margin: 0 0 22px;
+}
+
+.eh-hero h1 span {
+    display: block;
+    color: var(--eh-red);
+}
+
+.eh-hero p {
+    max-width: 620px;
+    color: var(--eh-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 27px;
+}
+
+.eh-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.eh-hero .eh-btn-outline {
+    color: var(--eh-navy);
+    background: #fff;
+    border-color: #d8dce1;
+}
+
+.eh-hero .eh-btn-outline:hover {
+    color: #fff;
+    background: var(--eh-navy);
+    border-color: var(--eh-navy);
+}
+
+.eh-hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 27px;
+}
+
+.eh-hero-trust span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--eh-muted);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.eh-hero-trust i {
+    width: 19px;
+    height: 19px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--eh-red-light);
+    color: var(--eh-red);
+    font-size: 10px;
+    font-style: normal;
+    font-weight: 900;
+}
+
+/* RIGHT LOGO */
+
+.eh-hero-art {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #eee9e8;
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(6,25,45,.08);
+    animation: ehHeroIn .9s ease both;
+}
+
+.eh-hero-logo-wrap {
+    width: 100%;
+    min-height: 360px;
+    padding: 35px 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    text-align: center;
+    background: radial-gradient(
+        circle at center,
+        #fff 0%,
+        #fbf7f6 75%,
+        #f8eeee 100%
+    );
+    border-radius: 8px;
+}
+
+.eh-logo-emblem {
+    width: 112px;
+    height: 112px;
+    display: grid;
+    place-items: center;
+    border: 3px solid var(--eh-red);
+    border-radius: 50%;
+    outline: 1px solid rgba(200,46,40,.3);
+    outline-offset: 7px;
+    color: var(--eh-red);
+    background: white;
+    font-size: 35px;
+    font-weight: 950;
+    letter-spacing: -3px;
+    box-shadow: 0 12px 35px rgba(200,46,40,.12);
+    margin-bottom: 28px;
+    z-index: 1;
+}
+
+.eh-logo-divider {
+    width: 65px;
+    height: 3px;
+    background: var(--eh-red);
+    margin-bottom: 20px;
+}
+
+.eh-logo-title {
+    position: relative;
+    z-index: 1;
+}
+
+.eh-logo-title h2 {
+    color: var(--eh-red);
+    font-family: Georgia,serif;
+    font-size: clamp(35px,4vw,48px);
+    font-weight: 800;
+    line-height: .95;
+    letter-spacing: 1px;
+    margin: 0;
+}
+
+.eh-logo-title span {
+    display: block;
+    color: var(--eh-navy);
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: 3px;
+    margin-top: 12px;
+}
+
+.eh-logo-decoration {
+    position: absolute;
+    width: 290px;
+    height: 290px;
+    border: 1px solid rgba(200,46,40,.08);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(200,46,40,.025),
+        0 0 0 70px rgba(200,46,40,.018);
+    pointer-events: none;
+}
+
+.eh-hero-art-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    margin-top: 12px;
+    border-radius: 7px;
+    background: #fbf7f6;
+    border: 1px solid #f2e7e5;
+}
+
+.eh-note-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--eh-red);
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.eh-hero-art-note strong {
+    display: block;
+    color: var(--eh-navy);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.eh-hero-art-note small {
+    display: block;
+    color: var(--eh-muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* FULL WIDTH ENTRANCE BANNER */
+
+.eh-stats-banner {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    background: #fff;
+    line-height: 0;
+}
+
+.eh-stats-banner img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    object-position: center;
+}
+
+/* ==========================================
+   2. COMPANY STATISTICS
+========================================== */
+
+.eh-stats {
+    padding: 66px 0;
+    background: var(--eh-ivory);
+}
+
+.eh-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 18px;
+}
+
+.eh-stat {
+    min-height: 150px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 22px 18px;
+    background: #fff;
+    border: 1px solid var(--eh-border);
+    border-bottom: 4px solid var(--eh-red);
+    border-radius: 9px;
+    box-shadow: 0 10px 28px rgba(6,25,45,.06);
+    transition: var(--eh-transition);
+}
+
+.eh-stat:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(6,25,45,.11);
+}
+
+.eh-stat h3 {
+    color: var(--eh-red);
+    font-size: clamp(35px,4vw,49px);
+    font-weight: 950;
+    line-height: 1;
+    margin: 0 0 11px;
+    font-variant-numeric: tabular-nums;
+}
+
+.eh-stat p {
+    color: var(--eh-navy);
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+    margin: 0;
+}
+
+/* ==========================================
+   COMMON IMAGE
+========================================== */
+
+.eh-about-image-wrap {
+    position: relative;
+    padding: 0 25px 25px 0;
+}
+
+.eh-about-image {
+    height: 490px;
+    overflow: hidden;
+    border-radius: 5px;
+    background: var(--eh-ivory);
+}
+
+.eh-about-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.eh-about-image-wrap:hover img {
+    transform: scale(1.06);
+}
+
+.eh-about-frame {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 55%;
+    border-right: 7px solid var(--eh-red);
+    border-bottom: 7px solid var(--eh-red);
+    pointer-events: none;
+}
+
+/* ==========================================
+   3. ABOUT US
+========================================== */
+
+.eh-about {
+    background: white;
+}
+
+.eh-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 58px;
+    align-items: center;
+}
+
+.eh-about-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 18px;
+    margin-top: 25px;
+    background: var(--eh-ivory);
+    border-left: 3px solid var(--eh-red);
+}
+
+.eh-about-note strong {
+    color: var(--eh-navy);
+    font-size: 13px;
+}
+
+.eh-about-note span {
+    color: var(--eh-muted);
+    display: block;
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* COMMON ICON */
+
+.eh-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    color: var(--eh-red);
+    background: var(--eh-red-light);
+    border-radius: 14px;
+    margin-bottom: 23px;
+    transition: var(--eh-transition);
+    flex-shrink: 0;
+}
+
+.eh-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* ==========================================
+   4. MISSION AND VISION
+========================================== */
+
+.eh-purpose {
+    background: var(--eh-ivory);
+}
+
+.eh-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.eh-purpose-card {
+    min-height: 300px;
+    padding: 40px;
+    background: var(--eh-navy);
+    border-radius: 9px;
+    transition: var(--eh-transition);
+}
+
+.eh-purpose-card:nth-child(2) {
+    background: var(--eh-red);
+}
+
+.eh-purpose-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-purpose-card .eh-icon {
+    color: white;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.eh-purpose-card h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0 0 15px;
+}
+
+.eh-purpose-card p {
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* ==========================================
+   5. SERVICES
+========================================== */
+
+.eh-services {
+    background: white;
+}
+
+.eh-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.eh-service-card {
+    min-height: 265px;
+    padding: 30px;
+    background: var(--eh-ivory);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: var(--eh-transition);
+}
+
+.eh-service-card:hover {
+    background: white;
+    border-color: rgba(200,46,40,.25);
+    transform: translateY(-7px);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-service-card:hover .eh-icon {
+    color: white;
+    background: var(--eh-red);
+    transform: translateY(-4px);
+}
+
+.eh-service-card h3 {
+    color: var(--eh-navy);
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.eh-service-card p {
+    color: var(--eh-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* ==========================================
+   6. FEATURE / CONSTRUCTION
+========================================== */
+
+.eh-feature {
+    background: var(--eh-navy);
+    color: white;
+}
+
+.eh-feature-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 65px;
+    align-items: center;
+}
+
+.eh-feature-image {
+    height: 420px;
+    overflow: hidden;
+    border-radius: 5px;
+}
+
+.eh-feature-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.eh-feature-image:hover img {
+    transform: scale(1.05);
+}
+
+.eh-feature .eh-heading {
+    color: white;
+}
+
+.eh-feature .eh-text {
+    color: rgba(255,255,255,.72);
+}
+
+.eh-feature-list {
+    display: grid;
+    gap: 15px;
+    margin: 25px 0 30px;
+}
+
+.eh-feature-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: rgba(255,255,255,.88);
+    font-size: 13px;
+}
+
+.eh-feature-item span {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: var(--eh-red);
+    border-radius: 50%;
+    font-size: 11px;
+}
+
+/* ==========================================
+   7. FEATURED PROJECTS
+========================================== */
+
+.eh-projects {
+    background: var(--eh-ivory);
+}
+
+.eh-project-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.eh-project-card {
+    background: white;
+    border-radius: 5px;
+    overflow: hidden;
+    box-shadow: 0 10px 35px rgba(6,25,45,.05);
+    transition: var(--eh-transition);
+}
+
+.eh-project-card:hover {
+    transform: translateY(-7px);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-project-image {
+    height: 300px;
+    overflow: hidden;
+    background: #ddd;
+}
+
+.eh-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.eh-project-card:hover .eh-project-image img {
+    transform: scale(1.06);
+}
+
+.eh-project-content {
+    padding: 28px;
+}
+
+.eh-project-tag {
+    color: var(--eh-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.eh-project-content h3 {
+    color: var(--eh-navy);
+    font-size: 24px;
+    font-weight: 950;
+    margin: 10px 0 12px;
+}
+
+.eh-project-content p {
+    color: var(--eh-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 20px;
+}
+
+.eh-project-link {
+    color: var(--eh-red);
+    font-size: 12px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+/* ==========================================
+   8. VALUES
+========================================== */
+
+.eh-values {
+    background: white;
+}
+
+.eh-values-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.eh-value-card {
+    padding: 26px;
+    display: flex;
+    gap: 17px;
+    align-items: flex-start;
+    background: var(--eh-ivory);
+    border-radius: 5px;
+    transition: var(--eh-transition);
+}
+
+.eh-value-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-value-card .eh-icon {
+    margin: 0;
+}
+
+.eh-value-card h3 {
+    color: var(--eh-navy);
+    font-size: 16px;
+    font-weight: 900;
+    margin: 0 0 8px;
+}
+
+.eh-value-card p {
+    color: var(--eh-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ==========================================
+   9. TESTIMONIALS
+========================================== */
+
+.eh-testimonials {
+    background: var(--eh-ivory);
+}
+
+.eh-testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 18px;
+}
+
+.eh-testimonial {
+    padding: 30px;
+    background: white;
+    border: 1px solid var(--eh-border);
+    border-radius: 5px;
+    transition: var(--eh-transition);
+}
+
+.eh-testimonial:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--eh-shadow);
+}
+
+.eh-stars {
+    color: #E6A735;
+    letter-spacing: 3px;
+    font-size: 15px;
+    margin-bottom: 17px;
+}
+
+.eh-testimonial p {
+    color: var(--eh-muted);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 22px;
+}
+
+.eh-testimonial strong {
+    display: block;
+    color: var(--eh-navy);
+    font-size: 14px;
+    font-weight: 900;
+}
+
+.eh-testimonial span {
+    display: block;
+    color: var(--eh-red);
+    font-size: 10px;
+    font-weight: 850;
+    margin-top: 6px;
+}
+
+/* ==========================================
+   10. CTA
+========================================== */
+
+.eh-cta {
+    padding: 85px 0;
+    background: var(--eh-red);
+}
+
+.eh-cta-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 35px;
+}
+
+.eh-cta .eh-heading {
+    color: white;
+}
+
+.eh-cta .eh-heading span {
+    color: var(--eh-navy);
+}
+
+.eh-cta .eh-text {
+    color: rgba(255,255,255,.85);
+    max-width: 700px;
+}
+
+.eh-cta .eh-btn {
+    color: var(--eh-navy);
+    background: white;
+    border-color: white;
+}
+
+.eh-cta .eh-btn:hover {
+    color: white;
+    background: var(--eh-navy);
+    border-color: var(--eh-navy);
+}
+
+/* ==========================================
+   11. CONTACT
+========================================== */
+
+.eh-contact {
+    background: white;
+}
+
+.eh-contact-grid {
+    display: grid;
+    grid-template-columns: .8fr 1.2fr;
+    gap: 55px;
+}
+
+.eh-contact-list {
+    display: grid;
+    gap: 18px;
+}
+
+.eh-contact-card {
+    padding: 22px;
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    background: var(--eh-ivory);
+    border: 1px solid var(--eh-border);
+    border-radius: 5px;
+}
+
+.eh-contact-card .eh-icon {
+    margin: 0;
+}
+
+.eh-contact-card h3 {
+    color: var(--eh-navy);
+    font-size: 15px;
+    font-weight: 900;
+    margin: 0 0 9px;
+}
+
+.eh-contact-card p,
+.eh-contact-card a {
+    color: var(--eh-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration: none;
+    margin: 0;
+    display: block;
+    overflow-wrap: anywhere;
+}
+
+.eh-contact-card a:hover {
+    color: var(--eh-red);
+}
+
+/* ==========================================
+   ANIMATIONS
+========================================== */
+
+@keyframes ehHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.eh-page.motion-ready .eh-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .7s ease var(--delay,0ms),
+        transform .7s cubic-bezier(.2,.7,.2,1) var(--delay,0ms);
+}
+
+.eh-page.motion-ready .eh-reveal.eh-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE
+========================================== */
+
+@media(max-width:1000px) {
+    .eh-hero-inner {
+        gap: 30px;
+    }
+
+    .eh-about-grid,
+    .eh-feature-grid {
+        gap: 35px;
+    }
+
+    .eh-services-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+}
+
+@media(max-width:800px) {
+    .eh-section {
+        padding: 75px 0;
+    }
+
+    .eh-hero-inner,
+    .eh-about-grid,
+    .eh-feature-grid,
+    .eh-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .eh-hero-inner {
+        padding: 58px 0 64px;
+    }
+
+    .eh-hero-content {
+        max-width: 100%;
+    }
+
+    .eh-hero-art {
+        max-width: 550px;
+        width: 100%;
+        margin: auto;
+    }
+
+    .eh-founder-inner {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 7px;
+    }
+
+    .eh-cta-inner {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media(max-width:560px) {
+    .eh-container {
+        width: 90%;
+    }
+
+    .eh-hero-inner {
+        padding: 42px 0 48px;
+    }
+
+    .eh-hero h1 {
+        font-size: 40px;
+        letter-spacing: -1.5px;
+    }
+
+    .eh-hero p {
+        font-size: 13px;
+    }
+
+    .eh-hero-actions {
+        flex-direction: column;
+    }
+
+    .eh-hero-actions .eh-btn {
+        width: 100%;
+    }
+
+    .eh-hero-trust {
+        flex-direction: column;
+        gap: 11px;
+    }
+
+    .eh-hero-art {
+        padding: 10px;
+    }
+
+    .eh-hero-logo-wrap {
+        min-height: 280px;
+    }
+
+    .eh-logo-emblem {
+        width: 88px;
+        height: 88px;
+        font-size: 29px;
+    }
+
+    .eh-logo-title h2 {
+        font-size: 37px;
+    }
+
+    .eh-logo-title span {
+        font-size: 12px;
+    }
+
+    .eh-about-image {
+        height: 310px;
+    }
+
+    .eh-stats-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 12px;
+    }
+
+    .eh-stat {
+        min-height: 125px;
+        padding: 18px 10px;
+    }
+
+    .eh-purpose-grid,
+    .eh-services-grid,
+    .eh-project-grid,
+    .eh-values-grid,
+    .eh-testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .eh-purpose-card {
+        min-height: 0;
+        padding: 30px;
+    }
+
+    .eh-feature-image {
+        height: 290px;
+    }
+
+    .eh-project-image {
+        height: 240px;
+    }
+
+    .eh-cta .eh-btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .eh-page *,
+    .eh-page *::before,
+    .eh-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .eh-page.motion-ready .eh-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+.eh-hero-logo-wrap {
+    min-height: 360px;
+    padding: 35px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.eh-main-logo {
+    display: block;
+    width: 100%;
+    max-width: 440px;
+    height: auto;
+    max-height: 260px;
+    object-fit: contain;
+}
+
+@media(max-width:560px) {
+    .eh-hero-logo-wrap {
+        min-height: 260px;
+        padding: 20px;
+    }
+
+    .eh-main-logo {
+        max-height: 200px;
+    }
+}
+/* =====================================
+   SHOW COMPLETE IMAGES - ALL SECTIONS
+===================================== */
+
+.eh-about-image,
+.eh-feature-image,
+.eh-project-image {
+    overflow: hidden;
+    background: #f8f7f4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.eh-about-image img,
+.eh-feature-image img,
+.eh-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain !important;
+    object-position: center center;
+    display: block;
+}
+
+/* West & East Villa Images */
+.eh-project-image {
+    height: 300px;
+    background: #f8f7f4;
+}
+
+/* About Image */
+.eh-about-image {
+    height: 490px;
+}
+
+/* Our Approach Image */
+.eh-feature-image {
+    height: 420px;
+}
+
+/* Mobile Responsive */
+@media(max-width:560px) {
+    .eh-about-image {
+        height: 310px;
+    }
+
+    .eh-feature-image {
+        height: 290px;
+    }
+
+    .eh-project-image {
+        height: 240px;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="eh-page">
+
+    <!-- 1. HERO -->
+    <section class="eh-hero">
+        <div class="eh-hero-inner">
+
+            <!-- LEFT CONTENT -->
+            <div class="eh-hero-content">
+
+                <span class="eh-hero-label">
+                    WELCOME TO ETERNAL HOMES INFRA & REALTY
+                </span>
+
+                <h1>
+                    Building Dreams.
+                    <span>Creating Lasting Value.</span>
+                </h1>
+
+                <p>
+                    With over 10 years of experience, Eternal Homes Infra &
+                    Realty delivers thoughtful real estate and construction
+                    solutions. We help you discover your dream home and
+                    identify valuable property investment opportunities.
+                </p>
+
+                <div class="eh-hero-actions">
+                    <a href="#eh-about" class="eh-btn">
+                        Discover Our Story <span>↗</span>
+                    </a>
+
+                    <a href="#eh-projects" class="eh-btn eh-btn-outline">
+                        Explore Projects <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="eh-hero-trust">
+                    <span>
+                        <i>✓</i>
+                        Thoughtful Property Solutions
+                    </span>
+
+                    <span>
+                        <i>✓</i>
+                        Real Estate & Construction
+                    </span>
+                </div>
+
+            </div>
+
+            <div class="eh-hero-art eh-reveal">
+
+    <div class="eh-hero-logo-wrap">
+
+        <img
+            src="{% static 'images/eternalhomes.png' %}"
+            alt="Eternal Homes Infra & Realty Logo"
+            class="eh-main-logo">
+
+    </div>
+
+    <div class="eh-hero-art-note">
+        <span class="eh-note-icon">✦</span>
+        <span>
+            <strong>Building Today. Shaping Tomorrow.</strong>
+            <small>Creating spaces. Building trust. Delivering value.</small>
+        </span>
+    </div>
+
+</div>
+                
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 2. FULL WIDTH ENTRANCE BANNER -->
+    <section class="eh-stats-banner"
+             aria-label="Eternal Homes Infra and Realty entrance">
+
+        <img
+            src="{% static 'images/eternalinfrabanner.png' %}"
+            alt="Eternal Homes Infra and Realty entrance and property"
+            fetchpriority="high">
+
+    </section>
+
+
+    <!-- 3. COMPANY STATISTICS -->
+    <section class="eh-stats">
+        <div class="eh-container">
+            <div class="eh-stats-grid">
+
+                <div class="eh-stat eh-reveal">
+                    <h3 class="eh-counter"
+                        data-target="98"
+                        data-suffix="+">0</h3>
+                    <p>Projects</p>
+                </div>
+
+                <div class="eh-stat eh-reveal">
+                    <h3 class="eh-counter"
+                        data-target="65"
+                        data-suffix="">0</h3>
+                    <p>People</p>
+                </div>
+
+                <div class="eh-stat eh-reveal">
+                    <h3 class="eh-counter"
+                        data-target="10"
+                        data-suffix="+">0</h3>
+                    <p>Years</p>
+                </div>
+
+                <div class="eh-stat eh-reveal">
+                    <h3 class="eh-counter"
+                        data-target="15"
+                        data-suffix="">0</h3>
+                    <p>Offices</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 4. ABOUT US -->
+    <section class="eh-section eh-about" id="eh-about">
+        <div class="eh-container">
+
+            <div class="eh-about-grid">
+
+                <div class="eh-about-image-wrap eh-reveal">
+                    <div class="eh-about-image">
+                        <img
+                            src="{% static 'images/expertise-development.png' %}"
+                            alt="Eternal Homes Infra and Realty"
+                            loading="lazy">
+                    </div>
+                    <div class="eh-about-frame"></div>
+                </div>
+
+                <div class="eh-reveal">
+
+                    <span class="eh-eyebrow">ABOUT ETERNAL HOMES</span>
+
+                    <h2 class="eh-heading">
+                        We Build Affordable
+                        <span>Comfort for You.</span>
+                    </h2>
+
+                    <p class="eh-text">
+                        Eternal Homes Infra & Realty is a premier real
+                        estate and construction company committed to
+                        excellence. Our team of seasoned professionals
+                        is dedicated to transforming your vision into reality.
+                    </p>
+
+                    <p class="eh-text">
+                        Drawing on a decade of expertise, we are committed
+                        to delivering exceptional real estate and
+                        construction services. Our goal is to guide you
+                        in discovering your ideal home or securing the
+                        best investment opportunities.
+                    </p>
+
+                    <p class="eh-text">
+                        We believe that a home is more than a structure.
+                        It is a place where comfort, thoughtful design
+                        and lasting memories come together.
+                    </p>
+
+                    <div class="eh-about-note">
+
+                        <div class="eh-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="m3 10 9-7 9 7"/>
+                                <path d="M5 9v12h14V9"/>
+                                <path d="M9 21v-7h6v7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>
+                                Building Homes. Creating Possibilities.
+                            </strong>
+                            <span>
+                                Real estate and construction solutions.
+                            </span>
+                        </div>
+
+                    </div>
+
+                    <br>
+
+                    <a href="/contact/" class="eh-btn">
+                        Contact Our Team <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. MISSION AND VISION -->
+    <section class="eh-section eh-purpose">
+        <div class="eh-container">
+
+            <div class="eh-section-heading eh-reveal">
+
+                <span class="eh-eyebrow">OUR PURPOSE</span>
+
+                <h2 class="eh-heading">
+                    The Principles That
+                    <span>Guide Us.</span>
+                </h2>
+
+                <p class="eh-text">
+                    Our mission and vision reflect our commitment
+                    to building trust, delivering value and creating
+                    meaningful real estate experiences.
+                </p>
+
+            </div>
+
+            <div class="eh-purpose-grid">
+
+                <article class="eh-purpose-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To be a leading real estate and construction
+                        company known for integrity, innovation,
+                        and superior customer satisfaction.
+                    </p>
+
+                </article>
+
+                <article class="eh-purpose-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                            <path d="m3 16 9 5 9-5"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To provide unparalleled real estate and
+                        construction services, building trust and
+                        delivering exceptional value to our clients.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. OUR SERVICES -->
+    <section class="eh-section eh-services">
+        <div class="eh-container">
+
+            <div class="eh-section-heading eh-reveal">
+
+                <span class="eh-eyebrow">WHAT WE DO</span>
+
+                <h2 class="eh-heading">
+                    Real Estate & Construction
+                    <span>Services.</span>
+                </h2>
+
+                <p class="eh-text">
+                    We work to help customers explore property
+                    opportunities and bring their home and
+                    construction aspirations closer to reality.
+                </p>
+
+            </div>
+
+            <div class="eh-services-grid">
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m3 10 9-7 9 7"/>
+                            <path d="M5 9v12h14V9"/>
+                            <path d="M9 21v-7h6v7"/>
+                        </svg>
+                    </div>
+
+                    <h3>Residential Properties</h3>
+
+                    <p>
+                        Explore residential property opportunities
+                        designed around comfort, lifestyle and
+                        everyday living.
+                    </p>
+
+                </article>
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="4" y="3" width="16" height="18" rx="1"/>
+                            <path d="M9 7h2M14 7h2M9 11h2M14 11h2M9 15h2M14 15h2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Real Estate Development</h3>
+
+                    <p>
+                        Property development with an emphasis on
+                        thoughtful planning and quality execution.
+                    </p>
+
+                </article>
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V8l7-5 7 5v13"/>
+                            <path d="M9 21v-7h6v7"/>
+                        </svg>
+                    </div>
+
+                    <h3>Construction Services</h3>
+
+                    <p>
+                        Construction solutions focused on quality,
+                        functionality and customer requirements.
+                    </p>
+
+                </article>
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18"/>
+                            <path d="M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 10h2M14 10h2M9 14h2M14 14h2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Luxury Villas</h3>
+
+                    <p>
+                        Carefully planned villa communities
+                        designed to offer a distinctive living experience.
+                    </p>
+
+                </article>
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 20h18"/>
+                            <path d="M5 20V9l7-5 7 5v11"/>
+                            <path d="M9 20v-6h6v6"/>
+                            <path d="M2 9h20"/>
+                        </svg>
+                    </div>
+
+                    <h3>Property Investment</h3>
+
+                    <p>
+                        Guidance and property opportunities to help
+                        customers explore real estate investments.
+                    </p>
+
+                </article>
+
+                <article class="eh-service-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Property Consultation</h3>
+
+                    <p>
+                        Support in understanding property options
+                        and identifying opportunities aligned
+                        with your requirements.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. OUR APPROACH -->
+    <section class="eh-section eh-feature">
+        <div class="eh-container">
+
+            <div class="eh-feature-grid">
+
+                <div class="eh-feature-image eh-reveal">
+                    <img
+                        src="{% static 'images/approach.jpg' %}"
+                        alt="Premium real estate and construction"
+                        loading="lazy">
+                </div>
+
+                <div class="eh-reveal">
+
+                    <span class="eh-eyebrow">OUR APPROACH</span>
+
+                    <h2 class="eh-heading">
+                        Thoughtful Ideas.
+                        <span>Quality Living.</span>
+                    </h2>
+
+                    <p class="eh-text">
+                        Every property journey begins with an idea.
+                        We focus on bringing together creative thinking,
+                        suitable materials and considered planning
+                        to support better living experiences.
+                    </p>
+
+                    <div class="eh-feature-list">
+
+                        <div class="eh-feature-item">
+                            <span>✓</span>
+                            01. Creative Ideas
+                        </div>
+
+                        <div class="eh-feature-item">
+                            <span>✓</span>
+                            02. Premium Materials
+                        </div>
+
+                        <div class="eh-feature-item">
+                            <span>✓</span>
+                            Thoughtful Planning
+                        </div>
+
+                        <div class="eh-feature-item">
+                            <span>✓</span>
+                            Customer-Focused Execution
+                        </div>
+
+                    </div>
+
+                    <a href="/contact/" class="eh-btn">
+                        Read More <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8. FEATURED PROPERTIES -->
+    <section class="eh-section eh-projects" id="eh-projects">
+        <div class="eh-container">
+
+            <div class="eh-section-heading eh-reveal">
+
+                <span class="eh-eyebrow">PROPERTY LISTINGS</span>
+
+                <h2 class="eh-heading">
+                    Discover Our
+                    <span>Featured Projects.</span>
+                </h2>
+
+                <p class="eh-text">
+                    Explore the featured villa opportunities
+                    associated with Eternal Homes Infra & Realty.
+                </p>
+
+            </div>
+
+            <div class="eh-project-grid">
+
+                <article class="eh-project-card eh-reveal">
+
+                    <div class="eh-project-image">
+                        <img
+                            src="{% static 'images/west-villa-1.jpg' %}"
+                            alt="West facing luxury villa"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eh-project-content">
+
+                        <span class="eh-project-tag">
+                            FEATURED PROPERTY
+                        </span>
+
+                        <h3>West Facing Villa</h3>
+
+                        <p>
+                            Nestled on 2 acres of land, “Sentience”
+                            is an exclusive project featuring 24 custom
+                            luxury homes meticulously designed to break
+                            away from conventional villa concepts.
+                        </p>
+
+                        <a href="/projects/" class="eh-project-link">
+                            Read More ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+                <article class="eh-project-card eh-reveal">
+
+                    <div class="eh-project-image">
+                        <img
+                            src="{% static 'images/east-villa-1.jpg' %}"
+                            alt="East facing luxury villa"
+                            loading="lazy">
+                    </div>
+
+                    <div class="eh-project-content">
+
+                        <span class="eh-project-tag">
+                            FEATURED PROPERTY
+                        </span>
+
+                        <h3>East Facing Villa</h3>
+
+                        <p>
+                            Nestled on 2 acres of land, “Sentience”
+                            is an exclusive project featuring 24 custom
+                            luxury homes meticulously designed to break
+                            away from conventional villa concepts.
+                        </p>
+
+                        <a href="/projects/" class="eh-project-link">
+                            Read More ↗
+                        </a>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+            <div style="text-align:center;margin-top:35px;">
+                <a href="/projects/" class="eh-btn">
+                    Explore All Projects <span>↗</span>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 9. OUR VALUES -->
+    <section class="eh-section eh-values">
+        <div class="eh-container">
+
+            <div class="eh-section-heading eh-reveal">
+
+                <span class="eh-eyebrow">WHAT WE STAND FOR</span>
+
+                <h2 class="eh-heading">
+                    Building Relationships
+                    <span>Through Our Values.</span>
+                </h2>
+
+            </div>
+
+            <div class="eh-values-grid">
+
+                <article class="eh-value-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="m12 3 9 5-9 5-9-5 9-5Z"/>
+                            <path d="m3 12 9 5 9-5"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Quality</h3>
+                        <p>
+                            We value quality in the planning and
+                            execution of our real estate and
+                            construction work.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="eh-value-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Integrity</h3>
+                        <p>
+                            We believe in building trust through
+                            responsible conduct and transparent
+                            relationships.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="eh-value-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3v18M3 12h18"/>
+                            <circle cx="12" cy="12" r="9"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Innovation</h3>
+                        <p>
+                            We welcome creative ideas and thoughtful
+                            approaches to property development.
+                        </p>
+                    </div>
+
+                </article>
+
+                <article class="eh-value-card eh-reveal">
+
+                    <div class="eh-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="m16 11 2 2 4-4"/>
+                        </svg>
+                    </div>
+
+                    <div>
+                        <h3>Customer Satisfaction</h3>
+                        <p>
+                            We aim to understand customer needs
+                            and provide experiences built around
+                            their expectations.
+                        </p>
+                    </div>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    {% show_clients "eternal_infra" %}
+
+{% show_testimonials "eternal_infra" %}
+
+    
+    <!-- 12. CONTACT INFORMATION -->
+    <section class="eh-section eh-contact" id="eh-contact">
+        <div class="eh-container">
+
+            <div class="eh-contact-grid">
+
+                <div class="eh-reveal">
+
+                    <span class="eh-eyebrow">CONTACT US</span>
+
+                    <h2 class="eh-heading">
+                        Have Questions?
+                        <span>Get in Touch!</span>
+                    </h2>
+
+                    <p class="eh-text">
+                        Whether you are exploring a new home,
+                        a villa project or a real estate investment,
+                        our team is ready to hear from you.
+                    </p>
+
+                    <a href="tel:+919075423456" class="eh-btn">
+                        Call Our Team <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="eh-contact-list">
+
+                    <!-- HYDERABAD -->
+                    <article class="eh-contact-card eh-reveal">
+
+                        <div class="eh-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Hyderabad Office</h3>
+                            <p>
+                                3rd Floor, Plot No 15 HIG, Above Yard Bakery,
+                                Kukatpally Housing Board Colony 5th Phase,
+                                Kukatpally, Hyderabad, Telangana - 500072.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <!-- HANAMKONDA -->
+                    <article class="eh-contact-card eh-reveal">
+
+                        <div class="eh-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Hanamkonda Office</h3>
+                            <p>
+                                H.No. 23-6-76/9, 1st Floor, Avyan Plaza,
+                                Sri Rama Hills, Road 6, Hunter Rd,
+                                Hanamkonda, Telangana - 506001.
+                            </p>
+                        </div>
+
+                    </article>
+
+                    <!-- PHONE -->
+                    <article class="eh-contact-card eh-reveal">
+
+                        <div class="eh-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                                19.8 19.8 0 0 1-8.6-3.1
+                                19.4 19.4 0 0 1-6-6
+                                19.8 19.8 0 0 1-3.1-8.6
+                                A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Phone Numbers</h3>
+                            <a href="tel:+919769156789">+91 9769156789</a>
+                            <a href="tel:+919075423456">+91 9075423456</a>
+                            <a href="tel:+914029314545">040 29314545</a>
+                            <a href="tel:+919160724545">+91 9160724545</a>
+                        </div>
+
+                    </article>
+
+                    <!-- EMAIL -->
+                    <article class="eh-contact-card eh-reveal">
+
+                        <div class="eh-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-10 6L2 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3>Email Address</h3>
+                            <a href="mailto:eternalhomesinfrarealty@gmail.com">
+                                eternalhomesinfrarealty@gmail.com
+                            </a>
+                        </div>
+
+                    </article>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".eh-page");
+
+    if (!page) return;
+
+    const elements = page.querySelectorAll(".eh-reveal");
+    const counters = page.querySelectorAll(".eh-counter");
+    const statsSection = page.querySelector(".eh-stats");
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+
+    /* FINAL COUNTER VALUES */
+
+    function showFinalCounterValues() {
+
+        counters.forEach(function (counter) {
+
+            counter.textContent =
+                Number(counter.dataset.target || 0).toLocaleString() +
+                (counter.dataset.suffix || "");
+
+        });
+
+    }
+
+
+    /* ANIMATED COUNTERS */
+
+    function animateCounters() {
+
+        if (animateCounters.started) return;
+
+        animateCounters.started = true;
+
+        counters.forEach(function (counter) {
+
+            const target = Number(counter.dataset.target || 0);
+            const suffix = counter.dataset.suffix || "";
+
+            const duration = 1800;
+            const startTime = performance.now();
+
+            function update(now) {
+
+                const progress = Math.min(
+                    (now - startTime) / duration,
+                    1
+                );
+
+                const eased = 1 - Math.pow(1 - progress, 4);
+
+                const value = Math.floor(target * eased);
+
+                counter.textContent =
+                    value.toLocaleString() + suffix;
+
+                if (progress < 1) {
+
+                    requestAnimationFrame(update);
+
+                } else {
+
+                    counter.textContent =
+                        target.toLocaleString() + suffix;
+
+                }
+
+            }
+
+            requestAnimationFrame(update);
+
+        });
+
+    }
+
+
+    /* REDUCED MOTION */
+
+    if (reduceMotion) {
+
+        elements.forEach(function (element) {
+            element.classList.add("eh-visible");
+        });
+
+        showFinalCounterValues();
+
+        return;
+
+    }
+
+
+    /* REVEAL ANIMATIONS */
+
+    page.classList.add("motion-ready");
+
+    elements.forEach(function (element, index) {
+
+        element.style.setProperty(
+            "--delay",
+            (index % 4) * 80 + "ms"
+        );
+
+    });
+
+
+    /* INTERSECTION OBSERVER */
+
+    if ("IntersectionObserver" in window) {
+
+        const revealObserver = new IntersectionObserver(
+            function (entries, observer) {
+
+                entries.forEach(function (entry) {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("eh-visible");
+
+                        observer.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12,
+                rootMargin: "0px 0px -35px 0px"
+            }
+        );
+
+        elements.forEach(function (element) {
+
+            revealObserver.observe(element);
+
+        });
+
+
+        /* COUNTER OBSERVER */
+
+        if (statsSection) {
+
+            const statsObserver = new IntersectionObserver(
+                function (entries, observer) {
+
+                    entries.forEach(function (entry) {
+
+                        if (entry.isIntersecting) {
+
+                            animateCounters();
+
+                            observer.unobserve(entry.target);
+
+                        }
+
+                    });
+
+                },
+                {
+                    threshold: 0.25
+                }
+            );
+
+            statsObserver.observe(statsSection);
+
+        }
+
+    } else {
+
+        elements.forEach(function (element) {
+
+            element.classList.add("eh-visible");
+
+        });
+
+        animateCounters();
+
+    }
+
+});
+</script>
+{% endblock %}

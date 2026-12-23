@@ -1,0 +1,329 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Eternal Group | Account{% endblock %}</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f4f5f7;
+            color: #102033;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        .auth-left {
+            background: #071b2e;
+            color: white;
+            padding: 65px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .auth-logo {
+            width: 190px;
+            padding: 15px;
+            background: white;
+            border-radius: 10px;
+            margin-bottom: 45px;
+        }
+
+        .auth-logo img {
+            width: 100%;
+            height: 75px;
+            object-fit: contain;
+        }
+
+        .auth-left h1 {
+            font-size: clamp(32px, 4vw, 52px);
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .auth-left p {
+            color: #b9c6d3;
+            font-size: 15px;
+            line-height: 1.8;
+            max-width: 470px;
+        }
+
+        .auth-points {
+            margin-top: 35px;
+            display: grid;
+            gap: 18px;
+        }
+
+        .auth-points div {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            color: #e2eaf2;
+            font-size: 14px;
+        }
+
+        .auth-points i {
+            color: #e3b94e;
+        }
+
+        .auth-copyright {
+            margin-top: 65px;
+            color: #899cac;
+            font-size: 12px;
+        }
+
+        .auth-right {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 35px 22px;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 490px;
+            background: white;
+            border-radius: 16px;
+            padding: 40px;
+            box-shadow: 0 12px 40px rgba(10, 30, 50, .07);
+        }
+
+        .auth-card h2 {
+            font-size: 26px;
+            margin-bottom: 10px;
+            color: #071b2e;
+        }
+
+        .auth-subtitle {
+            color: #778392;
+            font-size: 13px;
+            line-height: 1.7;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 700;
+            color: #26384b;
+        }
+
+        .form-group input {
+            width: 100%;
+            height: 48px;
+            padding: 0 13px;
+            border: 1px solid #dce1e7;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: white;
+        }
+
+        .form-group input:focus {
+            border-color: #c82e28;
+            box-shadow: 0 0 0 3px rgba(200, 46, 40, .08);
+        }
+
+        .form-group img {
+            display: block;
+            margin: 10px 0;
+            max-width: 100%;
+        }
+
+        .captcha {
+            margin-top: 8px;
+        }
+
+        .auth-btn {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            border-radius: 8px;
+            background: #c82e28;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: .2s;
+        }
+
+        .auth-btn:hover {
+            background: #a9211d;
+        }
+
+        .auth-links {
+            margin-top: 22px;
+            text-align: center;
+            color: #758293;
+            font-size: 13px;
+            line-height: 2;
+        }
+
+        .auth-links a {
+            color: #c82e28;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .auth-alert {
+            padding: 13px 15px;
+            border-radius: 8px;
+            background: #fff0ef;
+            color: #b32620;
+            border: 1px solid #f1c5c2;
+            font-size: 13px;
+            margin-bottom: 16px;
+            line-height: 1.6;
+        }
+
+        .auth-alert.success {
+            background: #e8f8ef;
+            color: #187644;
+            border-color: #b9e8cc;
+        }
+
+        .auth-alert.warning {
+            background: #fff8e5;
+            color: #946200;
+            border-color: #f1dfaa;
+        }
+
+        .auth-alert.info {
+            background: #eaf4ff;
+            color: #1761a0;
+            border-color: #c5def7;
+        }
+
+        .field-errors {
+            color: #c62828;
+            font-size: 12px;
+            margin-top: 6px;
+        }
+
+        .helptext {
+            display: block;
+            color: #7a8490;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.6;
+        }
+
+        @media(max-width: 850px) {
+            body {
+                grid-template-columns: 1fr;
+            }
+
+            .auth-left {
+                padding: 35px 25px;
+            }
+
+            .auth-logo {
+                margin-bottom: 25px;
+            }
+
+            .auth-points {
+                display: none;
+            }
+
+            .auth-copyright {
+                margin-top: 25px;
+            }
+
+            .auth-card {
+                padding: 28px 22px;
+            }
+        }
+    </style>
+
+    {% block extra_head %}{% endblock %}
+</head>
+
+<body>
+
+    <section class="auth-left">
+
+        <div class="auth-logo">
+            <img src="{% static 'images/EternalLogo.png' %}"
+                 alt="Eternal Group">
+        </div>
+
+        <h1>One Group.<br>Many Directions.</h1>
+
+        <p>
+            Welcome to the Eternal Group employee portal.
+            Manage projects, services, industries and business
+            operations through one centralized workspace.
+        </p>
+
+        <div class="auth-points">
+            <div>
+                <i class="fas fa-shield-halved"></i>
+                Secure employee access
+            </div>
+
+            <div>
+                <i class="fas fa-users"></i>
+                Centralized employee management
+            </div>
+
+            <div>
+                <i class="fas fa-chart-line"></i>
+                Organized business operations
+            </div>
+        </div>
+
+        <div class="auth-copyright">
+            © {% now "Y" %} Eternal Group. All rights reserved.
+        </div>
+
+    </section>
+
+    <section class="auth-right">
+
+        <div class="auth-card">
+
+            {% if messages %}
+                {% for message in messages %}
+
+                    <div class="auth-alert
+                        {% if message.tags == 'success' %}success
+                        {% elif message.tags == 'warning' %}warning
+                        {% elif message.tags == 'info' %}info
+                        {% endif %}">
+
+                        {{ message }}
+
+                    </div>
+
+                {% endfor %}
+            {% endif %}
+
+            {% block content %}{% endblock %}
+
+        </div>
+
+    </section>
+
+    {% block extra_scripts %}{% endblock %}
+
+</body>
+</html>

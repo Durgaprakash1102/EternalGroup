@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Projects | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Explore projects and achievements from Eternal Group and its companies.
+{% endblock %}
+
+{% block content %}
+
+<style>
+.projects-page {
+    background: #f5f7fa;
+    padding: 75px 5%;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.projects-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.projects-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.projects-heading span {
+    color: #a9211d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.projects-heading h1 {
+    color: #0b1f35;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.projects-heading p {
+    color: #6b7c93;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.project-filters {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 35px 0;
+}
+
+.project-filter {
+    padding: 11px 20px;
+    border: 1px solid #dce2e9;
+    border-radius: 30px;
+    color: #0b1f35;
+    background: white;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.project-filter:hover,
+.project-filter.active {
+    color: white;
+    background: #a9211d;
+    border-color: #a9211d;
+}
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.project-card {
+    background: white;
+    border: 1px solid #e7ebf0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(11,31,53,.10);
+}
+
+.project-image {
+    height: 245px;
+    background: #e9edf2;
+    overflow: hidden;
+}
+
+.project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.project-card:hover .project-image img {
+    transform: scale(1.05);
+}
+
+.project-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #a9211d;
+    font-size: 42px;
+    font-weight: 900;
+}
+
+.project-content {
+    padding: 24px;
+}
+
+.project-company {
+    color: #a9211d;
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.project-content h2 {
+    color: #0b1f35;
+    font-size: 21px;
+    margin: 10px 0;
+    font-weight: 800;
+}
+
+.project-content p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.project-read-more {
+    color: #a9211d;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.project-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 55px 20px;
+    background: white;
+    border-radius: 14px;
+    color: #718096;
+}
+
+@media(max-width: 950px) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .projects-page {
+        padding: 50px 16px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-image {
+        height: 220px;
+    }
+}
+</style>
+
+<section class="projects-page">
+    <div class="projects-container">
+
+        <div class="projects-heading">
+            <span>Our Portfolio</span>
+            <h1>Projects That Reflect Our Expertise</h1>
+            <p>
+                Explore the projects, solutions and achievements
+                delivered across the companies of Eternal Group.
+            </p>
+        </div>
+
+        <div class="project-filters">
+
+            <a href="{% url 'main:project_index' %}"
+               class="project-filter {% if not selected_company %}active{% endif %}">
+                All Projects
+            </a>
+
+            {% for company in companies %}
+                <a href="?company={{ company.slug }}"
+                   class="project-filter {% if selected_company == company.slug %}active{% endif %}">
+                    {{ company.name }}
+                </a>
+            {% endfor %}
+
+        </div>
+
+        <div class="projects-grid">
+
+            {% for project in projects %}
+
+                <article class="project-card">
+
+                    <a href="{% url 'main:project_detail' project.company.slug project.slug %}"
+                       style="text-decoration:none;">
+
+                        <div class="project-image">
+
+                            {% if project.featured_image %}
+                                <img src="{{ project.featured_image.url }}"
+                                     alt="{{ project.title }}">
+                            {% else %}
+                                <div class="project-placeholder">
+                                    {{ project.title|slice:":1"|upper }}
+                                </div>
+                            {% endif %}
+
+                        </div>
+
+                        <div class="project-content">
+
+                            <span class="project-company">
+                                {{ project.company.name }}
+                            </span>
+
+                            <h2>{{ project.title }}</h2>
+
+                            <p>
+                                {{ project.short_description|truncatewords:24 }}
+                            </p>
+
+                            <span class="project-read-more">
+                                Explore Project →
+                            </span>
+
+                        </div>
+
+                    </a>
+
+                </article>
+
+            {% empty %}
+
+                <div class="project-empty">
+                    <h3>No projects available</h3>
+                    <p>Projects will appear here once they are published.</p>
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    </div>
+</section>
+
+{% endblock %}

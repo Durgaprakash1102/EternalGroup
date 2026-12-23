@@ -1,0 +1,177 @@
+
+{% extends "base.html" %}
+
+{% block title %}Verify Email | Eternal Group{% endblock %}
+
+{% block content %}
+<style>
+.otp-page {
+    min-height: 65vh;
+    padding: 65px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f7f8fa;
+}
+
+.otp-card {
+    width: 100%;
+    max-width: 460px;
+    padding: 35px;
+    text-align: center;
+    background: #fff;
+    border: 1px solid #e9edf2;
+    border-radius: 15px;
+    box-shadow: 0 10px 35px rgba(7,27,44,.06);
+}
+
+.otp-icon {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: #fff0ef;
+    color: #c82e28;
+    font-size: 25px;
+}
+
+.otp-card h1 {
+    color: #071b2c;
+    font-size: 25px;
+    margin: 0 0 10px;
+}
+
+.otp-card p {
+    color: #788698;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.otp-card strong {
+    color: #c82e28;
+}
+
+.otp-card label {
+    display: block;
+    margin: 25px 0 9px;
+    text-align: left;
+    color: #34465a;
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.otp-card input {
+    width: 100%;
+    padding: 15px;
+    box-sizing: border-box;
+    border: 1px solid #dce3eb;
+    border-radius: 8px;
+    text-align: center;
+    letter-spacing: 9px;
+    font-size: 23px;
+    font-weight: 800;
+    outline: none;
+}
+
+.otp-card input:focus {
+    border-color: #c82e28;
+}
+
+.otp-errors {
+    margin-top: 8px;
+    color: #c82e28;
+    text-align: left;
+    font-size: 12px;
+}
+
+.otp-submit {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background: #c82e28;
+    color: white;
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.otp-resend {
+    margin-top: 20px;
+}
+
+.otp-resend button {
+    border: none;
+    background: transparent;
+    color: #c82e28;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.otp-messages {
+    margin-bottom: 15px;
+    color: #c82e28;
+    font-size: 13px;
+}
+
+@media(max-width: 500px) {
+    .otp-card {
+        padding: 25px 20px;
+    }
+}
+</style>
+
+<section class="otp-page">
+    <div class="otp-card">
+
+        <div class="otp-icon">
+            <i class="fas fa-envelope-open-text"></i>
+        </div>
+
+        <h1>Verify Your Email</h1>
+
+        <p>
+            We've sent a six-digit verification code to
+            <strong>{{ email }}</strong>.
+            Enter the code below to complete your enquiry.
+        </p>
+
+        {% if messages %}
+            <div class="otp-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        <form method="post">
+            {% csrf_token %}
+
+            <label for="{{ form.otp.id_for_label }}">Enter Verification Code</label>
+            {{ form.otp }}
+
+            {% if form.otp.errors %}
+                <div class="otp-errors">{{ form.otp.errors }}</div>
+            {% endif %}
+
+            <button type="submit" class="otp-submit">
+                Verify & Submit Enquiry
+            </button>
+        </form>
+
+        <form method="post" action="{% url 'main:contact_resend_otp' %}" class="otp-resend">
+            {% csrf_token %}
+            <button type="submit">Resend OTP</button>
+        </form>
+
+        <p style="margin-top:18px;font-size:11px;">
+            Your OTP is valid for 5 minutes.
+        </p>
+
+    </div>
+</section>
+{% endblock %}

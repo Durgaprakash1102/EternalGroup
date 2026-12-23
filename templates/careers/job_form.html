@@ -1,0 +1,440 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}{{ page_title }} | Eternal Group Admin{% endblock %}
+
+{% block content %}
+
+<style>
+:root {
+    --jf-red: #C82E28;
+    --jf-red-dark: #A9211D;
+    --jf-navy: #06192D;
+    --jf-muted: #68717C;
+    --jf-border: #E5E8ED;
+    --jf-bg: #F8F7F4;
+}
+
+.job-form-wrap {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+.job-form-wrap * {
+    box-sizing: border-box;
+}
+
+/* =================================
+   PAGE HEADER
+================================= */
+
+.jf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.jf-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.jf-title-icon {
+    width: 49px;
+    height: 49px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    border-radius: 12px;
+    background: #FCEDEA;
+    color: var(--jf-red);
+}
+
+.jf-title-icon i {
+    font-size: 21px;
+}
+
+.jf-title-group h1 {
+    margin: 0 0 5px;
+    color: var(--jf-navy);
+    font-size: 25px;
+    font-weight: 800;
+}
+
+.jf-title-group p {
+    margin: 0;
+    color: var(--jf-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.jf-back-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 11px 16px;
+    border: 1px solid var(--jf-border);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--jf-navy);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.jf-back-btn:hover {
+    border-color: var(--jf-red);
+    color: var(--jf-red);
+}
+
+/* =================================
+   FORM PANEL
+================================= */
+
+.job-form {
+    width: 100%;
+    background: #fff;
+    border: 1px solid var(--jf-border);
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(6,25,45,.035);
+    overflow: hidden;
+}
+
+.jf-form-intro {
+    padding: 22px 25px;
+    border-bottom: 1px solid var(--jf-border);
+}
+
+.jf-form-intro h2 {
+    margin: 0 0 6px;
+    color: var(--jf-navy);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.jf-form-intro p {
+    margin: 0;
+    color: var(--jf-muted);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.jf-form-body {
+    padding: 25px;
+}
+
+/* =================================
+   FORM FIELDS
+================================= */
+
+.job-form p {
+    margin: 0 0 19px;
+}
+
+.job-form label {
+    display: block;
+    margin-bottom: 8px;
+    color: #293A4D;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.job-form input:not([type="checkbox"]):not([type="radio"]),
+.job-form select,
+.job-form textarea {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid #DCE1E9;
+    border-radius: 7px;
+    background: #fff;
+    color: var(--jf-navy);
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: border-color .2s, box-shadow .2s;
+}
+
+.job-form textarea {
+    min-height: 120px;
+    resize: vertical;
+    line-height: 1.7;
+}
+
+.job-form input:focus,
+.job-form select:focus,
+.job-form textarea:focus {
+    border-color: var(--jf-red);
+    box-shadow: 0 0 0 3px rgba(200,46,40,.08);
+}
+
+.job-form input[type="checkbox"],
+.job-form input[type="radio"] {
+    accent-color: var(--jf-red);
+    margin-right: 7px;
+}
+
+.job-form input[type="file"] {
+    padding: 9px;
+}
+
+.job-form .helptext {
+    display: block;
+    margin-top: 7px;
+    color: var(--jf-muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.job-form .errorlist {
+    list-style: none;
+    margin: 7px 0 0;
+    padding: 0;
+    color: #C62828;
+    font-size: 12px;
+}
+
+.job-form .errorlist li {
+    margin-bottom: 4px;
+}
+
+.job-form .nonfield {
+    padding: 12px 14px;
+    margin-bottom: 18px;
+    border-radius: 7px;
+    background: #FFF0EF;
+    color: #C62828;
+    font-size: 12px;
+}
+
+/* CHECKBOX AND RADIO */
+
+.job-form ul {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 0;
+}
+
+.job-form li {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: #465363;
+}
+
+.job-form li label {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-weight: 500;
+    margin: 0;
+}
+
+/* =================================
+   FORM FOOTER
+================================= */
+
+.jf-form-footer {
+    padding: 19px 25px;
+    background: #FAFBFC;
+    border-top: 1px solid var(--jf-border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.jf-footer-note {
+    color: var(--jf-muted);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.jf-footer-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.jf-cancel-btn,
+.jf-submit-btn {
+    min-height: 43px;
+    padding: 11px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 750;
+    cursor: pointer;
+    text-decoration: none;
+    transition: .2s;
+}
+
+.jf-cancel-btn {
+    background: #fff;
+    border: 1px solid var(--jf-border);
+    color: #465363;
+}
+
+.jf-cancel-btn:hover {
+    background: #F1F3F5;
+    color: var(--jf-navy);
+}
+
+.jf-submit-btn {
+    background: var(--jf-red);
+    border: 1px solid var(--jf-red);
+    color: #fff;
+}
+
+.jf-submit-btn:hover {
+    background: var(--jf-red-dark);
+    border-color: var(--jf-red-dark);
+    transform: translateY(-1px);
+}
+
+/* =================================
+   RESPONSIVE
+================================= */
+
+@media(max-width: 650px) {
+
+    .jf-header {
+        align-items: flex-start;
+    }
+
+    .jf-title-group h1 {
+        font-size: 21px;
+    }
+
+    .jf-title-icon {
+        width: 43px;
+        height: 43px;
+    }
+
+    .jf-back-btn {
+        width: 100%;
+    }
+
+    .jf-form-intro {
+        padding: 18px;
+    }
+
+    .jf-form-body {
+        padding: 18px;
+    }
+
+    .jf-form-footer {
+        padding: 17px;
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .jf-footer-actions {
+        width: 100%;
+    }
+
+    .jf-cancel-btn,
+    .jf-submit-btn {
+        flex: 1;
+    }
+
+    .jf-footer-note {
+        text-align: center;
+    }
+}
+</style>
+
+
+<div class="job-form-wrap">
+
+    <!-- PAGE HEADER -->
+    <div class="jf-header">
+
+        <div class="jf-title-group">
+
+            <div class="jf-title-icon">
+                <i class="fas fa-briefcase"></i>
+            </div>
+
+            <div>
+                <h1>{{ page_title }}</h1>
+                <p>Create and manage recruitment opportunities across Eternal Group.</p>
+            </div>
+
+        </div>
+
+        <a href="{% url 'main:job_manager' %}" class="jf-back-btn">
+            <i class="fas fa-arrow-left"></i>
+            Back to Job Postings
+        </a>
+
+    </div>
+
+
+    <!-- FORM -->
+    <form method="post" class="job-form">
+
+        {% csrf_token %}
+
+        <div class="jf-form-intro">
+            <h2>Job Information</h2>
+            <p>Enter the job details below. Fields marked as required must be completed.</p>
+        </div>
+
+
+        <div class="jf-form-body">
+
+            {% if form.non_field_errors %}
+                <div class="nonfield">
+                    {{ form.non_field_errors }}
+                </div>
+            {% endif %}
+
+            {{ form.as_p }}
+
+        </div>
+
+
+        <!-- FOOTER -->
+        <div class="jf-form-footer">
+
+            <div class="jf-footer-note">
+                <i class="fas fa-shield-alt"></i>
+                Please review all job information before saving.
+            </div>
+
+            <div class="jf-footer-actions">
+
+                <a href="{% url 'main:job_manager' %}"
+                   class="jf-cancel-btn">
+                    Cancel
+                </a>
+
+                <button type="submit" class="jf-submit-btn">
+                    <i class="fas fa-save"></i>
+                    Save Job Posting
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,930 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block content %}
+
+<style>
+:root {
+    --pe-primary: #0b1f35;
+    --pe-accent: #a9211d;
+    --pe-bg: #f7f8fa;
+    --pe-border: #e9edf2;
+    --pe-muted: #788596;
+    --pe-text: #263548;
+    --pe-green: #238354;
+}
+
+.pe-page {
+    padding: 26px;
+    background: var(--pe-bg);
+    min-height: 100vh;
+    color: var(--pe-text);
+    font-family: "DM Sans", "Open Sans", Arial, sans-serif;
+}
+
+/* HEADER */
+
+.pe-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.pe-header h1 {
+    margin: 0;
+    font-size: 25px;
+    font-weight: 750;
+    color: var(--pe-primary);
+}
+
+.pe-header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+    color: var(--pe-muted);
+}
+
+/* STATISTICS */
+
+.pe-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.pe-stat {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 18px 20px;
+    background: #fff;
+    border: 1px solid var(--pe-border);
+    border-radius: 10px;
+}
+
+.pe-stat-icon {
+    width: 42px;
+    height: 42px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9px;
+    background: #f5f6f8;
+    color: var(--pe-primary);
+    font-size: 19px;
+}
+
+.pe-stat:nth-child(2) .pe-stat-icon {
+    background: #fff4e8;
+    color: #b66b1b;
+}
+
+.pe-stat:nth-child(3) .pe-stat-icon {
+    background: #eaf6ef;
+    color: var(--pe-green);
+}
+
+.pe-stat-label {
+    font-size: 12px;
+    color: var(--pe-muted);
+    margin-bottom: 5px;
+}
+
+.pe-stat strong {
+    font-size: 24px;
+    color: var(--pe-primary);
+    font-weight: 750;
+}
+
+/* MAIN PANEL */
+
+.pe-panel {
+    background: #fff;
+    border: 1px solid var(--pe-border);
+    border-radius: 11px;
+    overflow: hidden;
+}
+
+.pe-panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 20px 22px;
+    border-bottom: 1px solid var(--pe-border);
+}
+
+.pe-panel-header h2 {
+    margin: 0;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--pe-primary);
+}
+
+.pe-panel-header p {
+    margin: 5px 0 0;
+    font-size: 12px;
+    color: var(--pe-muted);
+}
+
+.pe-count {
+    padding: 6px 11px;
+    border-radius: 6px;
+    background: #f3f5f8;
+    color: var(--pe-primary);
+    font-size: 12px;
+    font-weight: 650;
+}
+
+/* FILTER SECTION */
+
+.pe-filter-area {
+    padding: 17px 22px;
+    border-bottom: 1px solid var(--pe-border);
+}
+
+.pe-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) 190px auto auto;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.pe-filters input,
+.pe-filters select {
+    width: 100%;
+    height: 40px;
+    box-sizing: border-box;
+    padding: 0 12px;
+    border: 1px solid #e2e7ed;
+    border-radius: 7px;
+    outline: none;
+    background: #fff;
+    color: var(--pe-text);
+    font-size: 12px;
+    font-family: inherit;
+}
+
+.pe-filters input:focus,
+.pe-filters select:focus {
+    border-color: #9baaba;
+    box-shadow: 0 0 0 2px rgba(11,31,53,.05);
+}
+
+.pe-filter-btn {
+    height: 40px;
+    padding: 0 18px;
+    border: 0;
+    border-radius: 7px;
+    background: var(--pe-primary);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 650;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.pe-filter-btn:hover {
+    background: #193b5c;
+}
+
+.pe-clear-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 40px;
+    padding: 0 13px;
+    border: 1px solid var(--pe-border);
+    border-radius: 7px;
+    color: var(--pe-muted);
+    text-decoration: none;
+    font-size: 12px;
+}
+
+/* READ / UNREAD TABS */
+
+.pe-status-filters {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.pe-status-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border: 1px solid #e5e9ef;
+    border-radius: 7px;
+    background: #fff;
+    color: #64748b;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 650;
+    transition: .2s;
+}
+
+.pe-status-filter:hover {
+    background: #f7f9fb;
+    color: var(--pe-primary);
+}
+
+.pe-status-filter.active {
+    background: #fff5e9;
+    border-color: #f1dfc5;
+    color: #a66a1c;
+}
+
+.pe-status-filter.active span {
+    background: #f4e4ce;
+    color: #92580e;
+    padding: 2px 7px;
+    border-radius: 10px;
+}
+
+.pe-status-filter.active-read {
+    background: #edf7f0;
+    border-color: #d5eadc;
+    color: var(--pe-green);
+}
+
+.pe-status-filter.active-all {
+    background: #edf3f8;
+    border-color: #dce5ee;
+    color: var(--pe-primary);
+}
+
+/* TABLE */
+
+.pe-table-wrap {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.pe-table {
+    width: 100%;
+    min-width: 900px;
+    border-collapse: collapse;
+}
+
+.pe-table th {
+    padding: 13px 17px;
+    background: #fafbfc;
+    color: #7c8998;
+    text-align: left;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: .45px;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--pe-border);
+}
+
+.pe-table td {
+    padding: 14px 17px;
+    border-bottom: 1px solid #f0f2f5;
+    font-size: 12px;
+    vertical-align: middle;
+}
+
+.pe-table tbody tr:hover {
+    background: #fcfcfd;
+}
+
+.pe-customer {
+    color: var(--pe-primary);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.pe-subtext {
+    display: block;
+    margin-top: 4px;
+    color: var(--pe-muted);
+    font-size: 11px;
+}
+
+.pe-project {
+    color: var(--pe-text);
+    font-weight: 650;
+}
+
+.pe-company {
+    display: block;
+    margin-top: 4px;
+    color: var(--pe-muted);
+    font-size: 11px;
+}
+
+.pe-table a {
+    color: #365c82;
+    text-decoration: none;
+}
+
+.pe-table a:hover {
+    text-decoration: underline;
+}
+
+/* STATUS BADGES */
+
+.pe-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border-radius: 5px;
+    background: #fff6e9;
+    color: #a66a1c;
+    font-size: 10px;
+    font-weight: 700;
+}
+
+.pe-status.read {
+    background: #edf7f0;
+    color: var(--pe-green);
+}
+
+.pe-status::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ACTIONS */
+
+.pe-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.pe-actions form {
+    margin: 0;
+}
+
+.pe-action-btn {
+    width: 31px;
+    height: 31px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: .2s;
+}
+
+.pe-view {
+    background: #f0f3f7;
+    color: #38516c;
+}
+
+.pe-view:hover {
+    background: #e2e9f1;
+}
+
+.pe-read {
+    background: #edf7f0;
+    color: var(--pe-green);
+}
+
+.pe-read:hover {
+    background: #dcefe3;
+}
+
+.pe-delete {
+    background: #fff1f0;
+    color: #b42318;
+}
+
+.pe-delete:hover {
+    background: #ffe2df;
+}
+
+/* DETAILS */
+
+.pe-details-row {
+    display: none;
+    background: #fafbfd;
+}
+
+.pe-details-row.open {
+    display: table-row;
+}
+
+.pe-details-content {
+    padding: 18px 22px;
+}
+
+.pe-details-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.pe-detail-item label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--pe-muted);
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.pe-detail-item p {
+    margin: 0;
+    color: var(--pe-text);
+    font-size: 12px;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.pe-message-box {
+    grid-column: 1 / -1;
+    padding: 15px;
+    border: 1px solid var(--pe-border);
+    border-radius: 8px;
+    background: #fff;
+}
+
+/* EMPTY STATE */
+
+.pe-empty {
+    padding: 45px 20px !important;
+    text-align: center !important;
+    color: var(--pe-muted);
+}
+
+.pe-empty-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+    color: #aab4c0;
+}
+
+.pe-empty strong {
+    display: block;
+    color: var(--pe-primary);
+    font-size: 14px;
+}
+
+.pe-empty p {
+    margin: 6px 0 0;
+    font-size: 12px;
+}
+
+/* ALERT */
+
+.pe-alert {
+    margin-bottom: 15px;
+    padding: 12px 15px;
+    border: 1px solid #dcefe3;
+    border-radius: 7px;
+    background: #f0f8f2;
+    color: #237345;
+    font-size: 12px;
+}
+
+/* FOOTER */
+
+.pe-footer {
+    padding: 14px 22px;
+    color: var(--pe-muted);
+    font-size: 11px;
+    border-top: 1px solid var(--pe-border);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+    .pe-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .pe-page {
+        padding: 17px 12px 30px;
+    }
+
+    .pe-header h1 {
+        font-size: 21px;
+    }
+
+    .pe-stats {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .pe-stat {
+        padding: 14px 16px;
+    }
+
+    .pe-panel-header {
+        padding: 16px;
+    }
+
+    .pe-filter-area {
+        padding: 15px;
+    }
+
+    .pe-filters {
+        grid-template-columns: 1fr;
+    }
+
+    .pe-filter-btn,
+    .pe-clear-btn {
+        width: 100%;
+    }
+
+    .pe-status-filters {
+        width: 100%;
+    }
+
+    .pe-status-filter {
+        flex: 1;
+    }
+
+    .pe-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pe-message-box {
+        grid-column: auto;
+    }
+}
+</style>
+
+
+<section class="pe-page">
+
+    <!-- PAGE HEADER -->
+    <div class="pe-header">
+        <div>
+            <h1>Project Enquiries</h1>
+            <p>View and manage enquiries received from your projects.</p>
+        </div>
+    </div>
+
+    <!-- MESSAGES -->
+    {% if messages %}
+        {% for message in messages %}
+            <div class="pe-alert">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- STATISTICS -->
+    <div class="pe-stats">
+
+        <div class="pe-stat">
+            <div class="pe-stat-icon">▤</div>
+            <div>
+                <div class="pe-stat-label">Total Enquiries</div>
+                <strong>{{ total_enquiries }}</strong>
+            </div>
+        </div>
+
+        <div class="pe-stat">
+            <div class="pe-stat-icon">✉</div>
+            <div>
+                <div class="pe-stat-label">Unread Enquiries</div>
+                <strong>{{ unread_enquiries }}</strong>
+            </div>
+        </div>
+
+        <div class="pe-stat">
+            <div class="pe-stat-icon">✓</div>
+            <div>
+                <div class="pe-stat-label">Read Enquiries</div>
+                <strong>{{ read_enquiries }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- ENQUIRIES PANEL -->
+    <div class="pe-panel">
+
+        <div class="pe-panel-header">
+            <div>
+                <h2>All Enquiries</h2>
+                <p>Customer details and messages submitted through your website.</p>
+            </div>
+
+            <span class="pe-count">
+                {{ filtered_count }} Enquiries
+            </span>
+        </div>
+
+        <div class="pe-filter-area">
+
+            <!-- SEARCH AND COMPANY FILTER -->
+            <form method="get" class="pe-filters">
+
+                <input
+                    type="search"
+                    name="search"
+                    value="{{ search }}"
+                    placeholder="Search by name, email, phone or project..."
+                >
+
+                <select name="company">
+                    <option value="">All Companies</option>
+
+                    {% for company in companies %}
+                        <option value="{{ company.slug }}"
+                            {% if company_filter == company.slug %}selected{% endif %}>
+                            {{ company.name }}
+                        </option>
+                    {% endfor %}
+                </select>
+
+                <input type="hidden" name="read" value="{{ read_filter|default:'unread' }}">
+
+                <button type="submit" class="pe-filter-btn">
+                    Apply Filters
+                </button>
+
+                <a href="{% url 'main:project_enquiries_manager' %}"
+                   class="pe-clear-btn">
+                    Clear Filters
+                </a>
+
+            </form>
+
+            <!-- READ / UNREAD / ALL BUTTONS -->
+            <div class="pe-status-filters">
+
+                <a href="?read=unread{% if search %}&search={{ search|urlencode }}{% endif %}{% if company_filter %}&company={{ company_filter|urlencode }}{% endif %}"
+                   class="pe-status-filter {% if read_filter == 'unread' or not read_filter %}active{% endif %}">
+                    Unread
+                    <span>{{ unread_enquiries }}</span>
+                </a>
+
+                <a href="?read=read{% if search %}&search={{ search|urlencode }}{% endif %}{% if company_filter %}&company={{ company_filter|urlencode }}{% endif %}"
+                   class="pe-status-filter {% if read_filter == 'read' %}active-read{% endif %}">
+                    Read
+                </a>
+
+                <a href="?{% if search %}search={{ search|urlencode }}&{% endif %}{% if company_filter %}company={{ company_filter|urlencode }}{% endif %}"
+                   class="pe-status-filter {% if not read_filter %}active-all{% endif %}">
+                    All
+                </a>
+
+            </div>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="pe-table-wrap">
+
+            <table class="pe-table">
+
+                <thead>
+                    <tr>
+                        <th>Customer</th>
+                        <th>Project</th>
+                        <th>Phone</th>
+                        <th>Subject</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                {% for enquiry in enquiries %}
+
+                    <tr>
+
+                        <td>
+                            <span class="pe-customer">
+                                {{ enquiry.name }}
+                            </span>
+
+                            <span class="pe-subtext">
+                                {{ enquiry.email }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="pe-project">
+                                {{ enquiry.project.title }}
+                            </span>
+
+                            <span class="pe-company">
+                                {{ enquiry.project.company.name }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <a href="tel:{{ enquiry.phone }}">
+                                {{ enquiry.phone }}
+                            </a>
+                        </td>
+
+                        <td>
+                            {{ enquiry.subject|default:"Project enquiry" }}
+                        </td>
+
+                        <td>
+                            {{ enquiry.created_at|date:"d M Y" }}
+                            <span class="pe-subtext">
+                                {{ enquiry.created_at|date:"h:i A" }}
+                            </span>
+                        </td>
+
+                        <td>
+                            {% if enquiry.is_read %}
+                                <span class="pe-status read">Read</span>
+                            {% else %}
+                                <span class="pe-status">Unread</span>
+                            {% endif %}
+                        </td>
+
+                        <td>
+
+                            <div class="pe-actions">
+
+                                <!-- VIEW -->
+                                <button
+                                    type="button"
+                                    class="pe-action-btn pe-view"
+                                    title="View enquiry"
+                                    aria-expanded="false"
+                                    onclick="toggleEnquiry({{ enquiry.pk }}, this)">
+                                    ⌕
+                                </button>
+
+                                <!-- MARK READ / UNREAD -->
+                                <form method="post"
+                                    action="{% url 'main:project_enquiry_action' enquiry.pk %}">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="toggle_read">
+
+                                    <button
+                                        type="submit"
+                                        class="pe-action-btn pe-read"
+                                        title="Mark as {% if enquiry.is_read %}unread{% else %}read{% endif %}">
+                                        {% if enquiry.is_read %}↶{% else %}✓{% endif %}
+                                    </button>
+
+                                </form>
+
+                                <!-- DELETE -->
+                                <form method="post"
+                                    action="{% url 'main:project_enquiry_action' enquiry.pk %}"
+                                    onsubmit="return confirm('Are you sure you want to delete this enquiry?');">
+
+                                    {% csrf_token %}
+
+                                    <input
+                                        type="hidden"
+                                        name="action"
+                                        value="delete">
+
+                                    <button
+                                        type="submit"
+                                        class="pe-action-btn pe-delete"
+                                        title="Delete enquiry">
+                                        ×
+                                    </button>
+
+                                </form>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    <!-- ENQUIRY DETAILS -->
+                    <tr class="pe-details-row"
+                        id="enquiry-details-{{ enquiry.pk }}">
+
+                        <td colspan="7">
+
+                            <div class="pe-details-content">
+
+                                <div class="pe-details-grid">
+
+                                    <div class="pe-detail-item">
+                                        <label>Customer Name</label>
+                                        <p>{{ enquiry.name }}</p>
+                                    </div>
+
+                                    <div class="pe-detail-item">
+                                        <label>Email Address</label>
+                                        <p>
+                                            <a href="mailto:{{ enquiry.email }}">
+                                                {{ enquiry.email }}
+                                            </a>
+                                        </p>
+                                    </div>
+
+                                    <div class="pe-detail-item">
+                                        <label>Phone Number</label>
+                                        <p>
+                                            <a href="tel:{{ enquiry.phone }}">
+                                                {{ enquiry.phone }}
+                                            </a>
+                                        </p>
+                                    </div>
+
+                                    <div class="pe-detail-item">
+                                        <label>Project</label>
+                                        <p>
+                                            {{ enquiry.project.title }}
+                                            — {{ enquiry.project.company.name }}
+                                        </p>
+                                    </div>
+
+                                    <div class="pe-detail-item">
+                                        <label>Subject</label>
+                                        <p>
+                                            {{ enquiry.subject|default:"Project enquiry" }}
+                                        </p>
+                                    </div>
+
+                                    <div class="pe-detail-item">
+                                        <label>Submitted On</label>
+                                        <p>
+                                            {{ enquiry.created_at|date:"d M Y, h:i A" }}
+                                        </p>
+                                    </div>
+
+                                    <div class="pe-detail-item pe-message-box">
+                                        <label>Enquiry Message</label>
+                                        <p>{{ enquiry.message|linebreaksbr }}</p>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                {% empty %}
+
+                    <tr>
+                        <td colspan="7" class="pe-empty">
+                            <div class="pe-empty-icon">✉</div>
+                            <strong>No enquiries found</strong>
+                            <p>New project enquiries will appear here.</p>
+                        </td>
+                    </tr>
+
+                {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <div class="pe-footer">
+            Showing {{ filtered_count }} matching project enquiries.
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+function toggleEnquiry(id, button) {
+
+    const row = document.getElementById("enquiry-details-" + id);
+
+    if (!row) return;
+
+    const isOpen = row.classList.toggle("open");
+
+    button.setAttribute(
+        "aria-expanded",
+        isOpen ? "true" : "false"
+    );
+
+    if (isOpen) {
+        row.scrollIntoView({
+            behavior: "smooth",
+            block: "nearest"
+        });
+    }
+}
+</script>
+
+{% endblock %}

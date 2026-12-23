@@ -1,0 +1,708 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Blogs & Insights | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Explore the latest insights, updates, news and articles from Eternal Group.
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* ================================
+   BLOG PAGE
+================================ */
+
+.blog-page {
+    --blog-blue: #173db8;
+    --blog-navy: #10244a;
+    --blog-text: #243047;
+    --blog-muted: #778399;
+    --blog-border: #e8edf4;
+    max-width: 1320px;
+    margin: auto;
+    padding: 75px 25px 90px;
+    color: var(--blog-text);
+    font-family: inherit;
+}
+
+/* ================================
+   HEADING
+================================ */
+
+.blog-heading {
+    text-align: center;
+    max-width: 720px;
+    margin: 0 auto 42px;
+}
+
+.blog-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    color: var(--blog-blue);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+}
+
+.blog-eyebrow::before,
+.blog-eyebrow::after {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--blog-blue);
+}
+
+.blog-heading h1 {
+    color: var(--blog-navy);
+    font-size: clamp(36px, 5vw, 55px);
+    font-weight: 800;
+    line-height: 1.12;
+    letter-spacing: -1.8px;
+    margin: 0 0 16px;
+}
+
+.blog-heading h1 span {
+    color: var(--blog-blue);
+}
+
+.blog-heading p {
+    color: var(--blog-muted);
+    font-size: 16px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ================================
+   FEATURED ARTICLE
+================================ */
+
+.blog-featured {
+    display: grid;
+    grid-template-columns: 1.12fr 0.88fr;
+    min-height: 420px;
+    background: #f3f6fc;
+    border: 1px solid #e9eef7;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 65px;
+}
+
+.blog-featured-image {
+    position: relative;
+    min-height: 420px;
+    overflow: hidden;
+    background: #dfe6f2;
+}
+
+.blog-featured-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 420px;
+    object-fit: cover;
+    display: block;
+    transition: transform .7s ease;
+}
+
+.blog-featured:hover .blog-featured-image img {
+    transform: scale(1.045);
+}
+
+.blog-featured-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 48px 45px;
+}
+
+.blog-featured-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--blog-blue);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    margin-bottom: 22px;
+}
+
+.blog-featured-label::before {
+    content: "";
+    width: 25px;
+    height: 2px;
+    background: var(--blog-blue);
+}
+
+.blog-category {
+    display: inline-block;
+    color: var(--blog-blue);
+    background: #e8edff;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .7px;
+    text-transform: uppercase;
+    margin-bottom: 17px;
+    width: fit-content;
+}
+
+.blog-featured h2 {
+    color: var(--blog-navy);
+    font-size: clamp(25px, 3vw, 34px);
+    line-height: 1.3;
+    letter-spacing: -.7px;
+    font-weight: 800;
+    margin: 0 0 16px;
+}
+
+.blog-featured-content p {
+    color: var(--blog-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.blog-read {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: fit-content;
+    margin-top: 27px;
+    padding: 14px 21px;
+    background: var(--blog-blue);
+    color: #fff !important;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background .25s, transform .25s;
+}
+
+.blog-read:hover {
+    background: var(--blog-navy);
+    transform: translateY(-2px);
+}
+
+/* ================================
+   SEARCH AREA
+================================ */
+
+.blog-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.blog-toolbar-title h2 {
+    color: var(--blog-navy);
+    font-size: 25px;
+    font-weight: 800;
+    margin: 0 0 6px;
+}
+
+.blog-toolbar-title p {
+    color: var(--blog-muted);
+    font-size: 13px;
+    margin: 0;
+}
+
+.blog-search-form {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    width: min(100%, 440px);
+    padding: 6px;
+    background: #fff;
+    border: 1px solid var(--blog-border);
+    border-radius: 9px;
+    box-shadow: 0 5px 20px rgba(20, 42, 85, .035);
+}
+
+.blog-search-icon {
+    padding-left: 12px;
+    color: #8995a8;
+    font-size: 18px;
+}
+
+.blog-search-form input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    padding: 11px 7px;
+    color: var(--blog-text);
+    font-size: 13px;
+}
+
+.blog-search-form input::placeholder {
+    color: #9aa4b4;
+}
+
+.blog-search-form button {
+    border: none;
+    border-radius: 6px;
+    padding: 12px 19px;
+    background: var(--blog-blue);
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .25s;
+}
+
+.blog-search-form button:hover {
+    background: var(--blog-navy);
+}
+
+/* ================================
+   BLOG GRID
+================================ */
+
+.blog-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 27px;
+}
+
+.blog-card {
+    display: flex;
+    flex-direction: column;
+    background: #fff;
+    border: 1px solid var(--blog-border);
+    border-radius: 13px;
+    overflow: hidden;
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+
+.blog-card:hover {
+    transform: translateY(-6px);
+    border-color: #d7e0f5;
+    box-shadow: 0 16px 38px rgba(19, 42, 87, .09);
+}
+
+.blog-card-image {
+    position: relative;
+    height: 235px;
+    overflow: hidden;
+    background: #edf1f7;
+}
+
+.blog-card-image img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .6s ease;
+}
+
+.blog-card:hover .blog-card-image img {
+    transform: scale(1.06);
+}
+
+.blog-card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 23px 23px 25px;
+}
+
+.blog-card .blog-category {
+    margin-bottom: 13px;
+}
+
+.blog-card h3 {
+    color: var(--blog-navy);
+    font-size: 19px;
+    line-height: 1.45;
+    font-weight: 750;
+    letter-spacing: -.3px;
+    margin: 0 0 12px;
+    transition: color .25s;
+}
+
+.blog-card:hover h3 {
+    color: var(--blog-blue);
+}
+
+.blog-card p {
+    color: var(--blog-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0 0 20px;
+}
+
+.blog-card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    margin-top: auto;
+    padding-top: 17px;
+    border-top: 1px solid #edf0f5;
+}
+
+.blog-date {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #8994a6;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.blog-card a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--blog-blue);
+    font-size: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: gap .25s;
+}
+
+.blog-card a:hover {
+    gap: 12px;
+}
+
+/* ================================
+   EMPTY STATE
+================================ */
+
+.blog-empty {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 65px 20px;
+    background: #f7f9fc;
+    border: 1px dashed #d9e1ed;
+    border-radius: 13px;
+}
+
+.blog-empty h3 {
+    color: var(--blog-navy);
+    font-size: 21px;
+    margin: 0 0 9px;
+}
+
+.blog-empty p {
+    color: var(--blog-muted);
+    font-size: 14px;
+    margin: 0;
+}
+
+/* ================================
+   PAGINATION
+================================ */
+
+.blog-pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    margin-top: 50px;
+}
+
+.blog-pagination a,
+.blog-pagination span {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    min-width: 42px;
+    min-height: 42px;
+    padding: 0 14px;
+    border: 1px solid var(--blog-border);
+    border-radius: 7px;
+    color: var(--blog-text);
+    background: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: .25s;
+}
+
+.blog-pagination a:hover {
+    color: var(--blog-blue);
+    border-color: var(--blog-blue);
+}
+
+.blog-pagination .current {
+    background: var(--blog-blue);
+    color: #fff;
+    border-color: var(--blog-blue);
+}
+
+/* ================================
+   RESPONSIVE
+================================ */
+
+@media(max-width: 1000px) {
+    .blog-featured-content {
+        padding: 35px;
+    }
+
+    .blog-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 700px) {
+    .blog-page {
+        padding: 50px 18px 65px;
+    }
+
+    .blog-featured {
+        grid-template-columns: 1fr;
+        margin-bottom: 45px;
+    }
+
+    .blog-featured-image,
+    .blog-featured-image img {
+        min-height: 270px;
+        height: 270px;
+    }
+
+    .blog-featured-content {
+        padding: 28px 25px 32px;
+    }
+
+    .blog-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 18px;
+    }
+
+    .blog-search-form {
+        width: 100%;
+    }
+}
+
+@media(max-width: 520px) {
+    .blog-heading {
+        margin-bottom: 30px;
+    }
+
+    .blog-heading h1 {
+        letter-spacing: -1px;
+    }
+
+    .blog-heading p {
+        font-size: 14px;
+    }
+
+    .blog-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .blog-card-image {
+        height: 220px;
+    }
+
+    .blog-card-content {
+        padding: 20px;
+    }
+
+    .blog-pagination {
+        gap: 6px;
+    }
+
+    .blog-pagination a,
+    .blog-pagination span {
+        min-width: 36px;
+        min-height: 38px;
+        padding: 0 10px;
+    }
+}
+</style>
+
+<section class="blog-page">
+
+    <!-- PAGE HEADING -->
+    <header class="blog-heading">
+        <div class="blog-eyebrow">Ideas & Perspectives</div>
+
+        <h1>Stories That Inspire.<br>
+            <span>Insights That Matter.</span>
+        </h1>
+
+        <p>
+            Discover the latest ideas, industry perspectives, company updates
+            and stories shaping the future of Eternal Group.
+        </p>
+    </header>
+
+    <!-- FEATURED BLOG -->
+    {% if featured_blog and not request.GET.q and not request.GET.category %}
+
+    <section class="blog-featured">
+
+        {% if featured_blog.featured_image %}
+        <div class="blog-featured-image">
+            <img
+                src="{{ featured_blog.featured_image.url }}"
+                alt="{{ featured_blog.title }}"
+            >
+        </div>
+        {% endif %}
+
+        <div class="blog-featured-content">
+
+            <div class="blog-featured-label">
+                Editor's Pick
+            </div>
+
+            <span class="blog-category">
+                {{ featured_blog.category }}
+            </span>
+
+            <h2>{{ featured_blog.title }}</h2>
+
+            <p>{{ featured_blog.short_description }}</p>
+
+            <a
+                href="{% url 'main:blog_detail' featured_blog.slug %}"
+                class="blog-read"
+            >
+                Explore Article <span>↗</span>
+            </a>
+
+        </div>
+
+    </section>
+
+    {% endif %}
+
+    <!-- BLOG TOOLBAR -->
+    <div class="blog-toolbar">
+
+        <div class="blog-toolbar-title">
+            <h2>Latest Articles</h2>
+            <p>Explore our latest stories and updates.</p>
+        </div>
+
+        <form method="GET" class="blog-search-form">
+
+            <span class="blog-search-icon">⌕</span>
+
+            <input
+                type="text"
+                name="q"
+                placeholder="Search articles..."
+                value="{{ search_query|default:'' }}"
+            >
+
+            {% if selected_category %}
+                <input
+                    type="hidden"
+                    name="category"
+                    value="{{ selected_category }}"
+                >
+            {% endif %}
+
+            <button type="submit">Search</button>
+
+        </form>
+
+    </div>
+
+    <!-- BLOG CARDS -->
+    <div class="blog-grid">
+
+        {% for blog in page_obj %}
+
+            {% if not featured_blog or blog.pk != featured_blog.pk or request.GET.q or request.GET.category %}
+
+                <article class="blog-card">
+
+                    {% if blog.featured_image %}
+                    <div class="blog-card-image">
+                        <img
+                            src="{{ blog.featured_image.url }}"
+                            alt="{{ blog.title }}"
+                            loading="lazy"
+                        >
+                    </div>
+                    {% endif %}
+
+                    <div class="blog-card-content">
+
+                        <span class="blog-category">
+                            {{ blog.category }}
+                        </span>
+
+                        <h3>{{ blog.title }}</h3>
+
+                        <p>
+                            {{ blog.short_description|truncatewords:25 }}
+                        </p>
+
+                        <div class="blog-card-footer">
+
+                            <span class="blog-date">
+                                <span>◷</span>
+                                {{ blog.published_at|date:"d M Y" }}
+                            </span>
+
+                            <a href="{% url 'main:blog_detail' blog.slug %}">
+                                Read Article <span>↗</span>
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </article>
+
+            {% endif %}
+
+        {% empty %}
+
+            <div class="blog-empty">
+                <h3>No articles found</h3>
+                <p>There are currently no blog articles available. Please check back soon.</p>
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+    <!-- PAGINATION -->
+    {% if page_obj.has_other_pages %}
+
+    <nav class="blog-pagination" aria-label="Blog pagination">
+
+        {% if page_obj.has_previous %}
+            <a href="?page={{ page_obj.previous_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category|urlencode }}">
+                ← Previous
+            </a>
+        {% endif %}
+
+        <span class="current">
+            {{ page_obj.number }} / {{ page_obj.paginator.num_pages }}
+        </span>
+
+        {% if page_obj.has_next %}
+            <a href="?page={{ page_obj.next_page_number }}&q={{ search_query|urlencode }}&category={{ selected_category|urlencode }}">
+                Next →
+            </a>
+        {% endif %}
+
+    </nav>
+
+    {% endif %}
+
+</section>
+
+{% endblock %}

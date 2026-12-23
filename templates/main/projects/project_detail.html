@@ -1,0 +1,816 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ project.seo_title|default:project.title }} | Eternal Group
+{% endblock %}
+
+{% block meta_description %}
+    {{ project.seo_description|default:project.short_description }}
+{% endblock %}
+
+{% block content %}
+
+<style>
+.project-detail {
+    color: #17283d;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.project-hero {
+    background: #0b1f35;
+    color: white;
+    padding: 85px 6%;
+}
+
+.project-hero-inner {
+    max-width: 1250px;
+    margin: auto;
+}
+
+.project-breadcrumb {
+    color: #c6d0dd;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.project-breadcrumb a {
+    color: white;
+    text-decoration: none;
+}
+
+.project-breadcrumb span {
+    color: #e4b6b2;
+    margin: 0 8px;
+}
+
+.project-hero h1 {
+    font-size: clamp(34px, 5vw, 58px);
+    font-weight: 900;
+    max-width: 850px;
+    line-height: 1.12;
+    margin: 0 0 20px;
+}
+
+.project-hero > div > p {
+    max-width: 750px;
+    color: #d0d9e3;
+    font-size: 16px;
+    line-height: 1.9;
+}
+
+.project-meta {
+    display: flex;
+    gap: 35px;
+    flex-wrap: wrap;
+    margin-top: 30px;
+}
+
+.project-meta div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.project-meta small {
+    color: #aab8c8;
+    text-transform: uppercase;
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.project-meta strong {
+    font-size: 14px;
+    color: white;
+}
+
+.project-featured-image {
+    max-width: 1250px;
+    margin: -35px auto 0;
+    padding: 0 25px;
+    position: relative;
+}
+
+.project-featured-image img {
+    width: 100%;
+    max-height: 560px;
+    object-fit: cover;
+    border-radius: 16px;
+    display: block;
+    box-shadow: 0 20px 50px rgba(0,0,0,.15);
+}
+
+.project-intro {
+    max-width: 1050px;
+    margin: auto;
+    padding: 75px 25px 35px;
+}
+
+.project-intro h2,
+.project-section-heading h2 {
+    color: #0b1f35;
+    font-size: clamp(26px, 3vw, 36px);
+    font-weight: 900;
+    margin-bottom: 18px;
+}
+
+.project-intro p,
+.project-section-content {
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.95;
+}
+
+.project-section {
+    padding: 65px 6%;
+}
+
+.project-section:nth-child(even) {
+    background: #f5f7fa;
+}
+
+.project-section-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.project-section-heading {
+    margin-bottom: 30px;
+}
+
+.project-section-heading span {
+    color: #a9211d;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.project-section-heading h3 {
+    color: #64748b;
+    font-size: 15px;
+    font-weight: 500;
+}
+
+.project-section-content {
+    white-space: normal;
+}
+
+.project-section-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.project-section-layout.image-right .project-section-image {
+    order: 2;
+}
+
+.project-section-image img {
+    width: 100%;
+    max-height: 430px;
+    object-fit: cover;
+    border-radius: 14px;
+    display: block;
+}
+
+.project-items-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.project-item {
+    background: white;
+    padding: 25px;
+    border: 1px solid #e6eaf0;
+    border-radius: 12px;
+    transition: .25s;
+}
+
+.project-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 28px rgba(11,31,53,.07);
+}
+
+.project-item-icon {
+    color: #a9211d;
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.project-item h3 {
+    color: #0b1f35;
+    font-size: 18px;
+    margin: 0 0 10px;
+}
+
+.project-item p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+.project-item img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.project-gallery-section {
+    background: #fff;
+    padding: 65px 6%;
+}
+
+.project-gallery-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.project-gallery-inner h2 {
+    color: #0b1f35;
+    font-size: 32px;
+    font-weight: 900;
+    margin-bottom: 30px;
+}
+
+.project-gallery {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.project-gallery figure {
+    margin: 0;
+    overflow: hidden;
+    border-radius: 12px;
+    background: #f0f2f5;
+}
+
+.project-gallery img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+    display: block;
+    transition: .3s;
+}
+
+.project-gallery figure:hover img {
+    transform: scale(1.04);
+}
+
+.project-gallery figcaption {
+    padding: 12px;
+    color: #526176;
+    font-size: 13px;
+}
+
+.project-enquiry {
+    background: #f5f7fa;
+    padding: 75px 6%;
+}
+
+.project-enquiry-inner {
+    max-width: 950px;
+    margin: auto;
+}
+
+.project-enquiry-heading {
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.project-enquiry-heading h2 {
+    color: #0b1f35;
+    font-size: 32px;
+    font-weight: 900;
+}
+
+.project-enquiry-heading p {
+    color: #718096;
+}
+
+.project-enquiry-form {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    border: 1px solid #e5eaf0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.project-form-field {
+    min-width: 0;
+}
+
+.project-form-field.full {
+    grid-column: 1 / -1;
+}
+
+.project-form-field label {
+    display: block;
+    color: #0b1f35;
+    font-weight: 700;
+    font-size: 13px;
+    margin-bottom: 8px;
+}
+
+.project-form-field input,
+.project-form-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    border: 1px solid #dce2e9;
+    padding: 13px 14px;
+    border-radius: 7px;
+    font: inherit;
+    font-size: 14px;
+    color: #17283d;
+}
+
+.project-form-field input:focus,
+.project-form-field textarea:focus {
+    outline: none;
+    border-color: #a9211d;
+    box-shadow: 0 0 0 3px rgba(169,33,29,.08);
+}
+
+.project-enquiry-form button {
+    grid-column: 1 / -1;
+    width: fit-content;
+    background: #a9211d;
+    color: white;
+    border: none;
+    padding: 14px 25px;
+    border-radius: 7px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.project-enquiry-form button:hover {
+    background: #861a17;
+}
+
+.project-messages {
+    max-width: 950px;
+    margin: 20px auto;
+}
+
+.project-messages p {
+    padding: 13px 16px;
+    border-radius: 7px;
+    background: #e9f8ef;
+    color: #187443;
+}
+
+.project-related {
+    background: white;
+    padding: 65px 6%;
+}
+
+.project-related-inner {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.project-related h2 {
+    font-size: 30px;
+    color: #0b1f35;
+    margin-bottom: 30px;
+}
+
+.project-related-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.project-related-card {
+    background: #f5f7fa;
+    padding: 23px;
+    border-radius: 12px;
+    border: 1px solid #e5eaf0;
+}
+
+.project-related-card span {
+    color: #a9211d;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.project-related-card h3 {
+    color: #0b1f35;
+    font-size: 19px;
+    margin: 10px 0;
+}
+
+.project-related-card p {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.project-related-card a {
+    color: #a9211d;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.project-back {
+    display: inline-block;
+    margin-top: 30px;
+    padding: 13px 22px;
+    background: #a9211d;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+@media(max-width: 850px) {
+    .project-section-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .project-section-layout.image-right .project-section-image {
+        order: 0;
+    }
+
+    .project-items-grid,
+    .project-gallery,
+    .project-related-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 550px) {
+    .project-hero {
+        padding: 60px 22px;
+    }
+
+    .project-section,
+    .project-gallery-section {
+        padding: 45px 20px;
+    }
+
+    .project-items-grid,
+    .project-gallery,
+    .project-related-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-meta {
+        gap: 20px;
+    }
+
+    .project-gallery img {
+        height: 220px;
+    }
+
+    .project-enquiry {
+        padding: 45px 16px;
+    }
+
+    .project-enquiry-form {
+        grid-template-columns: 1fr;
+        padding: 20px;
+    }
+
+    .project-form-field.full {
+        grid-column: auto;
+    }
+}
+</style>
+
+<div class="project-detail">
+
+    <!-- PROJECT HERO -->
+    <section class="project-hero">
+        <div class="project-hero-inner">
+
+            <div class="project-breadcrumb">
+                <a href="{% url 'main:project_index' %}">Projects</a>
+                <span>/</span>
+                {{ project.company.name }}
+                <span>/</span>
+                {{ project.title }}
+            </div>
+
+            <h1>{{ project.title }}</h1>
+
+            <p>{{ project.short_description }}</p>
+
+            <div class="project-meta">
+
+                <div>
+                    <small>Company</small>
+                    <strong>{{ project.company.name }}</strong>
+                </div>
+
+                {% if project.client_name %}
+                <div>
+                    <small>Client</small>
+                    <strong>{{ project.client_name }}</strong>
+                </div>
+                {% endif %}
+
+                {% if project.location %}
+                <div>
+                    <small>Location</small>
+                    <strong>{{ project.location }}</strong>
+                </div>
+                {% endif %}
+
+                {% if project.project_year %}
+                <div>
+                    <small>Year</small>
+                    <strong>{{ project.project_year }}</strong>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED IMAGE -->
+    {% if project.featured_image %}
+    <div class="project-featured-image">
+        <img src="{{ project.featured_image.url }}"
+             alt="{{ project.title }}">
+    </div>
+    {% endif %}
+
+    <!-- INTRODUCTION -->
+    {% if project.description %}
+    <section class="project-intro">
+        <h2>About This Project</h2>
+        {{ project.description|linebreaks }}
+    </section>
+    {% endif %}
+
+    <!-- DYNAMIC SECTIONS -->
+    {% for section in sections %}
+
+    <section class="project-section">
+        <div class="project-section-inner">
+
+            <div class="project-section-heading">
+
+                {% if section.heading %}
+                    <span>{{ section.get_section_type_display }}</span>
+                    <h2>{{ section.heading }}</h2>
+                {% endif %}
+
+                {% if section.subheading %}
+                    <h3>{{ section.subheading }}</h3>
+                {% endif %}
+
+            </div>
+
+            {% if section.section_type == "image_text" %}
+
+                <div class="project-section-layout
+                    {% if section.layout_style == 'image_right' %}image-right{% endif %}">
+
+                    {% if section.image %}
+                    <div class="project-section-image">
+                        <img src="{{ section.image.url }}"
+                             alt="{{ section.heading }}">
+                    </div>
+                    {% endif %}
+
+                    <div class="project-section-content">
+                        {{ section.content|linebreaks }}
+                    </div>
+
+                </div>
+
+            {% elif section.section_type == "gallery" %}
+
+                {% if section.content %}
+                    <div class="project-section-content">
+                        {{ section.content|linebreaks }}
+                    </div>
+                {% endif %}
+
+                <div class="project-gallery">
+                    {% for item in section.items.all %}
+                        {% if item.image %}
+                        <figure>
+                            <img src="{{ item.image.url }}"
+                                 alt="{{ item.title }}">
+                            {% if item.title %}
+                            <figcaption>{{ item.title }}</figcaption>
+                            {% endif %}
+                        </figure>
+                        {% endif %}
+                    {% endfor %}
+                </div>
+
+            {% elif section.section_type == "features" or section.section_type == "highlights" or section.section_type == "amenities" or section.section_type == "stats" or section.section_type == "cards" %}
+
+                {% if section.content %}
+                    <div class="project-section-content">
+                        {{ section.content|linebreaks }}
+                    </div>
+                {% endif %}
+
+                <div class="project-items-grid">
+
+                    {% for item in section.items.all %}
+
+                    <article class="project-item">
+
+                        {% if item.icon %}
+                        <div class="project-item-icon">
+                            {{ item.icon }}
+                        </div>
+                        {% endif %}
+
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}"
+                             alt="{{ item.title }}">
+                        {% endif %}
+
+                        <h3>{{ item.title }}</h3>
+
+                        {% if item.description %}
+                        <p>{{ item.description }}</p>
+                        {% endif %}
+
+                    </article>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                {% if section.image %}
+                <div class="project-section-image"
+                     style="margin-bottom:25px;">
+                    <img src="{{ section.image.url }}"
+                         alt="{{ section.heading }}">
+                </div>
+                {% endif %}
+
+                <div class="project-section-content">
+                    {{ section.content|linebreaks }}
+                </div>
+
+                {% if section.items.all %}
+                <div class="project-items-grid">
+
+                    {% for item in section.items.all %}
+                    <article class="project-item">
+
+                        {% if item.image %}
+                        <img src="{{ item.image.url }}"
+                             alt="{{ item.title }}">
+                        {% endif %}
+
+                        <h3>{{ item.title }}</h3>
+                        <p>{{ item.description }}</p>
+
+                    </article>
+                    {% endfor %}
+
+                </div>
+                {% endif %}
+
+            {% endif %}
+
+        </div>
+    </section>
+
+    {% endfor %}
+
+    <!-- PROJECT GALLERY -->
+    {% if gallery_images %}
+    <section class="project-gallery-section">
+        <div class="project-gallery-inner">
+
+            <h2>Project Gallery</h2>
+
+            <div class="project-gallery">
+
+                {% for gallery in gallery_images %}
+                <figure>
+
+                    <img src="{{ gallery.image.url }}"
+                         alt="{{ gallery.caption|default:project.title }}">
+
+                    {% if gallery.caption %}
+                    <figcaption>{{ gallery.caption }}</figcaption>
+                    {% endif %}
+
+                </figure>
+                {% endfor %}
+
+            </div>
+
+        </div>
+    </section>
+    {% endif %}
+
+    <!-- ENQUIRY -->
+    <section class="project-enquiry">
+
+        <div class="project-enquiry-inner">
+
+            <div class="project-enquiry-heading">
+                <h2>Interested in This Project?</h2>
+                <p>
+                    Get in touch with our team for more information.
+                </p>
+            </div>
+
+            {% if messages %}
+            <div class="project-messages">
+                {% for message in messages %}
+                    <p>{{ message }}</p>
+                {% endfor %}
+            </div>
+            {% endif %}
+
+            <form method="post" class="project-enquiry-form">
+                {% csrf_token %}
+
+                {% for field in enquiry_form %}
+                <div class="project-form-field
+                    {% if field.name == 'message' %}full{% endif %}">
+
+                    <label for="{{ field.id_for_label }}">
+                        {{ field.label }}
+                    </label>
+
+                    {{ field }}
+
+                    {% for error in field.errors %}
+                        <small style="color:#b42318;">{{ error }}</small>
+                    {% endfor %}
+
+                </div>
+                {% endfor %}
+
+                <button type="submit">
+                    Submit Enquiry →
+                </button>
+
+            </form>
+
+        </div>
+
+    </section>
+
+    <!-- RELATED PROJECTS -->
+    {% if related_projects %}
+    <section class="project-related">
+
+        <div class="project-related-inner">
+
+            <h2>More Projects from {{ project.company.name }}</h2>
+
+            <div class="project-related-grid">
+
+                {% for related in related_projects %}
+
+                <article class="project-related-card">
+
+                    <span>{{ related.company.name }}</span>
+
+                    <h3>{{ related.title }}</h3>
+
+                    <p>
+                        {{ related.short_description|truncatewords:15 }}
+                    </p>
+
+                    <a href="{% url 'main:project_detail' related.company.slug related.slug %}">
+                        View Project →
+                    </a>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            <a href="{% url 'main:project_index' %}"
+               class="project-back">
+                View All Projects
+            </a>
+
+        </div>
+
+    </section>
+    {% endif %}
+
+</div>
+
+{% endblock %}

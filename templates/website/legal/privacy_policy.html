@@ -1,0 +1,1121 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Privacy Policy | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Learn how Eternal Group collects, uses, stores and protects your personal information.
+{% endblock %}
+
+{% block content %}
+
+<style>
+/* =========================================
+   ETERNAL GROUP PRIVACY POLICY
+   BRAND COLORS
+========================================= */
+
+.legal-page {
+    --legal-navy: #06192D;
+    --legal-red: #C82E28;
+    --legal-red-dark: #A9211D;
+    --legal-text: #526174;
+    --legal-muted: #8490A0;
+    --legal-border: #E8ECF1;
+    --legal-bg: #F7F8FA;
+
+    width: 100%;
+    padding: 65px 20px 90px;
+    background: #fff;
+    color: var(--legal-text);
+    font-family: inherit;
+}
+
+.legal-container {
+    max-width: 1250px;
+    margin: auto;
+}
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.legal-hero {
+    position: relative;
+    overflow: hidden;
+    padding: 75px 30px;
+    margin-bottom: 45px;
+    text-align: center;
+    background: var(--legal-navy);
+    border-radius: 12px;
+    isolation: isolate;
+}
+
+.legal-hero::before {
+    content: "";
+    position: absolute;
+    top: -170px;
+    right: -100px;
+    width: 420px;
+    height: 420px;
+    border: 1px solid rgba(255,255,255,.07);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(255,255,255,.025),
+        0 0 0 75px rgba(255,255,255,.018);
+    z-index: -1;
+}
+
+.legal-hero::after {
+    content: "";
+    position: absolute;
+    bottom: -160px;
+    left: -100px;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(200,46,40,.25);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 35px rgba(200,46,40,.04),
+        0 0 0 75px rgba(200,46,40,.025);
+    z-index: -1;
+}
+
+.legal-hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 760px;
+    margin: auto;
+}
+
+.legal-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    color: #F07872;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+}
+
+.legal-eyebrow::before,
+.legal-eyebrow::after {
+    content: "";
+    width: 23px;
+    height: 1px;
+    background: var(--legal-red);
+}
+
+.legal-hero h1 {
+    margin: 20px 0 14px;
+    color: #fff;
+    font-size: clamp(34px, 5vw, 52px);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    line-height: 1.15;
+}
+
+.legal-hero h1 span {
+    color: #E65B54;
+}
+
+.legal-hero p {
+    max-width: 670px;
+    margin: auto;
+    color: #C1CBD5;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.legal-updated {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 25px;
+    padding: 9px 15px;
+    color: #D6DEE6;
+    background: rgba(255,255,255,.07);
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: .4px;
+}
+
+/* =========================================
+   BREADCRUMB
+========================================= */
+
+.legal-breadcrumb {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin: 0 0 30px;
+    color: var(--legal-muted);
+    font-size: 12px;
+}
+
+.legal-breadcrumb a {
+    color: var(--legal-text);
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.legal-breadcrumb a:hover {
+    color: var(--legal-red);
+}
+
+.legal-breadcrumb span:last-child {
+    color: var(--legal-red);
+    font-weight: 700;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.legal-layout {
+    display: grid;
+    grid-template-columns: 265px minmax(0, 1fr);
+    align-items: start;
+    gap: 30px;
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION
+========================================= */
+
+.legal-nav {
+    position: sticky;
+    top: 25px;
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--legal-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(6,25,45,.045);
+}
+
+.legal-nav-heading {
+    padding: 22px 23px;
+    background: var(--legal-navy);
+    border-bottom: 3px solid var(--legal-red);
+}
+
+.legal-nav-heading span {
+    display: block;
+    margin-bottom: 5px;
+    color: #E66A63;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+}
+
+.legal-nav-heading h3 {
+    margin: 0;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.legal-nav-links {
+    padding: 12px;
+}
+
+.legal-nav a {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 12px 12px;
+    margin-bottom: 3px;
+    color: #667386;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    transition: .3s ease;
+}
+
+.legal-nav a:last-child {
+    margin-bottom: 0;
+}
+
+.legal-nav a::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+    flex-shrink: 0;
+    background: #C9D0D9;
+    border-radius: 50%;
+    transition: .3s ease;
+}
+
+.legal-nav a:hover {
+    color: var(--legal-red);
+    background: #FFF5F4;
+}
+
+.legal-nav a:hover::before {
+    background: var(--legal-red);
+}
+
+.legal-nav a.active {
+    color: var(--legal-red);
+    background: #FFF2F1;
+    font-weight: 750;
+}
+
+.legal-nav a.active::before {
+    background: var(--legal-red);
+}
+
+/* =========================================
+   LEGAL CONTENT
+========================================= */
+
+.legal-content {
+    min-width: 0;
+    padding: 38px 42px;
+    background: #fff;
+    border: 1px solid var(--legal-border);
+    border-radius: 8px;
+    box-shadow: 0 8px 30px rgba(6,25,45,.035);
+}
+
+.legal-intro {
+    padding: 21px 24px;
+    margin-bottom: 30px;
+    background: #F7F8FA;
+    border-left: 4px solid var(--legal-red);
+    border-radius: 4px;
+}
+
+.legal-intro p {
+    margin: 0;
+    color: #526174;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.legal-section {
+    padding: 0 0 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #EDF0F3;
+}
+
+.legal-section:last-of-type {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: 0;
+}
+
+.legal-section-heading {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 13px;
+}
+
+.legal-section-number {
+    width: 34px;
+    height: 34px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    background: var(--legal-red);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.legal-section h2 {
+    margin: 3px 0 0;
+    color: var(--legal-navy);
+    font-size: 19px;
+    font-weight: 750;
+    line-height: 1.5;
+}
+
+.legal-section p {
+    margin: 0 0 12px;
+    color: var(--legal-text);
+    font-size: 13.5px;
+    line-height: 2;
+}
+
+.legal-section p:last-child {
+    margin-bottom: 0;
+}
+
+.legal-section ul {
+    padding-left: 21px;
+    margin: 12px 0;
+}
+
+.legal-section li {
+    padding-left: 5px;
+    margin-bottom: 9px;
+    color: var(--legal-text);
+    font-size: 13.5px;
+    line-height: 1.85;
+}
+
+.legal-section li::marker {
+    color: var(--legal-red);
+}
+
+.legal-section strong {
+    color: var(--legal-navy);
+    font-weight: 750;
+}
+
+/* =========================================
+   CONTACT CARD
+========================================= */
+
+.legal-contact {
+    position: relative;
+    overflow: hidden;
+    padding: 28px 30px;
+    margin-top: 35px;
+    background: var(--legal-navy);
+    border-radius: 7px;
+    border-left: 4px solid var(--legal-red);
+}
+
+.legal-contact::after {
+    content: "EG";
+    position: absolute;
+    right: 10px;
+    bottom: -35px;
+    color: rgba(255,255,255,.035);
+    font-size: 115px;
+    font-weight: 900;
+    letter-spacing: -8px;
+    pointer-events: none;
+}
+
+.legal-contact-content {
+    position: relative;
+    z-index: 1;
+}
+
+.legal-contact-label {
+    color: #F07872;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+}
+
+.legal-contact h3 {
+    margin: 10px 0;
+    color: #fff;
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.legal-contact p {
+    margin: 0;
+    color: #C1CBD5;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.legal-contact strong {
+    color: #fff;
+}
+
+.legal-contact a {
+    color: #F07872;
+    text-decoration: none;
+}
+
+.legal-contact a:hover {
+    color: #fff;
+}
+
+/* =========================================
+   BOTTOM NOTE
+========================================= */
+
+.legal-bottom-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 17px 20px;
+    margin-top: 25px;
+    background: #FFF7F6;
+    border: 1px solid #F5DEDC;
+    border-radius: 5px;
+}
+
+.legal-bottom-note span {
+    color: var(--legal-red);
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.legal-bottom-note p {
+    margin: 0;
+    color: #786A69;
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media(max-width: 1000px) {
+
+    .legal-layout {
+        grid-template-columns: 225px minmax(0,1fr);
+        gap: 20px;
+    }
+
+    .legal-content {
+        padding: 30px;
+    }
+}
+
+@media(max-width: 800px) {
+
+    .legal-page {
+        padding: 45px 18px 65px;
+    }
+
+    .legal-hero {
+        padding: 60px 22px;
+        margin-bottom: 30px;
+    }
+
+    .legal-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-nav {
+        position: static;
+    }
+
+    .legal-nav-links {
+        display: grid;
+        grid-template-columns: repeat(2,minmax(0,1fr));
+        gap: 4px;
+    }
+
+    .legal-nav a {
+        margin: 0;
+    }
+
+    .legal-content {
+        padding: 28px;
+    }
+}
+
+@media(max-width: 520px) {
+
+    .legal-page {
+        padding: 35px 13px 55px;
+    }
+
+    .legal-hero {
+        padding: 45px 17px;
+        border-radius: 7px;
+    }
+
+    .legal-hero h1 {
+        font-size: 35px;
+    }
+
+    .legal-hero p {
+        font-size: 13px;
+    }
+
+    .legal-eyebrow {
+        font-size: 9px;
+        letter-spacing: 1.7px;
+    }
+
+    .legal-nav-links {
+        grid-template-columns: 1fr;
+    }
+
+    .legal-content {
+        padding: 22px 18px;
+    }
+
+    .legal-section-heading {
+        gap: 10px;
+    }
+
+    .legal-section-number {
+        width: 30px;
+        height: 30px;
+        font-size: 11px;
+    }
+
+    .legal-section h2 {
+        font-size: 17px;
+    }
+
+    .legal-section p,
+    .legal-section li {
+        font-size: 13px;
+    }
+
+    .legal-contact {
+        padding: 23px 19px;
+    }
+
+    .legal-contact h3 {
+        font-size: 19px;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .legal-page *,
+    .legal-page *::before,
+    .legal-page *::after {
+        transition: none !important;
+    }
+}
+</style>
+
+
+<section class="legal-page">
+
+    <div class="legal-container">
+
+        <!-- HERO -->
+
+        <header class="legal-hero">
+
+            <div class="legal-hero-content">
+
+                <div class="legal-eyebrow">
+                    ETERNAL GROUP · LEGAL
+                </div>
+
+                <h1>
+                    Privacy <span>Policy</span>
+                </h1>
+
+                <p>
+                    Your privacy matters to us. Learn how Eternal Group
+                    collects, uses, stores and protects your personal
+                    information across our websites and business services.
+                </p>
+
+                <div class="legal-updated">
+                    <span>◷</span>
+                    Last Updated: 23 December 2026
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- BREADCRUMB -->
+
+        <div class="legal-breadcrumb">
+
+            <a href="{% url 'main:home' %}">Home</a>
+
+            <span>/</span>
+
+            <span>Privacy Policy</span>
+
+        </div>
+
+
+        <!-- MAIN CONTENT -->
+
+        <div class="legal-layout">
+
+
+            <!-- SIDEBAR -->
+
+            <aside class="legal-nav">
+
+                <div class="legal-nav-heading">
+
+                    <span>Information Centre</span>
+
+                    <h3>Legal & Support</h3>
+
+                </div>
+
+                <div class="legal-nav-links">
+
+                    <a href="{% url 'main:privacy_policy' %}"
+                       class="active">
+                        Privacy Policy
+                    </a>
+
+                    <a href="{% url 'main:terms_conditions' %}">
+                        Terms & Conditions
+                    </a>
+
+                    <a href="{% url 'main:cookie_policy' %}">
+                        Cookie Policy
+                    </a>
+
+                    <a href="{% url 'main:disclaimer' %}">
+                        Disclaimer
+                    </a>
+
+                    <a href="{% url 'main:refund_policy' %}">
+                        Refund & Cancellation
+                    </a>
+
+                    <a href="{% url 'main:faqs' %}">
+                        FAQs
+                    </a>
+
+                    <a href="{% url 'main:sitemap' %}">
+                        Sitemap
+                    </a>
+
+                </div>
+
+            </aside>
+
+
+            <!-- POLICY CONTENT -->
+
+            <main class="legal-content">
+
+
+                <div class="legal-intro">
+
+                    <p>
+                        Eternal Group and its associated businesses are
+                        committed to respecting your privacy and handling
+                        personal information responsibly. This policy
+                        describes the information we collect and how it
+                        may be used when you interact with our organisation.
+                    </p>
+
+                </div>
+
+
+                <!-- SECTION 1 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">01</span>
+
+                        <h2>Introduction</h2>
+
+                    </div>
+
+                    <p>
+                        Eternal Group and its associated businesses,
+                        including Eternal Digi, Eternal Pace Tech and
+                        Eternal Homes Infra & Realty, respect your privacy
+                        and are committed to protecting personal
+                        information shared with us.
+                    </p>
+
+                    <p>
+                        This Privacy Policy explains how we collect, use,
+                        store, disclose and protect information when you
+                        visit our websites, contact us, apply for
+                        employment or use our services.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 2 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">02</span>
+
+                        <h2>Information We Collect</h2>
+
+                    </div>
+
+                    <p>
+                        Depending on how you interact with us, we may collect:
+                    </p>
+
+                    <ul>
+
+                        <li>
+                            <strong>Personal information:</strong>
+                            Name, email address, phone number and contact details.
+                        </li>
+
+                        <li>
+                            <strong>Professional information:</strong>
+                            Resume, employment history, qualifications,
+                            skills and experience submitted for recruitment.
+                        </li>
+
+                        <li>
+                            <strong>Business information:</strong>
+                            Company name, business requirements and enquiry details.
+                        </li>
+
+                        <li>
+                            <strong>Property-related information:</strong>
+                            Preferences and enquiry details submitted regarding
+                            real estate services.
+                        </li>
+
+                        <li>
+                            <strong>Technical information:</strong>
+                            IP address, browser type, device information
+                            and website usage data.
+                        </li>
+
+                        <li>
+                            <strong>Communication information:</strong>
+                            Messages, feedback and information provided
+                            through forms or email.
+                        </li>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- SECTION 3 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">03</span>
+
+                        <h2>How We Collect Information</h2>
+
+                    </div>
+
+                    <p>
+                        Information may be collected when you:
+                    </p>
+
+                    <ul>
+
+                        <li>Submit a contact or service enquiry.</li>
+
+                        <li>Apply for a job or submit your resume.</li>
+
+                        <li>Subscribe to newsletters or updates.</li>
+
+                        <li>Contact our team by email or telephone.</li>
+
+                        <li>Visit and interact with our websites.</li>
+
+                        <li>Participate in surveys, promotions or other activities.</li>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- SECTION 4 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">04</span>
+
+                        <h2>How We Use Your Information</h2>
+
+                    </div>
+
+                    <p>
+                        We may use collected information to:
+                    </p>
+
+                    <ul>
+
+                        <li>Respond to enquiries and provide requested services.</li>
+
+                        <li>Evaluate job applications and recruitment requirements.</li>
+
+                        <li>
+                            Provide digital marketing, technology, staffing
+                            and real estate services.
+                        </li>
+
+                        <li>Communicate service updates and relevant information.</li>
+
+                        <li>Improve website performance and user experience.</li>
+
+                        <li>Prevent fraud, misuse and unauthorized activities.</li>
+
+                        <li>Meet applicable legal and regulatory obligations.</li>
+
+                    </ul>
+
+                </section>
+
+
+                <!-- SECTION 5 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">05</span>
+
+                        <h2>Sharing of Information</h2>
+
+                    </div>
+
+                    <p>
+                        We do not sell personal information to third parties.
+                        We may share information where necessary with
+                        authorized Eternal Group business teams, service
+                        providers, recruitment clients where appropriate,
+                        professional advisers and legal authorities when
+                        required by law.
+                    </p>
+
+                    <p>
+                        Information is shared only for legitimate purposes
+                        and subject to appropriate safeguards.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 6 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">06</span>
+
+                        <h2>Data Security</h2>
+
+                    </div>
+
+                    <p>
+                        We use reasonable technical and organizational
+                        measures designed to protect information against
+                        unauthorized access, loss, misuse, alteration or
+                        disclosure. However, no internet transmission or
+                        electronic storage method can be guaranteed to be
+                        completely secure.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 7 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">07</span>
+
+                        <h2>Data Retention</h2>
+
+                    </div>
+
+                    <p>
+                        We retain personal information only for as long as
+                        reasonably necessary for the purposes described in
+                        this policy, including service delivery, recruitment,
+                        recordkeeping and legal compliance.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 8 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">08</span>
+
+                        <h2>Your Privacy Rights</h2>
+
+                    </div>
+
+                    <p>
+                        Subject to applicable laws, you may have rights to
+                        request access to, correction of, deletion of or
+                        information about the processing of your personal
+                        information. You may also withdraw consent where
+                        processing is based on consent.
+                    </p>
+
+                    <p>
+                        To make a request, contact us using the details
+                        provided below.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 9 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">09</span>
+
+                        <h2>Third-Party Websites</h2>
+
+                    </div>
+
+                    <p>
+                        Our websites may contain links to external websites.
+                        We are not responsible for the privacy practices
+                        or content of third-party websites. Please review
+                        their privacy policies separately.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 10 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">10</span>
+
+                        <h2>Children's Privacy</h2>
+
+                    </div>
+
+                    <p>
+                        Our websites and services are not intended to
+                        knowingly collect personal information from
+                        children without appropriate authorization.
+                        If you believe a child has provided personal
+                        information improperly, please contact us.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 11 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">11</span>
+
+                        <h2>International Data Transfers</h2>
+
+                    </div>
+
+                    <p>
+                        Because our business activities may involve India,
+                        the United States and other locations, information
+                        may be processed or stored in different jurisdictions,
+                        subject to applicable legal requirements and
+                        appropriate safeguards.
+                    </p>
+
+                </section>
+
+
+                <!-- SECTION 12 -->
+
+                <section class="legal-section">
+
+                    <div class="legal-section-heading">
+
+                        <span class="legal-section-number">12</span>
+
+                        <h2>Changes to This Policy</h2>
+
+                    </div>
+
+                    <p>
+                        We may update this Privacy Policy from time to time.
+                        Updated versions will be published on this page
+                        with a revised effective or updated date.
+                    </p>
+
+                </section>
+
+
+                <!-- CONTACT SECTION -->
+
+                <div class="legal-contact">
+
+                    <div class="legal-contact-content">
+
+                        <span class="legal-contact-label">
+                            GET IN TOUCH
+                        </span>
+
+                        <h3>13. Contact Us</h3>
+
+                        <p>
+                            For privacy-related questions or requests,
+                            contact Eternal Group.
+                            <br>
+
+                            Email:
+                            <strong>
+info@eternalgroup.com</strong>
+                            <br>
+
+                            Phone:
+                            <strong>
+
++91 90754 23456</strong>
+                            <br>
+
+                           
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BOTTOM NOTE -->
+
+                <div class="legal-bottom-note">
+
+                    <span>!</span>
+
+                    <p>
+                        This Privacy Policy may be revised periodically.
+                        Please revisit this page to review the latest version.
+                    </p>
+
+                </div>
+
+
+            </main>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

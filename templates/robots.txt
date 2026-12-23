@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# Private administration and management pages
+Disallow: /admin/
+Disallow: /accounts/
+Disallow: /manage-services/
+Disallow: /project-manager/
+Disallow: /job-manager/
+Disallow: /candidate-applications/
+Disallow: /contact-enquiries/
+
+# Application verification endpoints
+Disallow: /careers/verify-application/
+Disallow: /contact/verify/
+Disallow: /contact/resend-otp/
+
+# Sitemap
+Sitemap: https://eternalgroup.com/sitemap.xml

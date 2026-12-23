@@ -1,0 +1,991 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block title %}Contact Enquiries | Eternal Group{% endblock %}
+{% block page_title %}Contact Enquiries{% endblock %}
+
+{% block content %}
+
+<style>
+    .ce-page {
+        width: 100%;
+        color: #071b2c;
+    }
+
+    .ce-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 15px;
+        flex-wrap: wrap;
+        margin-bottom: 25px;
+    }
+
+    .ce-heading h2 {
+        font-size: 23px;
+        font-weight: 800;
+        margin: 0 0 6px;
+        color: #071b2c;
+    }
+
+    .ce-heading p {
+        color: #788493;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .ce-stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 16px;
+        margin-bottom: 25px;
+    }
+
+    .ce-stat {
+        background: #fff;
+        border: 1px solid #e9edf1;
+        border-radius: 12px;
+        padding: 20px;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 3px 12px rgba(7, 27, 44, .035);
+    }
+
+    .ce-stat-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 11px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        flex-shrink: 0;
+    }
+
+    .ce-stat-icon.total {
+        background: #edf3f8;
+        color: #071b2c;
+    }
+
+    .ce-stat-icon.unread {
+        background: #fff0ed;
+        color: #c82e28;
+    }
+
+    .ce-stat-icon.read {
+        background: #eaf8f0;
+        color: #16834a;
+    }
+
+    .ce-stat-info span {
+        display: block;
+        font-size: 12px;
+        color: #84909d;
+        margin-bottom: 5px;
+    }
+
+    .ce-stat-info strong {
+        display: block;
+        font-size: 25px;
+        font-weight: 800;
+        color: #071b2c;
+    }
+
+    .ce-toolbar {
+        background: #fff;
+        border: 1px solid #e9edf1;
+        border-radius: 12px;
+        padding: 17px;
+        margin-bottom: 20px;
+    }
+
+    .ce-tabs {
+        display: flex;
+        gap: 9px;
+        flex-wrap: wrap;
+        border-bottom: 1px solid #edf0f3;
+        padding-bottom: 16px;
+        margin-bottom: 16px;
+    }
+
+    .ce-tab {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        padding: 10px 15px;
+        border-radius: 8px;
+        text-decoration: none;
+        color: #64748b;
+        background: #f3f5f7;
+        font-size: 13px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .ce-tab:hover {
+        color: #071b2c;
+        background: #e9eef3;
+    }
+
+    .ce-tab.active {
+        background: #071b2c;
+        color: #fff;
+    }
+
+    .ce-tab-count {
+        min-width: 22px;
+        height: 22px;
+        padding: 0 6px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 20px;
+        background: #fff;
+        color: #071b2c;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .ce-search {
+        display: flex;
+        gap: 10px;
+        width: 100%;
+    }
+
+    .ce-search-input {
+        flex: 1;
+        min-width: 0;
+        height: 43px;
+        border: 1px solid #e1e6eb;
+        border-radius: 8px;
+        padding: 0 14px;
+        outline: none;
+        font-size: 13px;
+        color: #071b2c;
+        background: #fff;
+    }
+
+    .ce-search-input:focus {
+        border-color: #071b2c;
+    }
+
+    .ce-search-btn {
+        height: 43px;
+        border: none;
+        background: #071b2c;
+        color: #fff;
+        padding: 0 20px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+    }
+
+    .ce-search-btn:hover {
+        background: #c82e28;
+    }
+
+    .ce-clear {
+        height: 43px;
+        display: inline-flex;
+        align-items: center;
+        padding: 0 14px;
+        border-radius: 8px;
+        background: #f1f3f5;
+        color: #536170;
+        text-decoration: none;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .ce-list-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+    }
+
+    .ce-list-header h3 {
+        font-size: 16px;
+        font-weight: 800;
+        margin: 0;
+        color: #071b2c;
+    }
+
+    .ce-list-header span {
+        font-size: 12px;
+        color: #87919d;
+    }
+
+    .ce-card {
+        background: #fff;
+        border: 1px solid #e8edf1;
+        border-radius: 12px;
+        margin-bottom: 15px;
+        overflow: hidden;
+        transition: .2s;
+        box-shadow: 0 3px 12px rgba(7, 27, 44, .025);
+    }
+
+    .ce-card:hover {
+        border-color: #cbd5df;
+        box-shadow: 0 5px 18px rgba(7, 27, 44, .06);
+    }
+
+    .ce-card.unread-card {
+        border-left: 4px solid #c82e28;
+        background: #fffefe;
+    }
+
+    .ce-card-main {
+        padding: 19px 20px;
+    }
+
+    .ce-card-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 15px;
+        margin-bottom: 15px;
+    }
+
+    .ce-person {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 0;
+    }
+
+    .ce-avatar {
+        width: 43px;
+        height: 43px;
+        border-radius: 50%;
+        background: #edf2f6;
+        color: #071b2c;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+        font-weight: 800;
+        flex-shrink: 0;
+        text-transform: uppercase;
+    }
+
+    .ce-person-info {
+        min-width: 0;
+    }
+
+    .ce-person-info h4 {
+        font-size: 14px;
+        font-weight: 800;
+        margin: 0 0 5px;
+        color: #071b2c;
+        overflow-wrap: anywhere;
+    }
+
+    .ce-person-info p {
+        margin: 0;
+        font-size: 12px;
+        color: #7e8995;
+        overflow-wrap: anywhere;
+    }
+
+    .ce-status {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 6px 10px;
+        border-radius: 20px;
+        font-size: 11px;
+        font-weight: 800;
+        white-space: nowrap;
+    }
+
+    .ce-status.unread {
+        color: #bd3028;
+        background: #fff0ed;
+    }
+
+    .ce-status.read {
+        color: #16834a;
+        background: #eaf8f0;
+    }
+
+    .ce-details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px 22px;
+        margin-bottom: 14px;
+    }
+
+    .ce-detail {
+        display: flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        color: #687583;
+        overflow-wrap: anywhere;
+    }
+
+    .ce-detail i {
+        color: #c82e28;
+        font-size: 12px;
+    }
+
+    .ce-subject {
+        font-size: 14px;
+        font-weight: 800;
+        color: #071b2c;
+        margin: 0 0 9px;
+        overflow-wrap: anywhere;
+    }
+
+    .ce-message-preview {
+        font-size: 13px;
+        color: #697685;
+        line-height: 1.7;
+        margin: 0;
+        overflow-wrap: anywhere;
+        white-space: pre-wrap;
+    }
+
+    .ce-message-toggle {
+        margin-top: 12px;
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #c82e28;
+        cursor: pointer;
+        border: none;
+        background: transparent;
+        padding: 0;
+    }
+
+    .ce-full-message {
+        margin-top: 12px;
+        padding: 15px;
+        background: #f7f9fb;
+        border-radius: 8px;
+        font-size: 13px;
+        color: #536170;
+        line-height: 1.8;
+        white-space: pre-wrap;
+        overflow-wrap: anywhere;
+    }
+
+    .ce-card-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        padding: 13px 20px;
+        background: #fafbfc;
+        border-top: 1px solid #edf0f3;
+    }
+
+    .ce-action-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        border: 1px solid #dfe5eb;
+        background: #fff;
+        color: #465566;
+        padding: 9px 12px;
+        border-radius: 7px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        transition: .2s;
+    }
+
+    .ce-action-btn:hover {
+        background: #f0f3f6;
+        border-color: #cbd5df;
+    }
+
+    .ce-action-btn.reply {
+        background: #071b2c;
+        color: #fff;
+        border-color: #071b2c;
+    }
+
+    .ce-action-btn.reply:hover {
+        background: #c82e28;
+        border-color: #c82e28;
+    }
+
+    .ce-action-btn.delete {
+        color: #c82e28;
+    }
+
+    .ce-action-btn.delete:hover {
+        background: #fff0ed;
+        border-color: #f3c4bf;
+    }
+
+    .ce-action-btn.mark-read {
+        color: #16834a;
+    }
+
+    .ce-action-btn.mark-unread {
+        color: #c82e28;
+    }
+
+    .ce-reply-panel {
+        display: none;
+        padding: 20px;
+        background: #f8fafc;
+        border-top: 1px solid #edf0f3;
+    }
+
+    .ce-reply-panel.show {
+        display: block;
+    }
+
+    .ce-reply-title {
+        font-size: 14px;
+        font-weight: 800;
+        color: #071b2c;
+        margin-bottom: 14px;
+    }
+
+    .ce-reply-to {
+        font-size: 12px;
+        color: #718096;
+        margin-bottom: 12px;
+    }
+
+    .ce-reply-textarea {
+        width: 100%;
+        min-height: 130px;
+        resize: vertical;
+        border: 1px solid #dfe5eb;
+        background: #fff;
+        border-radius: 8px;
+        padding: 13px;
+        outline: none;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.7;
+        color: #071b2c;
+        box-sizing: border-box;
+    }
+
+    .ce-reply-textarea:focus {
+        border-color: #071b2c;
+    }
+
+    .ce-reply-footer {
+        display: flex;
+        justify-content: flex-end;
+        gap: 9px;
+        margin-top: 12px;
+    }
+
+    .ce-cancel-btn {
+        border: 1px solid #dfe5eb;
+        background: #fff;
+        color: #536170;
+        border-radius: 7px;
+        padding: 10px 16px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .ce-send-btn {
+        border: none;
+        background: #c82e28;
+        color: #fff;
+        border-radius: 7px;
+        padding: 10px 17px;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .ce-send-btn:hover {
+        background: #a9231e;
+    }
+
+    .ce-empty {
+        background: #fff;
+        border: 1px dashed #d9e0e6;
+        border-radius: 12px;
+        padding: 55px 20px;
+        text-align: center;
+    }
+
+    .ce-empty i {
+        font-size: 38px;
+        color: #cbd5df;
+        margin-bottom: 15px;
+    }
+
+    .ce-empty h3 {
+        font-size: 17px;
+        color: #071b2c;
+        margin: 0 0 7px;
+    }
+
+    .ce-empty p {
+        font-size: 13px;
+        color: #8994a0;
+        margin: 0;
+    }
+
+    .ce-empty a {
+        display: inline-block;
+        margin-top: 15px;
+        padding: 10px 17px;
+        border-radius: 7px;
+        background: #071b2c;
+        color: #fff;
+        text-decoration: none;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    @media(max-width: 900px) {
+        .ce-stats {
+            gap: 10px;
+        }
+
+        .ce-stat {
+            padding: 14px;
+        }
+    }
+
+    @media(max-width: 600px) {
+        .ce-stats {
+            grid-template-columns: 1fr;
+        }
+
+        .ce-stat {
+            padding: 14px;
+        }
+
+        .ce-card-main {
+            padding: 15px;
+        }
+
+        .ce-card-top {
+            align-items: flex-start;
+        }
+
+        .ce-person {
+            align-items: flex-start;
+        }
+
+        .ce-details {
+            flex-direction: column;
+            gap: 9px;
+        }
+
+        .ce-card-actions {
+            padding: 12px 15px;
+        }
+
+        .ce-action-btn {
+            flex: 1 1 auto;
+        }
+
+        .ce-search {
+            flex-wrap: wrap;
+        }
+
+        .ce-search-input {
+            flex-basis: 100%;
+        }
+
+        .ce-search-btn,
+        .ce-clear {
+            flex: 1;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .ce-tab {
+            flex: 1;
+            justify-content: center;
+            padding: 10px 8px;
+            font-size: 11px;
+        }
+
+        .ce-status {
+            font-size: 10px;
+        }
+    }
+</style>
+
+<div class="ce-page">
+
+    <!-- PAGE HEADER -->
+    <div class="ce-header">
+        <div class="ce-heading">
+            <h2>Contact Enquiries</h2>
+            <p>Manage website enquiries, respond to visitors and track messages.</p>
+        </div>
+    </div>
+
+    <!-- SUMMARY CARDS -->
+    <div class="ce-stats">
+
+        <div class="ce-stat">
+            <div class="ce-stat-icon total">
+                <i class="fas fa-inbox"></i>
+            </div>
+            <div class="ce-stat-info">
+                <span>Total Enquiries</span>
+                <strong>{{ total_enquiries }}</strong>
+            </div>
+        </div>
+
+        <div class="ce-stat">
+            <div class="ce-stat-icon unread">
+                <i class="fas fa-envelope"></i>
+            </div>
+            <div class="ce-stat-info">
+                <span>Unread Enquiries</span>
+                <strong>{{ unread_enquiries }}</strong>
+            </div>
+        </div>
+
+        <div class="ce-stat">
+            <div class="ce-stat-icon read">
+                <i class="fas fa-envelope-open"></i>
+            </div>
+            <div class="ce-stat-info">
+                <span>Read Enquiries</span>
+                <strong>{{ read_enquiries }}</strong>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- TABS AND SEARCH -->
+    <div class="ce-toolbar">
+
+        <div class="ce-tabs">
+
+            <a href="?status=unread&q={{ search_query|urlencode }}"
+               class="ce-tab {% if selected_tab == 'unread' %}active{% endif %}">
+                <i class="fas fa-envelope"></i>
+                Unread
+                <span class="ce-tab-count">{{ unread_enquiries }}</span>
+            </a>
+
+            <a href="?status=read&q={{ search_query|urlencode }}"
+               class="ce-tab {% if selected_tab == 'read' %}active{% endif %}">
+                <i class="fas fa-envelope-open"></i>
+                Read
+                <span class="ce-tab-count">{{ read_enquiries }}</span>
+            </a>
+
+            <a href="?status=all&q={{ search_query|urlencode }}"
+               class="ce-tab {% if selected_tab == 'all' %}active{% endif %}">
+                <i class="fas fa-inbox"></i>
+                All
+                <span class="ce-tab-count">{{ total_enquiries }}</span>
+            </a>
+
+        </div>
+
+        <form method="GET" class="ce-search">
+
+            <input type="hidden" name="status" value="{{ selected_tab }}">
+
+            <input
+                type="text"
+                name="q"
+                class="ce-search-input"
+                placeholder="Search name, email, phone, subject..."
+                value="{{ search_query }}"
+            >
+
+            <button type="submit" class="ce-search-btn">
+                <i class="fas fa-search"></i> Search
+            </button>
+
+            {% if search_query %}
+                <a href="?status={{ selected_tab }}" class="ce-clear">
+                    <i class="fas fa-times"></i>&nbsp; Clear
+                </a>
+            {% endif %}
+
+        </form>
+
+    </div>
+
+    <!-- ENQUIRY LIST -->
+    <div class="ce-list-header">
+        <h3>
+            {% if selected_tab == "unread" %}
+                Unread Enquiries
+            {% elif selected_tab == "read" %}
+                Read Enquiries
+            {% else %}
+                All Enquiries
+            {% endif %}
+        </h3>
+
+        <span>{{ enquiries|length }} result{{ enquiries|length|pluralize }}</span>
+    </div>
+
+    {% for enquiry in enquiries %}
+
+        <div class="ce-card {% if not enquiry.is_read %}unread-card{% endif %}">
+
+            <div class="ce-card-main">
+
+                <!-- NAME AND STATUS -->
+                <div class="ce-card-top">
+
+                    <div class="ce-person">
+
+                        <div class="ce-avatar">
+                            {{ enquiry.name|first|default:"?" }}
+                        </div>
+
+                        <div class="ce-person-info">
+                            <h4>{{ enquiry.name }}</h4>
+                            <p>{{ enquiry.email }}</p>
+                        </div>
+
+                    </div>
+
+                    {% if enquiry.is_read %}
+                        <span class="ce-status read">
+                            <i class="fas fa-check-circle"></i> Read
+                        </span>
+                    {% else %}
+                        <span class="ce-status unread">
+                            <i class="fas fa-circle"></i> Unread
+                        </span>
+                    {% endif %}
+
+                </div>
+
+                <!-- CONTACT DETAILS -->
+                <div class="ce-details">
+
+                    <div class="ce-detail">
+                        <i class="fas fa-phone"></i>
+                        {{ enquiry.phone|default:"Not provided" }}
+                    </div>
+
+                    <div class="ce-detail">
+                        <i class="fas fa-calendar"></i>
+                        {{ enquiry.created_at|date:"d M Y, h:i A" }}
+                    </div>
+
+                    <div class="ce-detail">
+                        {% if enquiry.email_verified %}
+                            <i class="fas fa-check-circle" style="color:#16834a;"></i>
+                            Email Verified
+                        {% else %}
+                            <i class="fas fa-exclamation-circle"></i>
+                            Email Not Verified
+                        {% endif %}
+                    </div>
+
+                </div>
+
+                <!-- SUBJECT -->
+                <h4 class="ce-subject">
+                    {{ enquiry.subject|default:"General Enquiry" }}
+                </h4>
+
+                <!-- MESSAGE PREVIEW -->
+                <p class="ce-message-preview">
+                    {{ enquiry.message|truncatechars:180 }}
+                </p>
+
+                <!-- FULL MESSAGE -->
+                <button
+                    type="button"
+                    class="ce-message-toggle"
+                    onclick="toggleMessage('message-{{ enquiry.pk }}', this)"
+                >
+                    <i class="fas fa-eye"></i>
+                    View Full Message
+                </button>
+
+                <div id="message-{{ enquiry.pk }}" class="ce-full-message" hidden>
+                    {{ enquiry.message }}
+                </div>
+
+            </div>
+
+            <!-- ACTION BUTTONS -->
+            <div class="ce-card-actions">
+
+                <button
+                    type="button"
+                    class="ce-action-btn reply"
+                    onclick="toggleReply('reply-{{ enquiry.pk }}')"
+                >
+                    <i class="fas fa-reply"></i>
+                    Reply by Email
+                </button>
+
+                {% if enquiry.is_read %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="inquiry_id" value="{{ enquiry.pk }}">
+                        <input type="hidden" name="action" value="mark_unread">
+
+                        <button type="submit" class="ce-action-btn mark-unread">
+                            <i class="fas fa-envelope"></i>
+                            Mark Unread
+                        </button>
+                    </form>
+
+                {% else %}
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        <input type="hidden" name="inquiry_id" value="{{ enquiry.pk }}">
+                        <input type="hidden" name="action" value="mark_read">
+
+                        <button type="submit" class="ce-action-btn mark-read">
+                            <i class="fas fa-envelope-open"></i>
+                            Mark as Read
+                        </button>
+                    </form>
+
+                {% endif %}
+
+                <form method="POST"
+                      onsubmit="return confirm('Are you sure you want to permanently delete this enquiry?');">
+
+                    {% csrf_token %}
+                    <input type="hidden" name="inquiry_id" value="{{ enquiry.pk }}">
+                    <input type="hidden" name="action" value="delete">
+
+                    <button type="submit" class="ce-action-btn delete">
+                        <i class="fas fa-trash-alt"></i>
+                        Delete
+                    </button>
+
+                </form>
+
+            </div>
+
+            <!-- REPLY PANEL -->
+            <div class="ce-reply-panel" id="reply-{{ enquiry.pk }}">
+
+                <div class="ce-reply-title">
+                    <i class="fas fa-paper-plane"></i>
+                    Reply to {{ enquiry.name }}
+                </div>
+
+                <div class="ce-reply-to">
+                    Sending email to: <strong>{{ enquiry.email }}</strong>
+                </div>
+
+                <form method="POST"
+                      onsubmit="return confirm('Send this reply to {{ enquiry.email|escapejs }}?');">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="inquiry_id" value="{{ enquiry.pk }}">
+                    <input type="hidden" name="action" value="reply">
+
+                    <textarea
+                        name="reply_message"
+                        class="ce-reply-textarea"
+                        placeholder="Write your reply here..."
+                        required
+                    ></textarea>
+
+                    <div class="ce-reply-footer">
+
+                        <button
+                            type="button"
+                            class="ce-cancel-btn"
+                            onclick="toggleReply('reply-{{ enquiry.pk }}')"
+                        >
+                            Cancel
+                        </button>
+
+                        <button type="submit" class="ce-send-btn">
+                            <i class="fas fa-paper-plane"></i>
+                            Send Reply
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        <div class="ce-empty">
+
+            {% if selected_tab == "unread" %}
+                <i class="fas fa-envelope-open"></i>
+                <h3>No Unread Enquiries</h3>
+                <p>You're all caught up! New website enquiries will appear here.</p>
+
+            {% elif selected_tab == "read" %}
+                <i class="fas fa-inbox"></i>
+                <h3>No Read Enquiries</h3>
+                <p>Enquiries marked as read will appear here.</p>
+
+            {% else %}
+                <i class="fas fa-inbox"></i>
+                <h3>No Enquiries Found</h3>
+                <p>Website contact enquiries will appear here once submitted.</p>
+            {% endif %}
+
+            {% if search_query %}
+                <a href="?status={{ selected_tab }}">
+                    Clear Search
+                </a>
+            {% endif %}
+
+        </div>
+
+    {% endfor %}
+
+</div>
+
+<script>
+    function toggleMessage(id, button) {
+        const message = document.getElementById(id);
+
+        if (!message) return;
+
+        const isHidden = message.hidden;
+        message.hidden = !isHidden;
+
+        if (isHidden) {
+            button.innerHTML = '<i class="fas fa-eye-slash"></i> Hide Message';
+        } else {
+            button.innerHTML = '<i class="fas fa-eye"></i> View Full Message';
+        }
+    }
+
+    function toggleReply(id) {
+        const panel = document.getElementById(id);
+
+        if (!panel) return;
+
+        panel.classList.toggle('show');
+
+        if (panel.classList.contains('show')) {
+            panel.querySelector('textarea').focus();
+        }
+    }
+</script>
+
+{% endblock %}

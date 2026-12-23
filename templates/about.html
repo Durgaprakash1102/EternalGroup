@@ -1,0 +1,2177 @@
+
+{% extends 'base.html' %}
+{% load static %}
+{% load company_sections %}
+{% block title %}About Eternal Group | Building Today. Shaping Tomorrow.{% endblock %}
+
+{% block meta_description %}
+Get to know Eternal Group, our story, vision, mission, leadership and commitment to responsible growth and meaningful opportunities.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --eg-red: #C82E28;
+    --eg-red-dark: #A9211D;
+    --eg-red-light: #FCEDEA;
+    --eg-navy: #06192D;
+    --eg-navy-light: #102B46;
+    --eg-ivory: #F8F7F4;
+    --eg-white: #FFFFFF;
+    --eg-text: #202020;
+    --eg-muted: #62666B;
+    --eg-border: #E8E8E8;
+    --eg-shadow: 0 22px 60px rgba(6,25,45,.10);
+    --eg-transition: .45s cubic-bezier(.22,.7,.2,1);
+}
+
+.about-page,
+.about-page * {
+    box-sizing: border-box;
+}
+
+.about-page {
+    width: 100%;
+    overflow: clip;
+    background: var(--eg-white);
+    color: var(--eg-text);
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.about-container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.about-section {
+    padding: 105px 0;
+}
+
+.about-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: var(--eg-red);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.2px;
+    text-transform: uppercase;
+    margin-bottom: 19px;
+}
+
+.about-label::before {
+    content: "";
+    width: 30px;
+    height: 2px;
+    background: var(--eg-red);
+}
+
+.about-title {
+    color: var(--eg-navy);
+    font-size: clamp(34px,4.2vw,53px);
+    line-height: 1.13;
+    font-weight: 900;
+    letter-spacing: -1.8px;
+    margin: 0 0 23px;
+}
+
+.about-title span {
+    color: var(--eg-red);
+}
+
+.about-description {
+    color: var(--eg-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 16px;
+}
+
+.about-btn {
+    min-height: 54px;
+    padding: 0 25px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    color: white;
+    background: var(--eg-red);
+    border: 1px solid var(--eg-red);
+    border-radius: 4px;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 850;
+    transition: var(--eg-transition);
+    position: relative;
+    overflow: hidden;
+}
+
+.about-btn:hover {
+    color: white;
+    background: var(--eg-red-dark);
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px rgba(200,46,40,.24);
+}
+
+.about-btn span {
+    transition: transform .3s ease;
+}
+
+.about-btn:hover span {
+    transform: translate(4px,-3px);
+}
+
+/* SHARED SVG ICONS */
+
+.eg-icon {
+    width: 55px;
+    height: 55px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--eg-red);
+    background: var(--eg-red-light);
+    border: 1px solid rgba(200,46,40,.12);
+    border-radius: 14px;
+    transition: var(--eg-transition);
+}
+
+.eg-icon svg {
+    width: 26px;
+    height: 26px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.eg-icon:hover {
+    transform: translateY(-5px);
+    background: var(--eg-red);
+    color: white;
+}
+
+/* HERO */
+
+.about-hero {
+    min-height: 620px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    isolation: isolate;
+    overflow: hidden;
+    background:
+        linear-gradient(90deg,
+            rgba(4,19,36,.97) 0%,
+            rgba(4,19,36,.88) 48%,
+            rgba(4,19,36,.42) 100%),
+        url("{% static 'images/aboutbanner.png' %}") center/cover no-repeat;
+}
+
+.about-hero::before {
+    content: "";
+    position: absolute;
+    width: 650px;
+    height: 650px;
+    right: -260px;
+    top: -260px;
+    border: 1px solid rgba(255,255,255,.12);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 55px rgba(255,255,255,.025),
+        0 0 0 110px rgba(255,255,255,.02);
+    animation: aboutRotate 45s linear infinite;
+    pointer-events: none;
+}
+
+.about-hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 75% 65%,
+        rgba(200,46,40,.18),transparent 35%);
+    pointer-events: none;
+}
+
+.about-hero-inner {
+    width: min(1240px,92%);
+    margin: auto;
+    padding: 110px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.about-hero-content {
+    max-width: 850px;
+    animation: aboutHeroIn 1s ease both;
+}
+
+.about-hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    color: #FF827C;
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2.5px;
+    margin-bottom: 25px;
+}
+
+.about-hero-eyebrow::before {
+    content: "";
+    width: 32px;
+    height: 2px;
+    background: var(--eg-red);
+}
+
+.about-hero h1 {
+    color: white;
+    font-size: clamp(45px,6vw,76px);
+    line-height: 1.1;
+    font-weight: 950;
+    letter-spacing: -3px;
+    margin: 0 0 25px;
+}
+
+.about-hero h1 span {
+    display: block;
+    color: #F05A52;
+}
+
+.about-hero p {
+    max-width: 690px;
+    color: rgba(255,255,255,.84);
+    font-size: 15px;
+    line-height: 1.95;
+    margin: 0 0 18px;
+}
+
+.about-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 13px;
+    margin-top: 28px;
+}
+
+/* WHO WE ARE */
+
+.about-intro {
+    padding: 115px 0;
+    background: white;
+}
+
+.about-intro-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 85px;
+    align-items: center;
+}
+
+.about-intro-visual {
+    position: relative;
+    padding: 0 28px 28px 0;
+}
+
+.about-intro-image {
+    height: 500px;
+    overflow: hidden;
+    background: #e5e8eb;
+    border-radius: 5px;
+    position: relative;
+}
+
+.about-intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 1s ease;
+}
+
+.about-intro-visual:hover img {
+    transform: scale(1.06);
+}
+
+.about-intro-frame {
+    position: absolute;
+    width: 55%;
+    height: 55%;
+    right: 0;
+    bottom: 0;
+    border-right: 7px solid var(--eg-red);
+    border-bottom: 7px solid var(--eg-red);
+    pointer-events: none;
+}
+
+.about-intro-content {
+    max-width: 600px;
+}
+
+/* STORY */
+
+.about-story {
+    background: var(--eg-navy);
+    padding: 110px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.about-story::before {
+    content: "01";
+    position: absolute;
+    right: 3%;
+    top: -100px;
+    color: rgba(255,255,255,.035);
+    font-size: 390px;
+    line-height: 1;
+    font-weight: 950;
+    pointer-events: none;
+}
+
+.about-story-layout {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    align-items: center;
+    gap: 75px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-story .about-label {
+    color: #FF827C;
+}
+
+.about-story .about-title {
+    color: white;
+}
+
+.about-story .about-description {
+    color: rgba(255,255,255,.75);
+}
+
+.about-story-image {
+    height: 470px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 5px;
+    border: 1px solid rgba(255,255,255,.15);
+}
+
+.about-story-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.about-story-image:hover img {
+    transform: scale(1.07);
+}
+
+.about-story-quote {
+    margin-top: 28px;
+    padding: 23px 25px;
+    background: rgba(255,255,255,.07);
+    border-left: 3px solid var(--eg-red);
+    color: white;
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.8;
+}
+
+.about-story-note {
+    margin-top: 28px;
+    color: rgba(255,255,255,.65);
+    font-size: 11px;
+    font-style: italic;
+}
+
+/* VISION AND MISSION */
+
+.about-purpose {
+    padding: 110px 0;
+    background: var(--eg-ivory);
+}
+
+.about-purpose-heading {
+    max-width: 760px;
+    margin-bottom: 50px;
+}
+
+.about-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.about-purpose-card {
+    min-height: 360px;
+    padding: 42px;
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--eg-navy);
+    border-radius: 6px;
+    transition: var(--eg-transition);
+}
+
+.about-purpose-card:nth-child(2) {
+    background: var(--eg-red);
+}
+
+.about-purpose-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--eg-shadow);
+}
+
+.about-purpose-card::after {
+    content: "";
+    position: absolute;
+    width: 310px;
+    height: 310px;
+    right: -155px;
+    bottom: -190px;
+    border: 1px solid rgba(255,255,255,.22);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 45px rgba(255,255,255,.035),
+        0 0 0 90px rgba(255,255,255,.025);
+    z-index: -1;
+    pointer-events: none;
+}
+
+.about-purpose-number {
+    color: rgba(255,255,255,.65);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+}
+
+.about-purpose-icon {
+    width: 75px;
+    height: 75px;
+    display: grid;
+    place-items: center;
+    color: white;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.24);
+    border-radius: 19px;
+    margin-bottom: 25px;
+    transition: var(--eg-transition);
+}
+
+.about-purpose-icon svg {
+    width: 37px;
+    height: 37px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.about-purpose-card:hover .about-purpose-icon {
+    transform: translateY(-5px) scale(1.06);
+    background: rgba(255,255,255,.23);
+}
+
+.about-purpose-card h3 {
+    color: white;
+    font-size: 35px;
+    font-weight: 900;
+    margin: 0 0 17px;
+}
+
+.about-purpose-card p {
+    max-width: 480px;
+    color: rgba(255,255,255,.87);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0;
+}
+
+/* FOUR PRINCIPLES */
+
+.about-principles {
+    padding: 110px 0;
+    background: white;
+}
+
+.about-principles-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 40px;
+    margin-bottom: 55px;
+}
+
+.about-principles-heading > div {
+    max-width: 700px;
+}
+
+.about-principles-heading > p {
+    max-width: 360px;
+}
+
+.about-principles-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    border-top: 1px solid var(--eg-border);
+    border-bottom: 1px solid var(--eg-border);
+}
+
+.about-principle-card {
+    min-height: 300px;
+    padding: 30px 25px;
+    position: relative;
+    border-right: 1px solid var(--eg-border);
+    transition: var(--eg-transition);
+}
+
+.about-principle-card:last-child {
+    border-right: 0;
+}
+
+.about-principle-card:hover {
+    background: var(--eg-ivory);
+    transform: translateY(-5px);
+}
+
+.about-principle-number {
+    display: block;
+    color: var(--eg-red);
+    font-size: 37px;
+    font-weight: 950;
+    letter-spacing: -2px;
+    margin-bottom: 18px;
+}
+
+.about-principle-icon {
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background: var(--eg-red-light);
+    color: var(--eg-red);
+    border-radius: 13px;
+    margin-bottom: 22px;
+    transition: var(--eg-transition);
+}
+
+.about-principle-icon svg {
+    width: 24px;
+    height: 24px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.about-principle-card:hover .about-principle-icon {
+    background: var(--eg-red);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.about-principle-card h3 {
+    color: var(--eg-navy);
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin: 0 0 14px;
+}
+
+.about-principle-card p {
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* LEADERSHIP - ORIGINAL CONTENT */
+
+.about-leadership {
+    padding: 115px 0;
+    background: var(--eg-ivory);
+}
+
+.about-leadership-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    align-items: center;
+    gap: 85px;
+}
+
+.about-founder-visual {
+    position: relative;
+    padding: 0 25px 25px 0;
+}
+
+.about-founder-photo {
+    height: 550px;
+    overflow: hidden;
+    background: #e4e6e9;
+    border-radius: 5px;
+}
+
+.about-founder-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 20%;
+    display: block;
+    transition: transform .8s ease;
+}
+
+.about-founder-visual:hover img {
+    transform: scale(1.05);
+}
+
+.about-founder-accent {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 55%;
+    border-right: 7px solid var(--eg-red);
+    border-bottom: 7px solid var(--eg-red);
+    pointer-events: none;
+}
+
+.about-leadership-content h2 {
+    color: var(--eg-navy);
+    font-size: clamp(38px,4.5vw,58px);
+    font-weight: 950;
+    letter-spacing: -2px;
+    line-height: 1.13;
+    margin: 0 0 25px;
+}
+
+.about-leadership-content h2 span {
+    display: block;
+    color: var(--eg-red);
+}
+
+.about-founder-line {
+    width: 48px;
+    height: 3px;
+    background: var(--eg-red);
+    margin-bottom: 27px;
+}
+
+.about-founder-signature {
+    border-top: 1px solid #dedede;
+    padding-top: 23px;
+    margin-top: 28px;
+}
+
+.about-founder-signature strong {
+    display: block;
+    color: var(--eg-navy);
+    font-size: 21px;
+    font-weight: 900;
+}
+
+.about-founder-signature span {
+    display: block;
+    color: var(--eg-red);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+    text-transform: uppercase;
+    margin-top: 8px;
+}
+
+/* CORE VALUES */
+
+.about-values {
+    padding: 110px 0;
+    background: white;
+}
+
+.about-values-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    gap: 40px;
+    margin-bottom: 50px;
+}
+
+.about-values-heading > div {
+    max-width: 700px;
+}
+
+.about-values-heading > p {
+    max-width: 350px;
+}
+
+.about-values-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 17px;
+}
+
+.about-value-card {
+    min-height: 220px;
+    padding: 29px;
+    background: var(--eg-ivory);
+    border: 1px solid transparent;
+    border-radius: 5px;
+    transition: var(--eg-transition);
+}
+
+.about-value-card:hover {
+    background: white;
+    border-color: rgba(200,46,40,.25);
+    transform: translateY(-7px);
+    box-shadow: var(--eg-shadow);
+}
+
+.about-value-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+.about-value-icon {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--eg-red-light);
+    color: var(--eg-red);
+    border-radius: 14px;
+    transition: var(--eg-transition);
+}
+
+.about-value-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.about-value-card:hover .about-value-icon {
+    background: var(--eg-red);
+    color: white;
+    transform: rotate(-5deg);
+}
+
+.about-value-number {
+    color: #D9DDE2;
+    font-size: 28px;
+    font-weight: 950;
+}
+
+.about-value-card h3 {
+    color: var(--eg-navy);
+    font-size: 18px;
+    font-weight: 900;
+    margin: 0 0 10px;
+}
+
+.about-value-card p {
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* RESPONSIBLE GROWTH */
+
+.about-responsibility {
+    padding: 110px 0;
+    background: var(--eg-ivory);
+}
+
+.about-responsibility-layout {
+    display: grid;
+    grid-template-columns: .85fr 1.15fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.about-responsibility-content {
+    max-width: 520px;
+}
+
+.about-responsibility-cards {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 15px;
+}
+
+.about-responsibility-card {
+    min-height: 190px;
+    padding: 25px 22px;
+    position: relative;
+    overflow: hidden;
+    background: white;
+    border: 1px solid var(--eg-border);
+    border-radius: 7px;
+    transition: var(--eg-transition);
+}
+
+.about-responsibility-card:last-child {
+    grid-column: 1 / -1;
+    min-height: 150px;
+}
+
+.about-responsibility-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(200,46,40,.35);
+    box-shadow: var(--eg-shadow);
+}
+
+.about-responsibility-card::after {
+    content: "";
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    right: -48px;
+    bottom: -55px;
+    border: 1px solid rgba(200,46,40,.12);
+    border-radius: 50%;
+    transition: var(--eg-transition);
+    pointer-events: none;
+}
+
+.about-responsibility-card:hover::after {
+    transform: scale(1.5);
+}
+
+.about-responsibility-card .eg-icon {
+    width: 47px;
+    height: 47px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+}
+
+.about-responsibility-card .eg-icon svg {
+    width: 23px;
+    height: 23px;
+}
+
+.about-responsibility-card h3 {
+    color: var(--eg-navy);
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.4;
+    margin: 0 0 8px;
+}
+
+.about-responsibility-card p {
+    color: var(--eg-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* CULTURE */
+
+.about-culture {
+    padding: 110px 0;
+    background: white;
+}
+
+.about-culture-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-culture-image {
+    height: 470px;
+    overflow: hidden;
+    border-radius: 5px;
+    position: relative;
+}
+
+.about-culture-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.about-culture-image:hover img {
+    transform: scale(1.06);
+}
+
+.about-culture-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 22px 0;
+}
+
+.about-culture-tags span {
+    padding: 11px 14px;
+    background: var(--eg-red-light);
+    color: var(--eg-navy);
+    border-left: 2px solid var(--eg-red);
+    font-size: 11px;
+    font-weight: 800;
+    border-radius: 3px;
+}
+
+.about-culture-tags span::before {
+    content: "✓";
+    color: var(--eg-red);
+    margin-right: 7px;
+    font-weight: 900;
+}
+
+/* LOOKING AHEAD */
+
+.about-future {
+    padding: 110px 0;
+    background: var(--eg-ivory);
+}
+
+.about-future-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+}
+
+.about-future-content {
+    max-width: 630px;
+}
+
+.about-future-image {
+    height: 450px;
+    overflow: hidden;
+    border-radius: 5px;
+    position: relative;
+}
+
+.about-future-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.about-future-image:hover img {
+    transform: scale(1.07);
+}
+
+.about-future-quote {
+    margin-top: 28px;
+    padding: 22px 24px;
+    background: white;
+    border-left: 4px solid var(--eg-red);
+    color: var(--eg-navy);
+    font-size: 15px;
+    font-weight: 850;
+    line-height: 1.8;
+}
+
+/* FINAL CTA */
+
+.about-final-cta {
+    padding: 100px 0;
+    background: white;
+}
+
+.about-cta-box {
+    min-height: 310px;
+    padding: 55px 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+    background: var(--eg-ivory);
+    border: 1px solid var(--eg-border);
+    border-radius: 5px;
+}
+
+.about-cta-box::before {
+    content: "";
+    position: absolute;
+    width: 5px;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--eg-red);
+}
+
+.about-cta-box::after {
+    content: "EG";
+    position: absolute;
+    right: 15px;
+    bottom: -100px;
+    color: rgba(6,25,45,.035);
+    font-size: 230px;
+    font-weight: 950;
+    letter-spacing: -15px;
+    pointer-events: none;
+}
+
+.about-cta-content {
+    max-width: 650px;
+    position: relative;
+    z-index: 1;
+}
+
+.about-cta-content p {
+    color: var(--eg-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+.about-cta-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 18px;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+}
+
+.about-cta-secondary {
+    color: var(--eg-navy);
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: color .3s ease;
+}
+
+.about-cta-secondary:hover {
+    color: var(--eg-red);
+}
+
+/* ANIMATIONS */
+
+@keyframes aboutHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes aboutRotate {
+    from { transform: rotate(0); }
+    to { transform: rotate(360deg); }
+}
+
+.about-page.motion-ready .about-reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition:
+        opacity .75s ease var(--delay,0ms),
+        transform .75s cubic-bezier(.2,.7,.2,1) var(--delay,0ms);
+}
+
+.about-page.motion-ready .about-reveal.about-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1100px) {
+    .about-intro-layout,
+    .about-story-layout,
+    .about-leadership-layout,
+    .about-future-layout,
+    .about-responsibility-layout,
+    .about-culture-layout {
+        gap: 45px;
+    }
+
+    .about-principles-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .about-principle-card:nth-child(2) {
+        border-right: 0;
+    }
+
+    .about-principle-card:nth-child(-n+2) {
+        border-bottom: 1px solid var(--eg-border);
+    }
+
+    .about-principles-heading,
+    .about-values-heading {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 10px;
+    }
+}
+
+@media(max-width:850px) {
+    .about-section,
+    .about-intro,
+    .about-story,
+    .about-purpose,
+    .about-principles,
+    .about-leadership,
+    .about-values,
+    .about-responsibility,
+    .about-culture,
+    .about-future {
+        padding: 80px 0;
+    }
+
+    .about-hero {
+        min-height: 560px;
+    }
+
+    .about-intro-layout,
+    .about-story-layout,
+    .about-leadership-layout,
+    .about-future-layout,
+    .about-responsibility-layout,
+    .about-culture-layout {
+        grid-template-columns: 1fr;
+        gap: 45px;
+    }
+
+    .about-intro-image {
+        height: 400px;
+    }
+
+    .about-story-image,
+    .about-future-image,
+    .about-culture-image {
+        height: 380px;
+    }
+
+    .about-founder-photo {
+        height: 490px;
+        max-width: 520px;
+    }
+
+    .about-cta-box {
+        padding: 42px;
+    }
+}
+
+@media(max-width:600px) {
+    .about-container {
+        width: 90%;
+    }
+
+    .about-hero {
+        min-height: 0;
+        background-position: 60% center;
+    }
+
+    .about-hero-inner {
+        padding: 75px 0 65px;
+    }
+
+    .about-hero h1 {
+        font-size: clamp(38px,10vw,50px);
+        letter-spacing: -1.7px;
+    }
+
+    .about-hero p {
+        font-size: 13px;
+    }
+
+    .about-hero-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .about-hero-actions .about-btn {
+        width: 100%;
+    }
+
+    .about-intro-image {
+        height: 300px;
+    }
+
+    .about-story-image,
+    .about-future-image,
+    .about-culture-image {
+        height: 290px;
+    }
+
+    .about-purpose-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-purpose-card {
+        min-height: 0;
+        padding: 30px;
+    }
+
+    .about-purpose-card h3 {
+        font-size: 29px;
+    }
+
+    .about-purpose-icon {
+        width: 65px;
+        height: 65px;
+    }
+
+    .about-principles-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .about-principle-card {
+        min-height: 250px;
+        padding: 22px 16px;
+    }
+
+    .about-principle-number {
+        font-size: 32px;
+    }
+
+    .about-principle-card h3 {
+        font-size: 15px;
+    }
+
+    .about-principle-card p {
+        font-size: 11px;
+    }
+
+    .about-founder-photo {
+        height: 410px;
+    }
+
+    .about-leadership-content h2 {
+        font-size: 40px;
+    }
+
+    .about-values-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-value-card {
+        min-height: 180px;
+    }
+
+    .about-responsibility-cards {
+        grid-template-columns: 1fr;
+    }
+
+    .about-responsibility-card,
+    .about-responsibility-card:last-child {
+        grid-column: auto;
+        min-height: 155px;
+    }
+
+    .about-culture-tags {
+        gap: 8px;
+    }
+
+    .about-culture-tags span {
+        font-size: 10px;
+        padding: 10px 11px;
+    }
+
+    .about-cta-box {
+        padding: 38px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 30px;
+    }
+
+    .about-cta-box::after {
+        font-size: 140px;
+        bottom: -55px;
+    }
+
+    .about-cta-actions {
+        width: 100%;
+    }
+
+    .about-cta-actions .about-btn {
+        width: 100%;
+    }
+}
+
+@media(max-width:380px) {
+    .about-principles-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .about-principle-card {
+        min-height: 190px;
+        border-right: 0;
+        border-bottom: 1px solid var(--eg-border);
+    }
+
+    .about-principle-card:last-child {
+        border-bottom: 0;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .about-page *,
+    .about-page *::before,
+    .about-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .about-page.motion-ready .about-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="about-page">
+
+    <!-- 1. HERO -->
+    <section class="about-hero">
+        <div class="about-hero-inner">
+            <div class="about-hero-content">
+
+                <span class="about-hero-eyebrow">
+                    GET TO KNOW ETERNAL GROUP
+                </span>
+
+                <h1>
+                    Building Today.
+                    <span>Shaping Tomorrow.</span>
+                </h1>
+
+                <p>
+                    Eternal Group is built on the belief that meaningful progress comes from strong foundations,
+                    forward-thinking ideas and the determination to turn opportunities into lasting achievements.
+                    Bringing together diverse business interests under one organization, we strive to create value
+                    through responsible business practices, professional expertise and a commitment to continuous growth.
+                </p>
+
+                <div class="about-hero-actions">
+                    <a href="#about-intro" class="about-btn">
+                        Explore Our Group <span>↗</span>
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 2. WHO WE ARE -->
+    <section class="about-intro" id="about-intro">
+        <div class="about-container">
+            <div class="about-intro-layout">
+
+                <div class="about-intro-visual about-reveal">
+                    <div class="about-intro-image">
+                        <img src="{% static 'images/who.png' %}"
+                             alt="Eternal Group and its collective vision"
+                             loading="lazy">
+                    </div>
+                    <div class="about-intro-frame"></div>
+                </div>
+
+                <div class="about-intro-content about-reveal">
+                    <span class="about-label">OUR IDENTITY</span>
+
+                    <h2 class="about-title">
+                        A Vision That Brings
+                        <span>Different Possibilities Together.</span>
+                    </h2>
+
+                    <p class="about-description">
+                        Eternal Group represents a collective of businesses and initiatives united by a common approach to growth, opportunity and progress.
+                    </p>
+
+                    <p class="about-description">
+                        We believe every successful organization begins with a clear purpose and grows through the people, partnerships and principles behind it.
+                    </p>
+
+                    <p class="about-description">
+                        Our approach is centered on developing strong business foundations, recognizing emerging opportunities and creating an environment where different capabilities can contribute towards a shared direction.
+                    </p>
+
+                    <p class="about-description">
+                        Rather than being defined by a single industry, Eternal Group reflects an evolving business ecosystem with a broader perspective on enterprise, collaboration and long-term value.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 3. OUR STORY -->
+    <section class="about-story">
+        <div class="about-container">
+            <div class="about-story-layout">
+
+                <div class="about-story-content about-reveal">
+                    <span class="about-label">OUR JOURNEY</span>
+
+                    <h2 class="about-title">
+                        Every Strong Future
+                        <span>Begins with a Purpose.</span>
+                    </h2>
+
+                    <p class="about-description">
+                        Eternal Group's story is about ambition, enterprise and the belief that growth creates new possibilities.
+                    </p>
+
+                    <p class="about-description">
+                        What brings our organization together is not simply the number of businesses we represent, but the purpose of building something that can evolve, adapt and create lasting value.
+                    </p>
+
+                    <p class="about-description">
+                        As our business interests develop, we remain focused on strengthening our foundations, nurturing relationships and pursuing opportunities that align with our long-term direction.
+                    </p>
+
+                    <p class="about-description">
+                        Our journey continues with the same commitment: to move forward with purpose, build with responsibility and create opportunities for the future.
+                    </p>
+
+                    <div class="about-story-quote">
+                        Our journey continues with purpose, responsibility and a commitment to the future.
+                    </div>
+                </div>
+
+                <div class="about-story-image about-reveal">
+                    <img src="{% static 'images/expertise-development.png' %}"
+                         alt="Eternal Group's journey and development"
+                         loading="lazy">
+                </div>
+
+            </div>
+
+            
+        </div>
+    </section>
+
+
+    <!-- 4. VISION AND MISSION -->
+    <section class="about-purpose">
+        <div class="about-container">
+
+            <div class="about-purpose-heading about-reveal">
+                <span class="about-label">OUR PURPOSE</span>
+
+                <h2 class="about-title">
+                    Our Vision &amp; <span>Our Mission.</span>
+                </h2>
+
+                <p class="about-description">
+                    The direction we aspire to build and the purpose that guides our work every day.
+                </p>
+            </div>
+
+            <div class="about-purpose-grid">
+
+                <!-- VISION -->
+                <article class="about-purpose-card about-reveal">
+
+                    <span class="about-purpose-number">01 / OUR VISION</span>
+
+                    <div class="about-purpose-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                            <path d="M12 2v1"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To build an enduring and respected business
+                        group that embraces innovation, creates
+                        meaningful opportunities and contributes
+                        positively to the communities and industries
+                        it serves.
+                    </p>
+
+                </article>
+
+                <!-- MISSION -->
+                <article class="about-purpose-card about-reveal">
+
+                    <span class="about-purpose-number">02 / OUR MISSION</span>
+
+                    <div class="about-purpose-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To empower businesses, people and communities
+                        through responsible enterprise, professional
+                        excellence, collaborative thinking and
+                        continuous development.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- FOUR PRINCIPLES -->
+    <section class="about-principles">
+        <div class="about-container">
+
+            <div class="about-principles-heading about-reveal">
+                <div>
+                    <span class="about-label">WHAT GUIDES US</span>
+
+                    <h2 class="about-title">
+                        Four Principles.
+                        <span>One Shared Direction.</span>
+                    </h2>
+                </div>
+
+                <p class="about-description">
+                    The principles that shape our approach,
+                    influence our decisions and guide our
+                    commitment to meaningful progress.
+                </p>
+            </div>
+
+            <div class="about-principles-grid">
+
+                <article class="about-principle-card about-reveal">
+                    <span class="about-principle-number">01</span>
+
+                    <div class="about-principle-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l4 2"/>
+                            <path d="m16 3 2-2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Entrepreneurial Vision</h3>
+
+                    <p>
+                        Recognizing possibilities, thinking ahead
+                        and turning promising ideas into meaningful
+                        opportunities.
+                    </p>
+                </article>
+
+                <article class="about-principle-card about-reveal">
+                    <span class="about-principle-number">02</span>
+
+                    <div class="about-principle-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="7" height="7" rx="1"/>
+                            <rect x="14" y="3" width="7" height="7" rx="1"/>
+                            <rect x="3" y="14" width="7" height="7" rx="1"/>
+                            <rect x="14" y="14" width="7" height="7" rx="1"/>
+                        </svg>
+                    </div>
+
+                    <h3>Cross-Industry Thinking</h3>
+
+                    <p>
+                        Bringing different perspectives and
+                        capabilities together to approach
+                        opportunities with a broader outlook.
+                    </p>
+                </article>
+
+                <article class="about-principle-card about-reveal">
+                    <span class="about-principle-number">03</span>
+
+                    <div class="about-principle-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 17 9 11l4 4 8-9"/>
+                            <path d="M15 6h6v6"/>
+                            <path d="M3 21h18"/>
+                        </svg>
+                    </div>
+
+                    <h3>Long-Term Value</h3>
+
+                    <p>
+                        Focusing on strong foundations,
+                        responsible decisions and relationships
+                        built to create lasting value.
+                    </p>
+                </article>
+
+                <article class="about-principle-card about-reveal">
+                    <span class="about-principle-number">04</span>
+
+                    <div class="about-principle-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="3"/>
+                            <circle cx="17" cy="9" r="2"/>
+                            <path d="M3 20v-1a6 6 0 0 1 12 0v1"/>
+                            <path d="M16 16a4 4 0 0 1 5 4"/>
+                        </svg>
+                    </div>
+
+                    <h3>Shared Progress</h3>
+
+                    <p>
+                        Believing that collaboration,
+                        collective effort and mutual growth
+                        create stronger outcomes.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LEADERSHIP - EXISTING CONTENT RETAINED -->
+    <section class="about-leadership" id="about-leadership">
+        <div class="about-container">
+            <div class="about-leadership-layout">
+
+                <div class="about-founder-visual about-reveal">
+                    <div class="about-founder-photo">
+                        <img src="{% static 'images/sri-harsha-pasham.webp' %}"
+                             alt="Sri Harsha Pasham, Founder of Eternal Group"
+                             loading="lazy">
+                    </div>
+                    <div class="about-founder-accent"></div>
+                </div>
+
+                <div class="about-leadership-content about-reveal">
+                    <span class="about-label">LEADERSHIP</span>
+
+                    <h2>
+                        Vision that builds.
+                        <span>Leadership that inspires.</span>
+                    </h2>
+
+                    <div class="about-founder-line"></div>
+
+                    <p class="about-description">
+                        Sri Harsha Pasham, founder of Eternal Homes
+                        Infra & Realty and Eternal Group, is a
+                        visionary developer with a passion for
+                        creating homes that offer more than just
+                        shelter—they offer lifestyle, comfort,
+                        and lasting value.
+                    </p>
+
+                    <p class="about-description">
+                        With a sharp eye for design and an unwavering
+                        focus on customer satisfaction, he ensures
+                        every project reflects quality, elegance,
+                        and thoughtful planning. Under his leadership,
+                        Eternal Homes has become a trusted name in
+                        boutique real estate, known for low-density,
+                        design-forward communities like Sentience Villas.
+                    </p>
+
+                    <p class="about-description">
+                        With a commitment to transparency and excellence,
+                        the group continues to build its presence
+                        across diverse business sectors.
+                    </p>
+
+                    <div class="about-founder-signature">
+                        <strong>Sri Harsha Pasham</strong>
+                        <span>Founder · Eternal Group</span>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- CORE VALUES -->
+    <section class="about-values">
+        <div class="about-container">
+
+            <div class="about-values-heading about-reveal">
+                <div>
+                    <span class="about-label">THE PRINCIPLES THAT GUIDE US</span>
+
+                    <h2 class="about-title">
+                        The Values Behind
+                        <span>Everything We Build.</span>
+                    </h2>
+                </div>
+
+                <p class="about-description">
+                    Our values shape our decisions, influence our relationships and guide the way we approach every opportunity.
+                </p>
+            </div>
+
+            <div class="about-values-grid">
+
+                <!-- INTEGRITY -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">01</span>
+                    </div>
+                    <h3>Integrity</h3>
+                    <p>
+                        We believe in honesty, transparency
+                        and doing what is right in every
+                        business relationship.
+                    </p>
+                </article>
+
+                <!-- EXCELLENCE -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="6"/>
+                                <path d="m8.2 13-1.2 9 5-3 5 3-1.2-9"/>
+                                <path d="m9.5 8 1.7 1.7L15 6"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">02</span>
+                    </div>
+                    <h3>Excellence</h3>
+                    <p>
+                        We pursue quality, professionalism
+                        and consistent improvement in
+                        everything we undertake.
+                    </p>
+                </article>
+
+                <!-- INNOVATION -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M9 18h6"/>
+                                <path d="M10 22h4"/>
+                                <path d="M8 14a7 7 0 1 1 8 0c-.9.7-1 1.5-1 2H9c0-.5-.1-1.3-1-2Z"/>
+                                <path d="M12 2v2"/>
+                                <path d="m4.9 4.9 1.4 1.4"/>
+                                <path d="M19.1 4.9l-1.4 1.4"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">03</span>
+                    </div>
+                    <h3>Innovation</h3>
+                    <p>
+                        We remain open to new ideas,
+                        emerging possibilities and better
+                        ways of creating value.
+                    </p>
+                </article>
+
+                <!-- COLLABORATION -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">04</span>
+                    </div>
+                    <h3>Collaboration</h3>
+                    <p>
+                        We value shared knowledge,
+                        mutual respect and relationships
+                        built on trust.
+                    </p>
+                </article>
+
+                <!-- GROWTH -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M3 17 9 11l4 4 8-9"/>
+                                <path d="M15 6h6v6"/>
+                                <path d="M3 21h18"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">05</span>
+                    </div>
+                    <h3>Growth</h3>
+                    <p>
+                        We believe in learning, adapting
+                        and creating sustainable
+                        opportunities for the future.
+                    </p>
+                </article>
+
+                <!-- RESPONSIBILITY -->
+                <article class="about-value-card about-reveal">
+                    <div class="about-value-top">
+                        <div class="about-value-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z"/>
+                            </svg>
+                        </div>
+                        <span class="about-value-number">06</span>
+                    </div>
+                    <h3>Responsibility</h3>
+                    <p>
+                        We recognize the importance of our
+                        commitments to customers, employees,
+                        partners and society.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- RESPONSIBLE GROWTH -->
+    <section class="about-responsibility">
+        <div class="about-container">
+
+            <div class="about-responsibility-layout">
+
+                <div class="about-responsibility-content about-reveal">
+
+                    <span class="about-label">OUR RESPONSIBILITY</span>
+
+                    <h2 class="about-title">
+                        Growth with Purpose.
+                        <span>Progress with Responsibility.</span>
+                    </h2>
+
+                    <p class="about-description">
+                        We believe the success of an organization should
+                        be reflected not only in its business achievements,
+                        but also in the responsibility it demonstrates
+                        towards the people and communities connected to it.
+                    </p>
+
+                    <p class="about-description">
+                        Our approach encourages:
+                    </p>
+
+                    <p class="about-description">
+                        We aspire to make responsible business practices
+                        an integral part of our long-term growth.
+                    </p>
+
+                </div>
+
+                <div class="about-responsibility-cards">
+
+                    <!-- ETHICAL BUSINESS -->
+                    <article class="about-responsibility-card about-reveal">
+                        <div class="eg-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                                <path d="m9 12 2 2 4-4"/>
+                            </svg>
+                        </div>
+                        <h3>Ethical Business Practices</h3>
+                        <p>
+                            Ethical business practices and transparency.
+                        </p>
+                    </article>
+
+                    <!-- RELATIONSHIPS -->
+                    <article class="about-responsibility-card about-reveal">
+                        <div class="eg-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M22 21v-2a4 4 0 0 0-3-3.87"/>
+                                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                            </svg>
+                        </div>
+                        <h3>Meaningful Relationships</h3>
+                        <p>
+                            Respectful relationships with customers and partners.
+                        </p>
+                    </article>
+
+                    <!-- PEOPLE DEVELOPMENT -->
+                    <article class="about-responsibility-card about-reveal">
+                        <div class="eg-icon">
+                            <svg viewBox="0 0 24 24">
+                                <circle cx="12" cy="8" r="4"/>
+                                <path d="M5 21v-2a7 7 0 0 1 14 0v2"/>
+                                <path d="m16 5 2-2 2 2"/>
+                            </svg>
+                        </div>
+                        <h3>People Development</h3>
+                        <p>
+                            Professional development and employee growth.
+                        </p>
+                    </article>
+
+                    <!-- RESOURCE MANAGEMENT -->
+                    <article class="about-responsibility-card about-reveal">
+                        <div class="eg-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 3v18"/>
+                                <path d="M5 7h14"/>
+                                <path d="m7 7-4 7h8L7 7Z"/>
+                                <path d="m17 7-4 7h8l-4-7Z"/>
+                                <path d="M5 21h14"/>
+                            </svg>
+                        </div>
+                        <h3>Responsible Resource Management</h3>
+                        <p>
+                            Responsible resource management.
+                        </p>
+                    </article>
+
+                    <!-- COMMUNITY -->
+                    <article class="about-responsibility-card about-reveal">
+                        <div class="eg-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M12 21s-8-4.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6.5-8 11-8 11Z"/>
+                                <path d="M8 12h8"/>
+                                <path d="M12 8v8"/>
+                            </svg>
+                        </div>
+                        <h3>Community Contribution</h3>
+                        <p>
+                            Positive contributions to the communities we serve.
+                        </p>
+                    </article>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- OUR CULTURE -->
+    <section class="about-culture">
+        <div class="about-container">
+
+            <div class="about-culture-layout">
+
+                <div class="about-culture-image about-reveal">
+                    <img src="{% static 'images/culture.png' %}"
+                         alt="People and collaboration at Eternal Group"
+                         loading="lazy">
+                </div>
+
+                <div class="about-culture-content about-reveal">
+
+                    <span class="about-label">LIFE AT ETERNAL</span>
+
+                    <h2 class="about-title">
+                        A Culture Where People and
+                        <span>Ideas Move Forward.</span>
+                    </h2>
+
+                    <p class="about-description">
+                        We believe people are at the heart of every successful organization.
+                    </p>
+
+                    <p class="about-description">
+                        Our workplace philosophy encourages individuals to contribute ideas,
+                        take ownership, learn continuously and collaborate towards common goals.
+                    </p>
+
+                    <p class="about-description">We value:</p>
+
+                    <div class="about-culture-tags">
+                        <span>Open communication</span>
+                        <span>Mutual respect</span>
+                        <span>Continuous learning</span>
+                        <span>Individual accountability</span>
+                        <span>Team collaboration</span>
+                        <span>Professional development</span>
+                    </div>
+
+                    <p class="about-description">
+                        We aim to create an environment where people feel encouraged to grow and contribute meaningfully.
+                    </p>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- LOOKING AHEAD -->
+    <section class="about-future">
+        <div class="about-container">
+
+            <div class="about-future-layout">
+
+                <div class="about-future-content about-reveal">
+
+                    <span class="about-label">THE ROAD AHEAD</span>
+
+                    <h2 class="about-title">
+                        Our Future Is Built on
+                        <span>What We Create Today.</span>
+                    </h2>
+
+                    <p class="about-description">
+                        The world of business continues to evolve, creating new possibilities and challenges.
+                        At Eternal Group, we see the future as an opportunity to strengthen our capabilities,
+                        embrace new ideas and build meaningful relationships.
+                    </p>
+
+                    <p class="about-description">
+                        Our focus remains on developing our organization responsibly,
+                        recognizing emerging opportunities and creating lasting value
+                        through our collective efforts.
+                    </p>
+
+                    <div class="about-future-quote">
+                        The journey continues. The possibilities are endless.
+                    </div>
+
+                </div>
+
+                <div class="about-future-image about-reveal">
+                    <img src="{% static 'images/shaping.png' %}"
+                         alt="Eternal Group looking towards the future"
+                         loading="lazy">
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+{% show_clients "all" %}
+{% show_testimonials "all" %}
+    <!-- FINAL CTA -->
+    <section class="about-final-cta">
+        <div class="about-container">
+
+            <div class="about-cta-box about-reveal">
+
+                <div class="about-cta-content">
+
+                    <span class="about-label">
+                        BE PART OF THE ETERNAL JOURNEY
+                    </span>
+
+                    <h2 class="about-title">
+                        Be Part of the
+                        <span>Eternal Journey.</span>
+                    </h2>
+
+                    <p>
+                        Whether you're a potential partner, customer, professional
+                        or organization exploring new opportunities, we'd love to connect with you.
+                    </p>
+
+                </div>
+
+                <div class="about-cta-actions">
+
+                    <a href="/contact/" class="about-btn">
+                        Connect With Us <span>↗</span>
+                    </a>
+
+                    <a href="/businesses/" class="about-cta-secondary">
+                        Explore Our Businesses ↗
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".about-page");
+
+    if (!page) return;
+
+    const reducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reducedMotion) return;
+
+    const elements = page.querySelectorAll(".about-reveal");
+
+    page.classList.add("motion-ready");
+
+    elements.forEach(function (element, index) {
+        element.style.setProperty(
+            "--delay",
+            (index % 3) * 90 + "ms"
+        );
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(function (element) {
+            element.classList.add("about-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries, observerInstance) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("about-visible");
+                    observerInstance.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    elements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+});
+</script>
+{% endblock %}

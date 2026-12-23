@@ -1,0 +1,572 @@
+
+{% load static %}
+
+<aside class="admin-sidebar" id="adminSidebar">
+
+    <!-- BRAND -->
+    <div class="sidebar-brand">
+        <div class="sidebar-logo">
+            <img src="{% static 'images/EternalLogo.png' %}" alt="Eternal Group">
+        </div>
+
+        <div class="sidebar-brand-text">
+            <span>ETERNAL GROUP</span>
+            <small>ADMINISTRATION PORTAL</small>
+        </div>
+    </div>
+
+    <!-- NAVIGATION -->
+    <nav class="sidebar-nav">
+
+        <!-- WORKSPACE -->
+        <div class="sidebar-section">WORKSPACE</div>
+ <a href="{% url 'main:home' %}"
+   class="sidebar-link {% if request.resolver_match.url_name == 'home' %}active{% endif %}">
+    <i class="fas fa-home"></i>
+    <span>Home</span>
+</a>
+        <a href="{% url 'accounts:dashboard' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">
+            <i class="fas fa-gauge-high"></i>
+            <span>Dashboard</span>
+        </a>
+
+        <!-- WEBSITE MANAGEMENT -->
+        <!-- Visible to all logged-in employees -->
+        <div class="sidebar-section">WEBSITE MANAGEMENT</div>
+
+        <a href="{% url 'main:service_manager' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'service_manager' %}active{% endif %}">
+            <i class="fas fa-layer-group"></i>
+            <span>Services</span>
+        </a>
+
+        <a href="{% url 'main:project_manager' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'project_manager' %}active{% endif %}">
+            <i class="fas fa-diagram-project"></i>
+            <span>Projects</span>
+        </a>
+        <a href="{% url 'main:project_enquiries_manager' %}"
+   class="sidebar-link">
+    <i class="fas fa-envelope-open-text"></i>
+    <span>Project Enquiries</span>
+</a>
+
+        <a href="{% url 'main:industry_manager' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'industry_manager' %}active{% endif %}">
+            <i class="fas fa-industry"></i>
+            <span>Industries</span>
+        </a>
+
+        <a href="{% url 'main:contact_enquiries' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'contact_enquiries' %}active{% endif %}">
+            <i class="fas fa-envelope-open-text"></i>
+            <span>Contact Enquiries</span>
+        </a>
+
+        <a href="{% url 'main:blog_manage' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'blog_manage' %}active{% endif %}">
+            <i class="fas fa-book"></i>
+            <span>Blogs</span>
+        </a>
+
+        <!-- RECRUITMENT -->
+        <!-- Visible to all logged-in employees -->
+        <div class="sidebar-section">RECRUITMENT</div>
+
+        <a href="{% url 'main:job_manager' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'job_manager' or request.resolver_match.url_name == 'job_create' or request.resolver_match.url_name == 'job_edit' or request.resolver_match.url_name == 'job_delete' %}active{% endif %}">
+            <i class="fas fa-briefcase"></i>
+            <span>Job Postings</span>
+        </a>
+
+        <a href="{% url 'main:candidate_applications' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'candidate_applications' or request.resolver_match.url_name == 'application_review' %}active{% endif %}">
+            <i class="fas fa-user-check"></i>
+            <span>Candidate Applications</span>
+        </a>
+
+        <!-- EMPLOYEE MANAGEMENT -->
+        <!-- Only superusers can see these two links -->
+        {% if request.user.is_superuser %}
+
+            <div class="sidebar-section">EMPLOYEE MANAGEMENT</div>
+
+            <a href="{% url 'accounts:employee_list' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'employee_list' or request.resolver_match.url_name == 'employee_edit' or request.resolver_match.url_name == 'employee_toggle_status' %}active{% endif %}">
+                <i class="fas fa-users"></i>
+                <span>All Employees</span>
+            </a>
+
+            <a href="{% url 'accounts:employee_create' %}"
+               class="sidebar-link {% if request.resolver_match.url_name == 'employee_create' %}active{% endif %}">
+                <i class="fas fa-user-plus"></i>
+                <span>Add Employee</span>
+            </a>
+            <a href="{% url 'main:clients_testimonials_manager' %}"
+   class="sidebar-link">
+    <i class="fas fa-users"></i>
+    <span>Clients & Testimonials</span>
+</a>
+
+        {% endif %}
+
+        <!-- ACCOUNT -->
+        <div class="sidebar-section">ACCOUNT</div>
+
+        <a href="{% url 'accounts:change_password' %}"
+           class="sidebar-link {% if request.resolver_match.url_name == 'change_password' %}active{% endif %}">
+            <i class="fas fa-key"></i>
+            <span>Change Password</span>
+        </a>
+
+    </nav>
+
+    <!-- USER FOOTER -->
+    <div class="sidebar-footer">
+
+        <div class="sidebar-user">
+
+            <div class="sidebar-avatar">
+                {{ request.user.first_name|first|default:request.user.username|first|upper }}
+            </div>
+
+            <div class="sidebar-user-info">
+                <strong>
+                    {{ request.user.get_full_name|default:request.user.username }}
+                </strong>
+
+                <small>
+                    {% if request.user.is_superuser %}
+                        Super Administrator
+                    {% else %}
+                        Employee Account
+                    {% endif %}
+                </small>
+            </div>
+
+            <span class="online-indicator"></span>
+
+        </div>
+
+        <form method="POST" action="{% url 'accounts:logout' %}">
+            {% csrf_token %}
+
+            <button type="submit" class="sidebar-logout">
+                <i class="fas fa-right-from-bracket"></i>
+                <span>Sign Out</span>
+            </button>
+        </form>
+
+        <div class="sidebar-copyright">
+            © {% now "Y" %} Eternal Group
+        </div>
+
+    </div>
+
+</aside>
+
+<!-- MOBILE OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+
+<style>
+
+/* ROOT VARIABLES */
+
+:root {
+    --sidebar-bg: #071B2C;
+    --sidebar-bg-light: #0B2438;
+    --sidebar-red: #C82E28;
+    --sidebar-red-dark: #A9211D;
+    --sidebar-text: #C3D0DC;
+    --sidebar-muted: #8298AC;
+    --sidebar-border: rgba(255,255,255,.09);
+}
+
+/* SIDEBAR */
+
+.admin-sidebar {
+    width: 285px;
+    height: 100vh;
+    height: 100dvh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: var(--sidebar-bg);
+    color: #fff;
+    border-right: 1px solid rgba(255,255,255,.06);
+    transition: transform .3s ease;
+    box-shadow: 5px 0 25px rgba(0,0,0,.08);
+}
+
+/* BRAND */
+
+.sidebar-brand {
+    flex-shrink: 0;
+    padding: 25px 22px 24px;
+    border-bottom: 1px solid var(--sidebar-border);
+}
+
+.sidebar-logo {
+    width: 100%;
+    height: 82px;
+    padding: 10px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border-radius: 14px;
+}
+
+.sidebar-logo img {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 17px;
+}
+
+.sidebar-brand-text span {
+    color: #fff;
+    font-size: 14px;
+    font-weight: 850;
+    letter-spacing: 2px;
+}
+
+.sidebar-brand-text small {
+    color: #94A8BA;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1.8px;
+}
+
+/* NAVIGATION */
+
+.sidebar-nav {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 16px 13px 25px;
+    scrollbar-width: thin;
+    scrollbar-color: #34485B transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar {
+    width: 4px;
+}
+
+.sidebar-nav::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.sidebar-nav::-webkit-scrollbar-thumb {
+    background: #34485B;
+    border-radius: 10px;
+}
+
+/* SECTION LABELS */
+
+.sidebar-section {
+    padding: 0 12px;
+    margin: 25px 0 11px;
+    color: var(--sidebar-muted);
+    font-size: 10px;
+    font-weight: 850;
+    letter-spacing: 1.7px;
+}
+
+.sidebar-section:first-child {
+    margin-top: 13px;
+}
+
+/* NAV LINKS */
+
+.sidebar-link {
+    min-height: 46px;
+    padding: 0 13px;
+    margin-bottom: 5px;
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    position: relative;
+    color: var(--sidebar-text);
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 650;
+    border-radius: 8px;
+    transition: background .22s ease,
+                color .22s ease,
+                transform .22s ease;
+}
+
+.sidebar-link i {
+    width: 19px;
+    flex-shrink: 0;
+    text-align: center;
+    font-size: 15px;
+    color: #91A7BA;
+    transition: color .2s ease;
+}
+
+.sidebar-link span {
+    flex: 1;
+}
+
+.sidebar-link:hover {
+    background: rgba(255,255,255,.07);
+    color: #fff;
+    transform: translateX(3px);
+}
+
+.sidebar-link:hover i {
+    color: #fff;
+}
+
+/* ACTIVE LINK */
+
+.sidebar-link.active {
+    background: linear-gradient(
+        105deg,
+        var(--sidebar-red),
+        var(--sidebar-red-dark)
+    );
+    color: #fff;
+    box-shadow: 0 5px 14px rgba(200,46,40,.20);
+}
+
+.sidebar-link.active i {
+    color: #fff;
+}
+
+/* FOOTER */
+
+.sidebar-footer {
+    flex-shrink: 0;
+    padding: 17px 18px 15px;
+    border-top: 1px solid var(--sidebar-border);
+    background: #061726;
+}
+
+/* USER */
+
+.sidebar-user {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 16px;
+}
+
+.sidebar-avatar {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    border-radius: 10px;
+    background: #FCEBEA;
+    color: #BD2927;
+    font-size: 15px;
+    font-weight: 850;
+}
+
+.sidebar-user-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.sidebar-user-info strong {
+    display: block;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.sidebar-user-info small {
+    display: block;
+    margin-top: 5px;
+    color: #92A7B9;
+    font-size: 10px;
+}
+
+.online-indicator {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+    background: #38C98B;
+    box-shadow: 0 0 8px rgba(56,201,139,.5);
+}
+
+/* LOGOUT */
+
+.sidebar-footer form {
+    margin: 0;
+}
+
+.sidebar-logout {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 13px;
+    border: 1px solid rgba(255,255,255,.1);
+    border-radius: 8px;
+    background: rgba(255,255,255,.035);
+    color: #F3AAA6;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    text-align: left;
+    transition: .2s;
+}
+
+.sidebar-logout i {
+    width: 17px;
+    text-align: center;
+}
+
+.sidebar-logout:hover {
+    color: #fff;
+    background: rgba(200,46,40,.2);
+    border-color: rgba(200,46,40,.4);
+}
+
+/* COPYRIGHT */
+
+.sidebar-copyright {
+    margin-top: 13px;
+    text-align: center;
+    color: #71879A;
+    font-size: 10px;
+}
+
+/* MOBILE OVERLAY */
+
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(2,12,22,.55);
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 900px) {
+
+    .admin-sidebar {
+        width: 285px;
+        max-width: 85vw;
+        transform: translateX(-100%);
+    }
+
+    .admin-sidebar.open {
+        transform: translateX(0);
+    }
+
+    .sidebar-overlay.show {
+        display: block;
+        opacity: 1;
+    }
+
+    body.sidebar-open {
+        overflow: hidden;
+    }
+}
+
+@media(max-height: 650px) {
+
+    .sidebar-brand {
+        padding-top: 15px;
+        padding-bottom: 15px;
+    }
+
+    .sidebar-logo {
+        height: 60px;
+    }
+
+    .sidebar-brand-text {
+        margin-top: 10px;
+    }
+
+    .sidebar-section {
+        margin-top: 17px;
+    }
+
+    .sidebar-footer {
+        padding-top: 12px;
+        padding-bottom: 10px;
+    }
+}
+
+</style>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const sidebar = document.getElementById("adminSidebar");
+    const overlay = document.getElementById("sidebarOverlay");
+
+    function closeSidebar() {
+        sidebar?.classList.remove("open");
+        overlay?.classList.remove("show");
+        document.body.classList.remove("sidebar-open");
+    }
+
+    function toggleSidebar() {
+        sidebar?.classList.toggle("open");
+        overlay?.classList.toggle("show");
+
+        document.body.classList.toggle(
+            "sidebar-open",
+            sidebar?.classList.contains("open")
+        );
+    }
+
+    const toggleButton = document.getElementById("sidebarToggle");
+
+    toggleButton?.addEventListener("click", toggleSidebar);
+
+    overlay?.addEventListener("click", closeSidebar);
+
+    sidebar?.querySelectorAll(".sidebar-link").forEach(function (link) {
+        link.addEventListener("click", function () {
+            if (window.innerWidth <= 900) {
+                closeSidebar();
+            }
+        });
+    });
+
+    window.addEventListener("resize", function () {
+        if (window.innerWidth > 900) {
+            closeSidebar();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (event.key === "Escape") {
+            closeSidebar();
+        }
+    });
+
+});
+</script>

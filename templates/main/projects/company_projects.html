@@ -1,0 +1,243 @@
+
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ company.name }} Projects | Eternal Group{% endblock %}
+
+{% block meta_description %}
+Explore projects and achievements delivered by {{ company.name }}.
+{% endblock %}
+
+{% block content %}
+
+<style>
+.company-projects-page {
+    background: #f5f7fa;
+    padding: 75px 5%;
+    font-family: "DM Sans", Arial, sans-serif;
+}
+
+.company-projects-container {
+    max-width: 1400px;
+    margin: auto;
+}
+
+.company-projects-heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.company-projects-heading span {
+    color: #a9211d;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.company-projects-heading h1 {
+    color: #0b1f35;
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 900;
+    margin: 12px 0;
+}
+
+.company-projects-heading p {
+    color: #6b7c93;
+    max-width: 650px;
+    margin: auto;
+    line-height: 1.8;
+}
+
+.company-projects-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.company-project-card {
+    background: white;
+    border: 1px solid #e7ebf0;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: .3s;
+}
+
+.company-project-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 38px rgba(11,31,53,.10);
+}
+
+.company-project-image {
+    height: 245px;
+    background: #e9edf2;
+    overflow: hidden;
+}
+
+.company-project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .4s;
+}
+
+.company-project-card:hover img {
+    transform: scale(1.05);
+}
+
+.company-project-placeholder {
+    height: 100%;
+    display: grid;
+    place-items: center;
+    color: #a9211d;
+    font-size: 45px;
+    font-weight: 900;
+}
+
+.company-project-content {
+    padding: 24px;
+}
+
+.company-project-content h2 {
+    color: #0b1f35;
+    font-size: 21px;
+    margin: 0 0 12px;
+    font-weight: 800;
+}
+
+.company-project-content p {
+    color: #718096;
+    font-size: 14px;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.company-project-link {
+    color: #a9211d;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.company-project-empty {
+    grid-column: 1 / -1;
+    background: white;
+    border-radius: 14px;
+    padding: 55px 20px;
+    text-align: center;
+    color: #718096;
+}
+
+.company-project-back {
+    display: inline-block;
+    margin-top: 35px;
+    padding: 13px 22px;
+    background: #a9211d;
+    color: white;
+    border-radius: 7px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.company-project-back:hover {
+    background: #861a17;
+}
+
+@media(max-width: 950px) {
+    .company-projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media(max-width: 600px) {
+    .company-projects-page {
+        padding: 50px 16px;
+    }
+
+    .company-projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .company-project-image {
+        height: 220px;
+    }
+}
+</style>
+
+<section class="company-projects-page">
+    <div class="company-projects-container">
+
+        <div class="company-projects-heading">
+            <span>Our Portfolio</span>
+
+            <h1>{{ company.name }} Projects</h1>
+
+            <p>
+                Explore the projects, solutions and achievements
+                delivered by {{ company.name }}.
+            </p>
+        </div>
+
+        <div class="company-projects-grid">
+
+            {% for project in projects %}
+
+            <article class="company-project-card">
+
+                <a href="{% url 'main:project_detail' company_slug=company.slug project_slug=project.slug %}"
+                   style="text-decoration:none;">
+
+                    <div class="company-project-image">
+
+                        {% if project.featured_image %}
+                            <img src="{{ project.featured_image.url }}"
+                                 alt="{{ project.title }}">
+                        {% else %}
+                            <div class="company-project-placeholder">
+                                {{ project.title|slice:":1"|upper }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="company-project-content">
+
+                        <h2>{{ project.title }}</h2>
+
+                        <p>
+                            {{ project.short_description|truncatewords:24 }}
+                        </p>
+
+                        <span class="company-project-link">
+                            Explore Project →
+                        </span>
+
+                    </div>
+
+                </a>
+
+            </article>
+
+            {% empty %}
+
+            <div class="company-project-empty">
+                <h3>No projects available</h3>
+                <p>
+                    Projects from {{ company.name }} will appear here
+                    once they are published.
+                </p>
+            </div>
+
+            {% endfor %}
+
+        </div>
+
+        <a href="{% url 'main:project_index' %}"
+           class="company-project-back">
+            ← View All Projects
+        </a>
+
+    </div>
+</section>
+
+{% endblock %}

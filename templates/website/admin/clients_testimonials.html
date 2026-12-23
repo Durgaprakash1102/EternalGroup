@@ -1,0 +1,1449 @@
+
+{% extends "accounts/admin_base.html" %}
+
+{% block content %}
+
+<style>
+:root {
+    --ct-navy: #0b1f35;
+    --ct-red: #a9211d;
+    --ct-red-light: #fdeceb;
+    --ct-bg: #f3f5f9;
+    --ct-border: #e4e9f0;
+    --ct-muted: #6b7c93;
+    --ct-text: #17283d;
+    --ct-green: #187443;
+}
+
+.ct-page {
+    width: 100%;
+    min-height: 100vh;
+    padding: 30px 24px 55px;
+    box-sizing: border-box;
+    background: var(--ct-bg);
+    color: var(--ct-text);
+    font-family: "DM Sans", "Open Sans", Arial, sans-serif;
+}
+
+.ct-container { width: 100%; margin: auto; }
+
+.ct-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+
+.ct-header h1 {
+    margin: 0 0 6px;
+    color: var(--ct-navy);
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.ct-header p {
+    margin: 0;
+    color: var(--ct-muted);
+    font-size: 14px;
+}
+
+/* Statistics */
+
+.ct-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 22px;
+}
+
+.ct-stat {
+    padding: 17px 19px;
+    background: #fff;
+    border: 1px solid var(--ct-border);
+    border-radius: 12px;
+}
+
+.ct-stat span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--ct-muted);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .5px;
+}
+
+.ct-stat strong {
+    color: var(--ct-red);
+    font-size: 27px;
+    font-weight: 900;
+}
+
+/* Main panel */
+
+.ct-panel {
+    overflow: hidden;
+    background: #fff;
+    border: 1px solid var(--ct-border);
+    border-radius: 14px;
+    box-shadow: 0 10px 30px rgba(11,31,53,.06);
+}
+
+.ct-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    background: #f8fafc;
+    border-bottom: 1px solid var(--ct-border);
+}
+
+.ct-tab {
+    padding: 16px 23px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: transparent;
+    color: var(--ct-muted);
+    font-size: 14px;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.ct-tab:hover { color: var(--ct-navy); }
+
+.ct-tab.active {
+    color: var(--ct-red);
+    background: #fff;
+    border-bottom-color: var(--ct-red);
+}
+
+.ct-tab-content {
+    display: none;
+    padding: 27px;
+}
+
+.ct-tab-content.active { display: block; }
+
+/* Form / list switch */
+
+.ct-mode-switch {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 23px;
+}
+
+.ct-mode-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 19px;
+    border: 1px solid var(--ct-border);
+    border-radius: 9px;
+    background: #fff;
+    color: var(--ct-muted);
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ct-mode-btn svg {
+    width: 17px;
+    height: 17px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ct-mode-btn.active {
+    color: #fff;
+    background: var(--ct-red);
+    border-color: var(--ct-red);
+    box-shadow: 0 5px 15px rgba(169,33,29,.18);
+}
+
+.ct-mode-panel { display: none; }
+.ct-mode-panel.active { display: block; }
+
+/* Section headings */
+
+.ct-section-heading { margin-bottom: 19px; }
+
+.ct-section-heading h2 {
+    margin: 0 0 6px;
+    color: var(--ct-navy);
+    font-size: 22px;
+    font-weight: 850;
+}
+
+.ct-section-heading p {
+    margin: 0;
+    color: var(--ct-muted);
+    font-size: 13px;
+}
+
+/* Forms */
+
+.ct-form {
+    padding: 24px;
+    border: 1px solid var(--ct-border);
+    border-radius: 12px;
+    background: #fff;
+}
+
+.ct-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+}
+
+.ct-field { min-width: 0; }
+.ct-field.full { grid-column: 1 / -1; }
+
+.ct-field label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--ct-navy);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.ct-field input,
+.ct-field select,
+.ct-field textarea {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px 14px;
+    border: 1px solid #d7dee8;
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--ct-text);
+    font-family: inherit;
+    font-size: 14px;
+}
+
+.ct-field input:focus,
+.ct-field select:focus,
+.ct-field textarea:focus {
+    border-color: var(--ct-red);
+    box-shadow: 0 0 0 3px rgba(169,33,29,.09);
+}
+
+.ct-field textarea {
+    min-height: 125px;
+    resize: vertical;
+}
+
+.ct-field input[type="checkbox"] {
+    width: auto;
+    accent-color: var(--ct-red);
+}
+
+.ct-field input[type="file"] {
+    padding: 10px;
+    border-style: dashed;
+}
+
+.ct-field .errorlist {
+    margin: 6px 0 0;
+    padding-left: 17px;
+    color: #b42318;
+    font-size: 12px;
+}
+
+.ct-checkbox-field {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 45px;
+}
+
+.ct-checkbox-field label { margin: 0; }
+
+.ct-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.ct-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 12px 19px;
+    border: 0;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.ct-primary { background: var(--ct-red); color: #fff; }
+.ct-primary:hover { background: #8e1b18; color: #fff; }
+
+.ct-secondary { background: #e8edf3; color: #33445a; }
+.ct-secondary:hover { background: #dce3ec; color: #17283d; }
+
+/* Search and filters */
+
+.ct-filters {
+    display: grid;
+    grid-template-columns: minmax(220px, 1fr) minmax(170px, 220px) minmax(150px, 190px);
+    gap: 12px;
+    margin: 20px 0 17px;
+}
+
+.ct-search-wrap { position: relative; }
+
+.ct-search-icon {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #8795a8;
+    font-size: 16px;
+    pointer-events: none;
+}
+
+.ct-search,
+.ct-filter {
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 11px 13px;
+    border: 1px solid var(--ct-border);
+    border-radius: 8px;
+    outline: none;
+    background: #fff;
+    color: var(--ct-text);
+    font-family: inherit;
+    font-size: 13px;
+}
+
+.ct-search { padding-left: 40px; }
+
+.ct-search:focus,
+.ct-filter:focus {
+    border-color: var(--ct-red);
+    box-shadow: 0 0 0 3px rgba(169,33,29,.07);
+}
+
+.ct-result-count {
+    margin: 0 0 12px;
+    color: var(--ct-muted);
+    font-size: 12px;
+}
+
+/* Tables */
+
+.ct-table-wrap {
+    max-height: 58vh;
+    overflow: auto;
+    border: 1px solid var(--ct-border);
+    border-radius: 11px;
+}
+
+.ct-table {
+    width: 100%;
+    min-width: 760px;
+    border-collapse: collapse;
+}
+
+.ct-table th,
+.ct-table td {
+    padding: 13px 15px;
+    border-bottom: 1px solid #edf0f4;
+    text-align: left;
+    vertical-align: middle;
+    font-size: 13px;
+}
+
+.ct-table th {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    background: #f7f9fc;
+    color: var(--ct-muted);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: .5px;
+    text-transform: uppercase;
+}
+
+.ct-table tbody tr:hover { background: #fafbfd; }
+
+.ct-logo,
+.ct-avatar {
+    width: 43px;
+    height: 43px;
+    border: 1px solid var(--ct-border);
+    border-radius: 8px;
+    object-fit: cover;
+    background: #f3f5f8;
+}
+
+.ct-avatar { border-radius: 50%; }
+
+.ct-fallback {
+    display: grid;
+    width: 43px;
+    height: 43px;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--ct-red-light);
+    color: var(--ct-red);
+    font-weight: 850;
+}
+
+.ct-person-name {
+    color: var(--ct-navy);
+    font-weight: 800;
+}
+
+.ct-subtext {
+    display: block;
+    margin-top: 4px;
+    color: var(--ct-muted);
+    font-size: 11px;
+}
+
+.ct-status {
+    display: inline-block;
+    padding: 5px 10px;
+    border-radius: 20px;
+    background: #e9f8ef;
+    color: var(--ct-green);
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ct-status.inactive {
+    background: #fff0ef;
+    color: #b42318;
+}
+
+.ct-featured {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    background: #fff6df;
+    color: #946200;
+    font-size: 10px;
+    font-weight: 800;
+}
+
+.ct-row-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.ct-row-actions form { margin: 0; }
+
+.ct-icon-btn {
+    display: inline-flex;
+    width: 35px;
+    height: 35px;
+    align-items: center;
+    justify-content: center;
+    border: 0;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+}
+
+.ct-icon-btn svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ct-edit { background: #eef3f9; color: #2c4a6e; }
+.ct-edit:hover { background: #dce7f3; }
+
+.ct-delete { background: #fff0ef; color: #b42318; }
+.ct-delete:hover { background: #ffe2e0; }
+
+.ct-empty {
+    padding: 35px 15px !important;
+    text-align: center !important;
+    color: var(--ct-muted);
+}
+
+.ct-message {
+    margin-bottom: 15px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    background: #edf8f0;
+    color: #176b3a;
+    font-size: 13px;
+}
+
+.ct-no-results {
+    display: none;
+    padding: 24px;
+    text-align: center;
+    color: var(--ct-muted);
+    font-size: 13px;
+}
+
+@media(max-width: 950px) {
+    .ct-stats { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media(max-width: 650px) {
+    .ct-page { padding: 20px 12px 40px; }
+    .ct-header { align-items: flex-start; flex-direction: column; }
+    .ct-header h1 { font-size: 24px; }
+    .ct-tab-content { padding: 17px; }
+    .ct-form { padding: 17px; }
+    .ct-form-grid { grid-template-columns: 1fr; }
+    .ct-field.full { grid-column: auto; }
+    .ct-filters { grid-template-columns: 1fr; }
+    .ct-mode-btn { flex: 1; justify-content: center; }
+    .ct-tab { flex: 1; padding: 13px 10px; font-size: 12px; }
+}
+</style>
+
+
+<section class="ct-page">
+<div class="ct-container">
+
+    <header class="ct-header">
+        <div>
+            <h1>Clients & Testimonials</h1>
+            <p>Manage client logos, customer feedback and company testimonials.</p>
+        </div>
+    </header>
+
+    {% if messages %}
+        {% for message in messages %}
+            <div class="ct-message">{{ message }}</div>
+        {% endfor %}
+    {% endif %}
+
+    <!-- STATISTICS -->
+    <div class="ct-stats">
+
+        <div class="ct-stat">
+            <span>Total Clients</span>
+            <strong>{{ total_clients }}</strong>
+        </div>
+
+        <div class="ct-stat">
+            <span>Active Clients</span>
+            <strong>{{ active_clients }}</strong>
+        </div>
+
+        <div class="ct-stat">
+            <span>Total Testimonials</span>
+            <strong>{{ total_testimonials }}</strong>
+        </div>
+
+        <div class="ct-stat">
+            <span>Active Testimonials</span>
+            <strong>{{ active_testimonials }}</strong>
+        </div>
+
+    </div>
+
+
+    <div class="ct-panel">
+
+        <!-- MAIN TABS -->
+        <div class="ct-tabs">
+
+            <button type="button"
+                    class="ct-tab active"
+                    data-tab="clients">
+                Clients
+            </button>
+
+            <button type="button"
+                    class="ct-tab"
+                    data-tab="testimonials">
+                Testimonials
+            </button>
+
+        </div>
+
+
+        <!-- ================================= -->
+        <!-- CLIENTS -->
+        <!-- ================================= -->
+
+        <section class="ct-tab-content active" id="clients-tab">
+
+            <div class="ct-mode-switch" data-mode-group="clients">
+
+                <button type="button"
+                        class="ct-mode-btn active"
+                        data-mode="form">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+
+                    {% if editing_client %}Edit Client{% else %}Add Client{% endif %}
+
+                </button>
+
+                <button type="button"
+                        class="ct-mode-btn"
+                        data-mode="list">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                    </svg>
+
+                    Added Clients
+
+                </button>
+
+            </div>
+
+
+            <!-- CLIENT FORM -->
+            <div class="ct-mode-panel active"
+                 data-mode-panel="form"
+                 data-group="clients">
+
+                <div class="ct-section-heading">
+                    <h2>
+                        {% if editing_client %}
+                            Edit Client
+                        {% else %}
+                            Add New Client
+                        {% endif %}
+                    </h2>
+
+                    <p>Add a company client logo and its details.</p>
+                </div>
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      class="ct-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden" name="action" value="save_client">
+
+                    <input type="hidden"
+                           name="client_id"
+                           value="{% if editing_client %}{{ editing_client.pk }}{% endif %}">
+
+                    <div class="ct-form-grid">
+
+                        {% for field in client_form %}
+
+                            <div class="ct-field {% if field.name == 'website' %}full{% endif %}">
+
+                                {% if field.field.widget.input_type == "checkbox" %}
+
+                                    <div class="ct-checkbox-field">
+                                        {{ field }}
+                                        <label for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+                                    </div>
+
+                                {% else %}
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+
+                                    {{ field }}
+
+                                {% endif %}
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="ct-actions">
+
+                        <button type="submit" class="ct-button ct-primary">
+                            {% if editing_client %}
+                                Update Client
+                            {% else %}
+                                Save Client
+                            {% endif %}
+                        </button>
+
+                        {% if editing_client %}
+                            <a href="{% url 'main:clients_testimonials_manager' %}?tab=clients"
+                               class="ct-button ct-secondary">
+                                Cancel
+                            </a>
+                        {% endif %}
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- CLIENT LIST -->
+            <div class="ct-mode-panel"
+                 data-mode-panel="list"
+                 data-group="clients">
+
+                <div class="ct-section-heading">
+                    <h2>All Clients</h2>
+                    <p>Search, filter and manage your registered clients.</p>
+                </div>
+
+                <div class="ct-filters">
+
+                    <div class="ct-search-wrap">
+                        <span class="ct-search-icon">⌕</span>
+
+                        <input type="search"
+                               class="ct-search"
+                               data-table="clients"
+                               placeholder="Search client name or company...">
+                    </div>
+
+                    <select class="ct-filter"
+                            data-company-filter="clients">
+
+                        <option value="">All Companies</option>
+                        <option value="eternal_group">Eternal Group</option>
+                        <option value="eternal_digi">Eternal Digi</option>
+                        <option value="eternal_infra">Eternal Homes Infra & Realty</option>
+                        <option value="eternalpace">Eternalpace Technologies</option>
+
+                    </select>
+
+                    <select class="ct-filter"
+                            data-status-filter="clients">
+
+                        <option value="">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+
+                    </select>
+
+                </div>
+
+                <p class="ct-result-count" id="clients-count">
+                    Showing {{ clients|length }} clients
+                </p>
+
+                <div class="ct-table-wrap">
+
+                    <table class="ct-table" id="clients-table">
+
+                        <thead>
+                            <tr>
+                                <th>Logo</th>
+                                <th>Client</th>
+                                <th>Company</th>
+                                <th>Website</th>
+                                <th>Order</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        {% for obj in clients %}
+
+                            <tr data-search="{{ obj.name|lower }} {{ obj.get_company_display|lower }}"
+                                data-company="{{ obj.company|lower }}"
+                                data-status="{% if obj.is_active %}active{% else %}inactive{% endif %}">
+
+                                <td>
+                                    {% if obj.logo %}
+                                        <img src="{{ obj.logo.url }}"
+                                             alt="{{ obj.name }}"
+                                             class="ct-logo">
+                                    {% else %}
+                                        <div class="ct-fallback">
+                                            {{ obj.name|slice:":1"|upper }}
+                                        </div>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="ct-person-name">
+                                        {{ obj.name }}
+                                    </span>
+                                </td>
+
+                                <td>{{ obj.get_company_display }}</td>
+
+                                <td>
+                                    {% if obj.website %}
+                                        <a href="{{ obj.website }}"
+                                           target="_blank"
+                                           rel="noopener">
+                                            Visit website
+                                        </a>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ obj.display_order }}</td>
+
+                                <td>
+                                    <span class="ct-status {% if not obj.is_active %}inactive{% endif %}">
+                                        {{ obj.is_active|yesno:"Active,Inactive" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="ct-row-actions">
+
+                                        <a class="ct-icon-btn ct-edit"
+                                           href="?edit_client={{ obj.pk }}&tab=clients"
+                                           title="Edit">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                            </svg>
+
+                                        </a>
+
+                                        <form method="post"
+                                              onsubmit="return confirm('Delete this client?');">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden"
+                                                   name="action"
+                                                   value="delete_client">
+
+                                            <input type="hidden"
+                                                   name="client_id"
+                                                   value="{{ obj.pk }}">
+
+                                            <button type="submit"
+                                                    class="ct-icon-btn ct-delete"
+                                                    title="Delete">
+
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V4h8v2"/>
+                                                    <path d="M19 6l-1 14H6L5 6"/>
+                                                    <path d="M10 11v6M14 11v6"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7" class="ct-empty">
+                                    No clients added yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="ct-no-results" id="clients-no-results">
+                    No clients match your search or filters.
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================================= -->
+        <!-- TESTIMONIALS -->
+        <!-- ================================= -->
+
+        <section class="ct-tab-content" id="testimonials-tab">
+
+            <div class="ct-mode-switch" data-mode-group="testimonials">
+
+                <button type="button"
+                        class="ct-mode-btn active"
+                        data-mode="form">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+
+                    {% if editing_testimonial %}
+                        Edit Testimonial
+                    {% else %}
+                        Add Testimonial
+                    {% endif %}
+
+                </button>
+
+                <button type="button"
+                        class="ct-mode-btn"
+                        data-mode="list">
+
+                    <svg viewBox="0 0 24 24">
+                        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/>
+                    </svg>
+
+                    Added Testimonials
+
+                </button>
+
+            </div>
+
+
+            <!-- TESTIMONIAL FORM -->
+            <div class="ct-mode-panel active"
+                 data-mode-panel="form"
+                 data-group="testimonials">
+
+                <div class="ct-section-heading">
+                    <h2>
+                        {% if editing_testimonial %}
+                            Edit Testimonial
+                        {% else %}
+                            Add New Testimonial
+                        {% endif %}
+                    </h2>
+
+                    <p>Add customer feedback and ratings for a company.</p>
+                </div>
+
+                <form method="post"
+                      enctype="multipart/form-data"
+                      class="ct-form">
+
+                    {% csrf_token %}
+
+                    <input type="hidden"
+                           name="action"
+                           value="save_testimonial">
+
+                    <input type="hidden"
+                           name="testimonial_id"
+                           value="{% if editing_testimonial %}{{ editing_testimonial.pk }}{% endif %}">
+
+                    <div class="ct-form-grid">
+
+                        {% for field in testimonial_form %}
+
+                            <div class="ct-field {% if field.name == 'message' %}full{% endif %}">
+
+                                {% if field.field.widget.input_type == "checkbox" %}
+
+                                    <div class="ct-checkbox-field">
+                                        {{ field }}
+                                        <label for="{{ field.id_for_label }}">
+                                            {{ field.label }}
+                                        </label>
+                                    </div>
+
+                                {% else %}
+
+                                    <label for="{{ field.id_for_label }}">
+                                        {{ field.label }}
+                                    </label>
+
+                                    {{ field }}
+
+                                {% endif %}
+
+                                {{ field.errors }}
+
+                            </div>
+
+                        {% endfor %}
+
+                    </div>
+
+                    <div class="ct-actions">
+
+                        <button type="submit" class="ct-button ct-primary">
+
+                            {% if editing_testimonial %}
+                                Update Testimonial
+                            {% else %}
+                                Save Testimonial
+                            {% endif %}
+
+                        </button>
+
+                        {% if editing_testimonial %}
+
+                            <a href="{% url 'main:clients_testimonials_manager' %}?tab=testimonials"
+                               class="ct-button ct-secondary">
+                                Cancel
+                            </a>
+
+                        {% endif %}
+
+                    </div>
+
+                </form>
+
+            </div>
+
+
+            <!-- TESTIMONIAL LIST -->
+            <div class="ct-mode-panel"
+                 data-mode-panel="list"
+                 data-group="testimonials">
+
+                <div class="ct-section-heading">
+                    <h2>All Testimonials</h2>
+                    <p>Search and filter customer testimonials by company, rating and status.</p>
+                </div>
+
+                <div class="ct-filters">
+
+                    <div class="ct-search-wrap">
+                        <span class="ct-search-icon">⌕</span>
+
+                        <input type="search"
+                               class="ct-search"
+                               data-table="testimonials"
+                               placeholder="Search name, organization or feedback...">
+                    </div>
+
+                    <select class="ct-filter"
+                            data-company-filter="testimonials">
+
+                        <option value="">All Companies</option>
+                        <option value="eternal_group">Eternal Group</option>
+                        <option value="eternal_digi">Eternal Digi</option>
+                        <option value="eternal_infra">Eternal Homes Infra & Realty</option>
+                        <option value="eternalpace">Eternalpace Technologies</option>
+
+                    </select>
+
+                    <select class="ct-filter"
+                            data-status-filter="testimonials">
+
+                        <option value="">All Statuses</option>
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+
+                    </select>
+
+                </div>
+
+                <p class="ct-result-count" id="testimonials-count">
+                    Showing {{ testimonials|length }} testimonials
+                </p>
+
+                <div class="ct-table-wrap">
+
+                    <table class="ct-table" id="testimonials-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Company</th>
+                                <th>Organization</th>
+                                <th>Rating</th>
+                                <th>Featured</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                        {% for obj in testimonials %}
+
+                            <tr data-search="{{ obj.client_name|lower }} {{ obj.organization|lower }} {{ obj.designation|lower }} {{ obj.message|lower }} {{ obj.get_company_display|lower }}"
+                                data-company="{{ obj.company|lower }}"
+                                data-status="{% if obj.is_active %}active{% else %}inactive{% endif %}">
+
+                                <td>
+                                    <div style="display:flex;align-items:center;gap:10px;">
+
+                                        {% if obj.client_photo %}
+
+                                            <img src="{{ obj.client_photo.url }}"
+                                                 alt="{{ obj.client_name }}"
+                                                 class="ct-avatar">
+
+                                        {% else %}
+
+                                            <div class="ct-fallback"
+                                                 style="border-radius:50%;">
+                                                {{ obj.client_name|slice:":1"|upper }}
+                                            </div>
+
+                                        {% endif %}
+
+                                        <div>
+                                            <span class="ct-person-name">
+                                                {{ obj.client_name }}
+                                            </span>
+
+                                            <span class="ct-subtext">
+                                                {{ obj.designation|default:"Customer" }}
+                                            </span>
+                                        </div>
+
+                                    </div>
+                                </td>
+
+                                <td>{{ obj.get_company_display }}</td>
+
+                                <td>{{ obj.organization|default:"—" }}</td>
+
+                                <td>★ {{ obj.rating }}/5</td>
+
+                                <td>
+                                    {% if obj.is_featured %}
+                                        <span class="ct-featured">Featured</span>
+                                    {% else %}
+                                        —
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    <span class="ct-status {% if not obj.is_active %}inactive{% endif %}">
+                                        {{ obj.is_active|yesno:"Active,Inactive" }}
+                                    </span>
+                                </td>
+
+                                <td>
+                                    <div class="ct-row-actions">
+
+                                        <a class="ct-icon-btn ct-edit"
+                                           href="?edit_testimonial={{ obj.pk }}&tab=testimonials"
+                                           title="Edit">
+
+                                            <svg viewBox="0 0 24 24">
+                                                <path d="M12 20h9"/>
+                                                <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/>
+                                            </svg>
+
+                                        </a>
+
+                                        <form method="post"
+                                              onsubmit="return confirm('Delete this testimonial?');">
+
+                                            {% csrf_token %}
+
+                                            <input type="hidden"
+                                                   name="action"
+                                                   value="delete_testimonial">
+
+                                            <input type="hidden"
+                                                   name="testimonial_id"
+                                                   value="{{ obj.pk }}">
+
+                                            <button type="submit"
+                                                    class="ct-icon-btn ct-delete"
+                                                    title="Delete">
+
+                                                <svg viewBox="0 0 24 24">
+                                                    <path d="M3 6h18"/>
+                                                    <path d="M8 6V4h8v2"/>
+                                                    <path d="M19 6l-1 14H6L5 6"/>
+                                                    <path d="M10 11v6M14 11v6"/>
+                                                </svg>
+
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+                                </td>
+
+                            </tr>
+
+                        {% empty %}
+
+                            <tr>
+                                <td colspan="7" class="ct-empty">
+                                    No testimonials added yet.
+                                </td>
+                            </tr>
+
+                        {% endfor %}
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="ct-no-results" id="testimonials-no-results">
+                    No testimonials match your search or filters.
+                </div>
+
+            </div>
+
+        </section>
+
+    </div>
+
+</div>
+</section>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const tabs = document.querySelectorAll(".ct-tab");
+
+    const tabContents = {
+        clients: document.getElementById("clients-tab"),
+        testimonials: document.getElementById("testimonials-tab")
+    };
+
+    const params = new URLSearchParams(window.location.search);
+
+    const editingClient = params.has("edit_client");
+    const editingTestimonial = params.has("edit_testimonial");
+
+
+    /* ==================================
+       MAIN TAB SWITCHING
+    ================================== */
+
+    function activateTab(name) {
+
+        tabs.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.tab === name
+            );
+        });
+
+        Object.entries(tabContents).forEach(([key, panel]) => {
+            if (panel) {
+                panel.classList.toggle("active", key === name);
+            }
+        });
+
+        sessionStorage.setItem("ct_active_tab", name);
+    }
+
+
+    /* ==================================
+       FORM / LIST SWITCHING
+    ================================== */
+
+    function activateMode(group, mode) {
+
+        const switcher = document.querySelector(
+            `.ct-mode-switch[data-mode-group="${group}"]`
+        );
+
+        const buttons = switcher
+            ? switcher.querySelectorAll(".ct-mode-btn")
+            : [];
+
+        const panels = document.querySelectorAll(
+            `.ct-mode-panel[data-group="${group}"]`
+        );
+
+        buttons.forEach(button => {
+            button.classList.toggle(
+                "active",
+                button.dataset.mode === mode
+            );
+        });
+
+        panels.forEach(panel => {
+            panel.classList.toggle(
+                "active",
+                panel.dataset.modePanel === mode
+            );
+        });
+
+        sessionStorage.setItem("ct_mode_" + group, mode);
+    }
+
+
+    /* Main tab click events */
+
+    tabs.forEach(button => {
+
+        button.addEventListener("click", function () {
+            activateTab(this.dataset.tab);
+        });
+
+    });
+
+
+    /* Form / list click events */
+
+    document.querySelectorAll(".ct-mode-switch").forEach(switcher => {
+
+        const group = switcher.dataset.modeGroup;
+
+        switcher.querySelectorAll(".ct-mode-btn").forEach(button => {
+
+            button.addEventListener("click", function () {
+
+                activateMode(group, this.dataset.mode);
+
+            });
+
+        });
+
+    });
+
+
+    /* ==================================
+       SEARCH AND FILTERS
+    ================================== */
+
+    function filterTable(group) {
+
+        const searchInput = document.querySelector(
+            `.ct-search[data-table="${group}"]`
+        );
+
+        const companySelect = document.querySelector(
+            `[data-company-filter="${group}"]`
+        );
+
+        const statusSelect = document.querySelector(
+            `[data-status-filter="${group}"]`
+        );
+
+        const table = document.getElementById(group + "-table");
+        const count = document.getElementById(group + "-count");
+        const noResults = document.getElementById(group + "-no-results");
+
+        if (!table || !searchInput || !companySelect || !statusSelect) {
+            return;
+        }
+
+        const rows = Array.from(
+            table.querySelectorAll("tbody tr[data-search]")
+        );
+
+        function applyFilters() {
+
+            const search = searchInput.value.trim().toLowerCase();
+            const company = companySelect.value.toLowerCase();
+            const status = statusSelect.value.toLowerCase();
+
+            let visible = 0;
+
+            rows.forEach(row => {
+
+                const text = row.dataset.search || "";
+                const rowCompany = row.dataset.company || "";
+                const rowStatus = row.dataset.status || "";
+
+                const matchesSearch = text.includes(search);
+                const matchesCompany = !company || rowCompany === company;
+                const matchesStatus = !status || rowStatus === status;
+
+                const show =
+                    matchesSearch &&
+                    matchesCompany &&
+                    matchesStatus;
+
+                row.style.display = show ? "" : "none";
+
+                if (show) visible++;
+
+            });
+
+            if (count) {
+                count.textContent = `Showing ${visible} ${group}`;
+            }
+
+            if (noResults) {
+                noResults.style.display =
+                    visible === 0 ? "block" : "none";
+            }
+
+            table.parentElement.style.display =
+                visible === 0 ? "none" : "block";
+        }
+
+        searchInput.addEventListener("input", applyFilters);
+        companySelect.addEventListener("change", applyFilters);
+        statusSelect.addEventListener("change", applyFilters);
+
+        applyFilters();
+    }
+
+    filterTable("clients");
+    filterTable("testimonials");
+
+
+    /* ==================================
+       INITIAL PAGE STATE
+       EDIT MODE TAKES PRIORITY
+    ================================== */
+
+    if (editingClient) {
+
+        // Always open Clients tab and Client form
+        activateTab("clients");
+        activateMode("clients", "form");
+
+    }
+    else if (editingTestimonial) {
+
+        // Always open Testimonials tab and Testimonial form
+        activateTab("testimonials");
+        activateMode("testimonials", "form");
+
+    }
+    else {
+
+        // Restore saved tab only when not editing
+        const initialTab =
+            params.get("tab") ||
+            sessionStorage.getItem("ct_active_tab") ||
+            "clients";
+
+        activateTab(initialTab);
+
+        // Restore saved form/list modes
+        ["clients", "testimonials"].forEach(group => {
+
+            const savedMode =
+                sessionStorage.getItem("ct_mode_" + group) || "form";
+
+            activateMode(group, savedMode);
+
+        });
+
+    }
+
+});
+</script>
+
+{% endblock %}

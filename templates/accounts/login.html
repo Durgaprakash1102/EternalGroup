@@ -1,0 +1,66 @@
+{% extends "accounts/base_auth.html" %}
+
+{% block title %}Login | Eternal Group{% endblock %}
+
+{% block content %}
+
+<h2>Welcome Back</h2>
+
+<p class="auth-subtitle">
+    Sign in to access your Eternal Group dashboard.
+</p>
+
+<form method="POST" novalidate>
+
+    {% csrf_token %}
+
+    {% for field in form %}
+
+        <div class="form-group">
+
+            <label for="{{ field.id_for_label }}">
+                {{ field.label }}
+            </label>
+
+            {{ field }}
+
+            {% for error in field.errors %}
+                <div class="field-errors">
+                    {{ error }}
+                </div>
+            {% endfor %}
+
+        </div>
+
+    {% endfor %}
+
+    {% if form.non_field_errors %}
+        <div class="auth-alert">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+    <button class="auth-btn" type="submit">
+        Sign In
+        <i class="fas fa-arrow-right"></i>
+    </button>
+
+</form>
+
+<div class="auth-links">
+
+    <a href="{% url 'accounts:forgot_password' %}">
+        Forgot Password?
+    </a>
+
+    <br>
+
+    First administrator?
+
+    <a href="{% url 'accounts:superuser_register' %}">
+        Register
+    </a>
+
+</div>
+
+{% endblock %}
