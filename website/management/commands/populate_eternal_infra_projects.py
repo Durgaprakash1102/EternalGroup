@@ -1,19 +1,4 @@
-"""
-Populate Eternal Homes Infra & Realty projects.
 
-Run:
-    python manage.py populate_eternal_infra_projects
-
-This command uses the existing models in website.models:
-    Company, Project, ProjectSection, ProjectSectionItem, ProjectGalleryImage
-
-It is safe to run repeatedly: projects and sections are updated by stable slugs/headings,
-and section items are synchronised by title. Existing unrelated records are not deleted.
-
-External brochure/map URLs are stored in the relevant ProjectSection.content because
-the current Project schema has no document/resource or external-URL fields.
-Remote images are downloaded into the configured MEDIA_ROOT and assigned to ImageFields.
-"""
 
 from urllib.parse import urlparse
 from pathlib import Path

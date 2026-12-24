@@ -2615,3 +2615,12 @@ def faqs(request):
 
 def sitemap_page(request):
     return render(request, "website/legal/sitemap.html")
+
+from django.shortcuts import render
+
+
+def eternal_engineering_solutions(request):
+    return render(
+        request,
+        "website/eternal_engineering_about.html"
+    )

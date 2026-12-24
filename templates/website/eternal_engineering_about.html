@@ -1,0 +1,2645 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Eternal Engineering Solutions | Railway & Civil Infrastructure Works{% endblock %}
+
+{% block meta_description %}
+Eternal Engineering Solutions delivers railway infrastructure works, compound wall construction, civil engineering, earthwork, drainage and infrastructure development solutions.
+{% endblock %}
+
+{% block extra_css %}
+<style>
+:root {
+    --ee-red: #C82E28;
+    --ee-red-dark: #A9211D;
+    --ee-red-light: #FCEDEA;
+    --ee-navy: #06192D;
+    --ee-navy-light: #102B46;
+    --ee-ivory: #F8F7F4;
+    --ee-white: #fff;
+    --ee-text: #263343;
+    --ee-muted: #687586;
+    --ee-border: #E8E8E8;
+    --ee-shadow: 0 20px 55px rgba(6,25,45,.09);
+    --ee-transition: .4s cubic-bezier(.22,.7,.2,1);
+}
+
+.ee-page,
+.ee-page * {
+    box-sizing: border-box;
+}
+
+.ee-page {
+    width: 100%;
+    overflow: clip;
+    background: #fff;
+    color: var(--ee-text);
+    font-family: "DM Sans","Open Sans",Arial,sans-serif;
+}
+
+.ee-container {
+    width: min(1240px,92%);
+    margin: auto;
+}
+
+.ee-section {
+    padding: 76px 0;
+}
+
+.ee-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 11px;
+    color: var(--ee-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2.1px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+}
+
+.ee-eyebrow::before {
+    content: "";
+    width: 29px;
+    height: 2px;
+    background: var(--ee-red);
+}
+
+.ee-heading {
+    color: var(--ee-navy);
+    font-size: clamp(34px,4.2vw,53px);
+    line-height: 1.13;
+    font-weight: 950;
+    letter-spacing: -1.7px;
+    margin: 0 0 23px;
+}
+
+.ee-heading span {
+    color: var(--ee-red);
+}
+
+.ee-text {
+    color: var(--ee-muted);
+    font-size: 14px;
+    line-height: 1.95;
+    margin: 0 0 16px;
+}
+
+.ee-section-heading {
+    max-width: 780px;
+    margin-bottom: 35px;
+}
+
+.ee-btn {
+    min-height: 53px;
+    padding: 0 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 17px;
+    color: white;
+    background: var(--ee-red);
+    border: 1px solid var(--ee-red);
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 850;
+    text-decoration: none;
+    transition: var(--ee-transition);
+}
+
+.ee-btn:hover {
+    background: var(--ee-red-dark);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 13px 30px rgba(200,46,40,.22);
+}
+
+.ee-btn-outline {
+    color: var(--ee-navy);
+    background: white;
+    border-color: #d8dce1;
+}
+
+.ee-btn-outline:hover {
+    color: white;
+    background: var(--ee-navy);
+    border-color: var(--ee-navy);
+}
+
+/* ================= HERO ================= */
+
+.ee-hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #fff;
+    border-bottom: 1px solid #f0eeee;
+}
+
+.ee-hero::before {
+    content: "";
+    position: absolute;
+    width: 520px;
+    height: 520px;
+    right: -230px;
+    top: -280px;
+    border: 1px solid rgba(200,46,40,.10);
+    border-radius: 50%;
+    box-shadow:
+        0 0 0 55px rgba(200,46,40,.025),
+        0 0 0 110px rgba(200,46,40,.018);
+    pointer-events: none;
+}
+
+.ee-hero-inner {
+    width: min(1240px,92%);
+    margin: auto;
+    padding: 76px 0 82px;
+    display: grid;
+    grid-template-columns: 1.02fr .98fr;
+    gap: 48px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.ee-hero-content {
+    max-width: 650px;
+    animation: eeHeroIn .8s ease both;
+}
+
+.ee-hero-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 13px;
+    background: #fff;
+    padding: 9px 14px 9px 9px;
+    border: 1px solid #f0e5e4;
+    border-radius: 8px;
+    margin-bottom: 27px;
+    box-shadow: 0 8px 24px rgba(6,25,45,.045);
+}
+
+.ee-brand-symbol {
+    width: 52px;
+    height: 52px;
+    display: grid;
+    place-items: center;
+    background: var(--ee-red);
+    color: white;
+    border-radius: 9px;
+    font-size: 18px;
+    font-weight: 950;
+    letter-spacing: -1px;
+}
+
+.ee-brand-name {
+    color: var(--ee-navy);
+    font-size: 20px;
+    font-weight: 950;
+    letter-spacing: -.7px;
+}
+
+.ee-brand-name span {
+    color: var(--ee-red);
+}
+
+.ee-brand-caption {
+    display: block;
+    color: var(--ee-muted);
+    font-size: 8px;
+    font-weight: 850;
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    margin-top: 3px;
+}
+
+.ee-hero-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--ee-red);
+    font-size: 10px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    margin-bottom: 17px;
+}
+
+.ee-hero-label::before {
+    content: "";
+    width: 27px;
+    height: 2px;
+    background: var(--ee-red);
+}
+
+.ee-hero h1 {
+    color: var(--ee-navy);
+    font-size: clamp(39px,4.8vw,64px);
+    font-weight: 950;
+    line-height: 1.1;
+    letter-spacing: -2.4px;
+    margin: 0 0 20px;
+}
+
+.ee-hero h1 span {
+    display: block;
+    color: var(--ee-red);
+}
+
+.ee-hero-content > p {
+    max-width: 620px;
+    color: var(--ee-muted);
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+}
+
+.ee-hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.ee-hero-trust {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 25px;
+}
+
+.ee-hero-trust span {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: var(--ee-muted);
+    font-size: 11px;
+    font-weight: 750;
+}
+
+.ee-hero-trust i {
+    width: 18px;
+    height: 18px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: var(--ee-red-light);
+    color: var(--ee-red);
+    font-size: 10px;
+    font-style: normal;
+}
+
+.ee-hero-art {
+    position: relative;
+    min-width: 0;
+    padding: 16px;
+    background: #fff;
+    border: 1px solid #eee9e8;
+    border-radius: 12px;
+    box-shadow: 0 22px 60px rgba(6,25,45,.08);
+}
+
+.ee-hero-art-frame {
+    width: 100%;
+    min-height: 360px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+}
+
+.ee-hero-art-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 470px;
+    object-fit: cover;
+    object-position: center;
+}
+
+.ee-hero-art-note {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px 16px;
+    margin-top: 12px;
+    border-radius: 7px;
+    background: #fbf7f6;
+    border: 1px solid #f2e7e5;
+}
+
+.ee-note-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 38px;
+    display: grid;
+    place-items: center;
+    color: #fff;
+    background: var(--ee-red);
+    border-radius: 9px;
+    font-size: 18px;
+}
+
+.ee-hero-art-note strong {
+    display: block;
+    color: var(--ee-navy);
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.ee-hero-art-note small {
+    display: block;
+    color: var(--ee-muted);
+    font-size: 10px;
+    margin-top: 4px;
+}
+
+/* ================= ABOUT ================= */
+
+.ee-about {
+    padding: 78px 0;
+    background: white;
+}
+
+.ee-about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 42px;
+    align-items: center;
+}
+
+.ee-about-image-wrap {
+    padding: 0 25px 25px 0;
+    position: relative;
+}
+
+.ee-about-image {
+    height: 475px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--ee-ivory);
+}
+
+.ee-about-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+    transition: transform .8s ease;
+}
+
+.ee-about-image-wrap:hover img {
+    transform: scale(1.06);
+}
+
+.ee-about-frame {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: 55%;
+    height: 55%;
+    border-right: 7px solid var(--ee-red);
+    border-bottom: 7px solid var(--ee-red);
+    pointer-events: none;
+}
+
+/* ================= EXPERTISE ================= */
+
+.ee-expertise {
+    background: var(--ee-ivory);
+}
+
+.ee-expertise-grid {
+    display: grid;
+    grid-template-columns: 1fr .9fr;
+    gap: 48px;
+    align-items: center;
+}
+
+.ee-expertise-image {
+    min-height: 390px;
+    border-radius: 9px;
+    overflow: hidden;
+    background: var(--ee-navy);
+}
+
+.ee-expertise-image img {
+    width: 100%;
+    height: 390px;
+    object-fit: cover;
+    display: block;
+}
+
+.ee-check-list {
+    display: grid;
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.ee-check-item {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+}
+
+.ee-check {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: var(--ee-red);
+    color: white;
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 900;
+}
+
+.ee-check-item p {
+    color: var(--ee-muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ================= SERVICES ================= */
+
+.ee-services {
+    background: white;
+}
+
+.ee-services-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 18px;
+}
+
+.ee-service-card {
+    min-height: 280px;
+    padding: 29px;
+    background: #fff;
+    border: 1px solid #ececec;
+    border-radius: 9px;
+    box-shadow: 0 8px 25px rgba(6,25,45,.035);
+    transition: var(--ee-transition);
+}
+
+.ee-service-card:hover {
+    border-color: rgba(200,46,40,.28);
+    box-shadow: 0 18px 38px rgba(6,25,45,.09);
+    transform: translateY(-7px);
+}
+
+.ee-icon {
+    width: 56px;
+    height: 56px;
+    display: grid;
+    place-items: center;
+    color: var(--ee-red);
+    background: var(--ee-red-light);
+    border: 1px solid rgba(200,46,40,.09);
+    border-radius: 14px;
+    margin-bottom: 23px;
+    box-shadow: 0 5px 14px rgba(200,46,40,.06);
+    transition: var(--ee-transition);
+}
+
+.ee-icon svg {
+    width: 27px;
+    height: 27px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.ee-service-card:hover .ee-icon {
+    background: var(--ee-red);
+    color: white;
+    transform: translateY(-4px);
+}
+
+.ee-service-card h3 {
+    color: var(--ee-navy);
+    font-size: 19px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.ee-service-card p {
+    color: var(--ee-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0 0 20px;
+}
+
+.ee-read-more {
+    color: var(--ee-red);
+    font-size: 11px;
+    font-weight: 900;
+    text-decoration: none;
+}
+
+.ee-read-more span {
+    display: inline-block;
+    margin-left: 7px;
+    transition: transform .3s ease;
+}
+
+.ee-read-more:hover span {
+    transform: translateX(5px);
+}
+
+/* ================= FEATURED WORKS ================= */
+
+.ee-works {
+    background: var(--ee-ivory);
+}
+
+.ee-works-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 22px;
+}
+
+.ee-work-card {
+    position: relative;
+    min-height: 300px;
+    overflow: hidden;
+    background: var(--ee-navy);
+    border-radius: 9px;
+    box-shadow: 0 12px 30px rgba(6,25,45,.08);
+}
+
+.ee-work-card img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s ease;
+}
+
+.ee-work-card:hover img {
+    transform: scale(1.07);
+}
+
+.ee-work-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 28px;
+    background: linear-gradient(
+        180deg,
+        rgba(6,25,45,.04) 15%,
+        rgba(6,25,45,.88) 100%
+    );
+}
+
+.ee-work-tag {
+    width: fit-content;
+    padding: 7px 11px;
+    margin-bottom: 12px;
+    background: var(--ee-red);
+    color: white;
+    border-radius: 3px;
+    font-size: 9px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.ee-work-overlay h3 {
+    color: white;
+    font-size: 23px;
+    font-weight: 900;
+    margin: 0 0 9px;
+}
+
+.ee-work-overlay p {
+    max-width: 500px;
+    color: rgba(255,255,255,.83);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ================= WHY CHOOSE US ================= */
+
+.ee-why {
+    background: var(--ee-navy);
+}
+
+.ee-why .ee-heading {
+    color: white;
+}
+
+.ee-why .ee-text {
+    color: rgba(255,255,255,.72);
+}
+
+.ee-why-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+
+.ee-why-card {
+    min-height: 205px;
+    padding: 27px;
+    background: #fff;
+    border: 1px solid rgba(255,255,255,.75);
+    border-radius: 9px;
+    box-shadow: 0 12px 32px rgba(0,0,0,.12);
+    transition: var(--ee-transition);
+}
+
+.ee-why-card:hover {
+    transform: translateY(-7px);
+    border-color: rgba(200,46,40,.35);
+    box-shadow: 0 20px 42px rgba(0,0,0,.2);
+}
+
+.ee-why-card .ee-icon {
+    margin-bottom: 19px;
+}
+
+.ee-why-card h3 {
+    color: var(--ee-navy);
+    font-size: 17px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.ee-why-card p {
+    color: var(--ee-muted);
+    font-size: 12px;
+    line-height: 1.85;
+    margin: 0;
+}
+
+/* ================= INDUSTRIES ================= */
+
+.ee-industries {
+    background: var(--ee-ivory);
+}
+
+.ee-industries-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 16px;
+}
+
+.ee-industry {
+    min-height: 180px;
+    padding: 25px 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: white;
+    border: 1px solid var(--ee-border);
+    border-radius: 9px;
+    transition: var(--ee-transition);
+}
+
+.ee-industry:hover {
+    transform: translateY(-7px);
+    border-color: rgba(200,46,40,.35);
+    box-shadow: var(--ee-shadow);
+}
+
+.ee-industry .ee-icon {
+    margin-bottom: 17px;
+}
+
+.ee-industry h3 {
+    color: var(--ee-navy);
+    font-size: 14px;
+    font-weight: 900;
+    margin: 0;
+}
+
+/* ================= PROCESS ================= */
+
+.ee-process {
+    background: white;
+}
+
+.ee-process-grid {
+    display: grid;
+    grid-template-columns: repeat(4,minmax(0,1fr));
+    gap: 17px;
+}
+
+.ee-process-card {
+    position: relative;
+    padding: 27px 23px;
+    min-height: 220px;
+    background: var(--ee-ivory);
+    border: 1px solid var(--ee-border);
+    border-radius: 9px;
+    transition: var(--ee-transition);
+}
+
+.ee-process-card:hover {
+    transform: translateY(-6px);
+    background: white;
+    box-shadow: var(--ee-shadow);
+    border-color: rgba(200,46,40,.3);
+}
+
+.ee-process-number {
+    display: block;
+    color: rgba(200,46,40,.2);
+    font-size: 43px;
+    font-weight: 950;
+    line-height: 1;
+    margin-bottom: 20px;
+}
+
+.ee-process-card h3 {
+    color: var(--ee-navy);
+    font-size: 16px;
+    font-weight: 900;
+    margin: 0 0 12px;
+}
+
+.ee-process-card p {
+    color: var(--ee-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    margin: 0;
+}
+
+/* ================= SAFETY ================= */
+
+.ee-safety {
+    background: var(--ee-ivory);
+}
+
+.ee-safety-grid {
+    display: grid;
+    grid-template-columns: .9fr 1.1fr;
+    gap: 45px;
+    align-items: center;
+}
+
+.ee-safety-image {
+    height: 420px;
+    overflow: hidden;
+    border-radius: 9px;
+    background: var(--ee-navy);
+}
+
+.ee-safety-image img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+}
+
+.ee-safety-points {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 13px;
+    margin-top: 25px;
+}
+
+.ee-safety-point {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 15px;
+    background: white;
+    border: 1px solid var(--ee-border);
+    border-left: 3px solid var(--ee-red);
+    border-radius: 5px;
+    color: var(--ee-navy);
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.ee-safety-point i {
+    color: var(--ee-red);
+}
+
+/* ================= PURPOSE ================= */
+
+.ee-purpose {
+    background: white;
+}
+
+.ee-purpose-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 20px;
+}
+
+.ee-purpose-card {
+    min-height: 260px;
+    padding: 40px;
+    background: var(--ee-navy);
+    border-radius: 9px;
+    box-shadow: 0 12px 30px rgba(6,25,45,.08);
+    transition: var(--ee-transition);
+}
+
+.ee-purpose-card:nth-child(2) {
+    background: var(--ee-red);
+}
+
+.ee-purpose-card:hover {
+    transform: translateY(-7px);
+}
+
+.ee-purpose-card .ee-icon {
+    color: white;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.2);
+}
+
+.ee-purpose-card h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    margin: 0 0 15px;
+}
+
+.ee-purpose-card p {
+    color: rgba(255,255,255,.85);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+}
+
+/* ================= FAQ ================= */
+
+.ee-faq {
+    position: relative;
+    padding: 90px 0;
+    background: #f5f7fa;
+    overflow: hidden;
+}
+
+.ee-faq-layout {
+    display: grid;
+    grid-template-columns: .78fr 1.5fr;
+    gap: 42px;
+    align-items: start;
+}
+
+.ee-faq-info {
+    position: sticky;
+    top: 100px;
+    padding: 35px 30px;
+    background: var(--ee-navy);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.ee-faq-info-icon {
+    width: 58px;
+    height: 58px;
+    display: grid;
+    place-items: center;
+    margin-bottom: 24px;
+    background: var(--ee-red);
+    color: white;
+    border-radius: 13px;
+    font-size: 23px;
+}
+
+.ee-faq-info h3 {
+    color: white;
+    font-size: 25px;
+    font-weight: 900;
+    line-height: 1.35;
+    margin: 0 0 14px;
+}
+
+.ee-faq-info p {
+    color: rgba(255,255,255,.75);
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0 0 25px;
+}
+
+.ee-faq-contact {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,.16);
+}
+
+.ee-faq-contact-icon {
+    width: 43px;
+    height: 43px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    background: rgba(255,255,255,.12);
+    color: #ff7770;
+    border-radius: 10px;
+}
+
+.ee-faq-contact small {
+    display: block;
+    color: #aebdcd;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.ee-faq-contact a {
+    color: white;
+    font-size: 13px;
+    font-weight: 800;
+    text-decoration: none;
+}
+
+.ee-faq-list {
+    display: grid;
+    gap: 13px;
+    max-width: none;
+}
+
+.ee-faq-item {
+    background: white;
+    border: 1px solid #e8ebef;
+    border-radius: 11px;
+    overflow: hidden;
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+
+.ee-faq-item:hover {
+    border-color: rgba(200,46,40,.35);
+}
+
+.ee-faq-item[open] {
+    border-color: rgba(200,46,40,.4);
+    box-shadow: 0 12px 30px rgba(6,25,45,.06);
+}
+
+.ee-faq-item summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 20px 22px;
+    color: var(--ee-navy);
+    font-size: 14px;
+    font-weight: 850;
+    line-height: 1.5;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ee-faq-item summary::-webkit-details-marker { display: none; }
+
+.ee-faq-question {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.ee-faq-number {
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: #69788a;
+    background: #f0f2f5;
+    border-radius: 9px;
+    font-size: 11px;
+    font-weight: 900;
+    transition: .3s ease;
+}
+
+.ee-faq-item[open] .ee-faq-number {
+    color: white;
+    background: var(--ee-red);
+}
+
+.ee-faq-toggle {
+    width: 31px;
+    height: 31px;
+    flex-shrink: 0;
+    display: grid;
+    place-items: center;
+    color: var(--ee-navy);
+    background: #f0f2f5;
+    border-radius: 50%;
+    font-size: 12px;
+    transition: .3s ease;
+}
+
+.ee-faq-item[open] .ee-faq-toggle {
+    color: white;
+    background: var(--ee-navy);
+    transform: rotate(45deg);
+}
+
+.ee-faq-item p {
+    padding: 0 24px 23px 71px;
+    margin: 0;
+    color: var(--ee-muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+@media(max-width:850px) {
+    .ee-faq-layout { grid-template-columns: 1fr; gap: 28px; }
+    .ee-faq-info { position: relative; top: auto; }
+}
+
+@media(max-width:560px) {
+    .ee-faq { padding: 60px 0; }
+    .ee-faq-info { padding: 27px 23px; }
+    .ee-faq-item summary { padding: 16px 13px; font-size: 12px; gap: 9px; }
+    .ee-faq-question { gap: 10px; }
+    .ee-faq-number { width: 30px; height: 30px; }
+    .ee-faq-toggle { width: 28px; height: 28px; }
+    .ee-faq-item p { padding: 0 15px 19px 53px; font-size: 12px; }
+}
+
+/* ================= CTA ================= */
+
+.ee-cta {
+    padding: 85px 0;
+    background: var(--ee-navy);
+}
+
+.ee-cta-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+}
+
+.ee-cta .ee-heading {
+    color: white;
+}
+
+.ee-cta .ee-text {
+    max-width: 700px;
+    color: rgba(255,255,255,.72);
+}
+
+/* ================= CONTACT ================= */
+
+.ee-contact {
+    padding: 75px 0;
+    background: var(--ee-ivory);
+}
+
+.ee-contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 55px;
+}
+
+.ee-contact-info {
+    display: grid;
+    gap: 13px;
+}
+
+.ee-contact-item {
+    display: flex;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 18px;
+    background: #fff;
+    border: 1px solid var(--ee-border);
+    border-radius: 9px;
+    box-shadow: 0 5px 18px rgba(6,25,45,.025);
+}
+
+.ee-contact-item .ee-icon {
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.ee-contact-item strong {
+    display: block;
+    color: var(--ee-navy);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.ee-contact-item span,
+.ee-contact-item a {
+    display: block;
+    color: var(--ee-muted);
+    font-size: 12px;
+    line-height: 1.8;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+}
+
+.ee-contact-item a:hover {
+    color: var(--ee-red);
+}
+
+/* ================= ANIMATIONS ================= */
+
+@keyframes eeHeroIn {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.ee-page.motion-ready .ee-reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition:
+        opacity .7s ease var(--delay,0ms),
+        transform .7s cubic-bezier(.2,.7,.2,1) var(--delay,0ms);
+}
+
+.ee-page.motion-ready .ee-reveal.ee-visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ================= RESPONSIVE ================= */
+
+@media(max-width:1050px) {
+    .ee-about-grid,
+    .ee-expertise-grid,
+    .ee-safety-grid {
+        gap: 35px;
+    }
+
+    .ee-why-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ee-process-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ee-industries-grid {
+        grid-template-columns: repeat(3,minmax(0,1fr));
+    }
+}
+
+@media(max-width:900px) {
+    .ee-hero-inner {
+        grid-template-columns: 1fr;
+        gap: 35px;
+        padding: 62px 0 68px;
+    }
+
+    .ee-hero-content {
+        max-width: 760px;
+    }
+
+    .ee-hero-art {
+        max-width: 760px;
+        width: 100%;
+        margin: auto;
+    }
+}
+
+@media(max-width:800px) {
+    .ee-section {
+        padding: 58px 0;
+    }
+
+    .ee-about-grid,
+    .ee-expertise-grid,
+    .ee-safety-grid,
+    .ee-contact-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .ee-services-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ee-cta-box {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+@media(max-width:560px) {
+    .ee-container {
+        width: 90%;
+    }
+
+    .ee-hero-inner {
+        width: 90%;
+        padding: 48px 0 54px;
+        gap: 25px;
+    }
+
+    .ee-hero h1 {
+        font-size: 39px;
+        letter-spacing: -1.6px;
+    }
+
+    .ee-hero-content > p {
+        font-size: 13px;
+    }
+
+    .ee-hero-actions {
+        flex-direction: column;
+    }
+
+    .ee-hero-actions .ee-btn {
+        width: 100%;
+    }
+
+    .ee-hero-trust {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .ee-hero-art {
+        padding: 9px;
+    }
+
+    .ee-hero-art-frame {
+        min-height: 210px;
+    }
+
+    .ee-hero-art-frame img {
+        max-height: 300px;
+    }
+
+    .ee-about-image {
+        height: 300px;
+    }
+
+    .ee-expertise-image,
+    .ee-expertise-image img {
+        min-height: 280px;
+        height: 280px;
+    }
+
+    .ee-services-grid,
+    .ee-why-grid,
+    .ee-works-grid,
+    .ee-purpose-grid,
+    .ee-contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ee-service-card,
+    .ee-why-card {
+        min-height: 0;
+    }
+
+    .ee-industries-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+
+    .ee-process-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ee-safety-image {
+        height: 290px;
+    }
+
+    .ee-safety-points {
+        grid-template-columns: 1fr;
+    }
+
+    .ee-purpose-card {
+        min-height: 0;
+        padding: 30px;
+    }
+
+    .ee-work-card {
+        min-height: 270px;
+    }
+
+    .ee-cta .ee-btn {
+        width: 100%;
+    }
+}
+
+@media(prefers-reduced-motion:reduce) {
+    .ee-page *,
+    .ee-page *::before,
+    .ee-page *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .ee-page.motion-ready .ee-reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+</style>
+{% endblock %}
+
+
+{% block content %}
+
+<div class="ee-page">
+
+    <!-- 1. HERO -->
+
+    <section class="ee-hero">
+        <div class="ee-hero-inner">
+
+            <div class="ee-hero-content">
+
+                <div class="ee-hero-brand">
+                    <div class="ee-brand-symbol">EES</div>
+                    <div>
+                        <div class="ee-brand-name">
+                            Eternal <span>Engineering</span>
+                        </div>
+                        <span class="ee-brand-caption">
+                            Solutions · Infrastructure · Civil Works
+                        </span>
+                    </div>
+                </div>
+
+                <span class="ee-hero-label">
+                    WELCOME TO ETERNAL ENGINEERING SOLUTIONS
+                </span>
+
+                <h1>
+                    Building Strong Foundations
+                    <span>Connecting the Future.</span>
+                </h1>
+
+                <p>
+                    Delivering dependable engineering and infrastructure
+                    solutions through railway works, compound wall
+                    construction, civil engineering, earthwork and
+                    infrastructure development. We focus on quality
+                    execution, practical engineering and responsible
+                    project delivery.
+                </p>
+
+                <div class="ee-hero-actions">
+                    <a href="#ee-services" class="ee-btn">
+                        Explore Our Services <span>↗</span>
+                    </a>
+
+                    <a href="#ee-contact" class="ee-btn ee-btn-outline">
+                        Discuss Your Project <span>↗</span>
+                    </a>
+                </div>
+
+                <div class="ee-hero-trust">
+                    <span><i>✓</i> Infrastructure-focused execution</span>
+                    <span><i>✓</i> Quality-oriented workmanship</span>
+                    <span><i>✓</i> Safety-conscious operations</span>
+                </div>
+
+            </div>
+
+            <div class="ee-hero-art ee-reveal">
+                <div class="ee-hero-art-frame">
+                    <img
+                        src="{% static 'images/eng.png' %}"
+                        alt="Railway and civil infrastructure engineering works"
+                        fetchpriority="high">
+                </div>
+
+                <div class="ee-hero-art-note">
+                    <span class="ee-note-icon">✦</span>
+                    <span>
+                        <strong>Engineering Progress. Building Possibilities.</strong>
+                        <small>Infrastructure solutions designed around project needs.</small>
+                    </span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 2. ABOUT US -->
+
+    <section class="ee-about">
+        <div class="ee-container">
+
+            <div class="ee-about-grid">
+
+                <div class="ee-about-image-wrap ee-reveal">
+                    <div class="ee-about-image">
+                        <img
+                            src="{% static 'images/engineering-about.png' %}"
+                            alt="Civil engineering and infrastructure construction"
+                            loading="lazy">
+                    </div>
+                    <div class="ee-about-frame"></div>
+                </div>
+
+                <div class="ee-reveal">
+
+                    <span class="ee-eyebrow">ABOUT US</span>
+
+                    <h2 class="ee-heading">
+                        Engineering Solutions
+                        <span>Built on Trust.</span>
+                    </h2>
+
+                    <p class="ee-text">
+                        Eternal Engineering Solutions focuses on
+                        infrastructure development and civil engineering
+                        works, supporting projects that contribute to
+                        stronger connectivity and reliable built
+                        environments.
+                    </p>
+
+                    <p class="ee-text">
+                        Our areas of work include railway-related civil
+                        infrastructure, compound walls, general civil
+                        construction, earthwork, site development,
+                        drainage and associated infrastructure activities.
+                    </p>
+
+                    <p class="ee-text">
+                        We approach each assignment with attention to
+                        project requirements, workmanship, coordination
+                        and quality. Our objective is to deliver practical
+                        engineering solutions that meet the needs of
+                        clients and project stakeholders.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-btn">
+                        Connect With Our Team <span>↗</span>
+                    </a>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 3. OUR EXPERTISE -->
+
+    <section class="ee-section ee-expertise">
+        <div class="ee-container">
+
+            <div class="ee-expertise-grid">
+
+                <div class="ee-reveal">
+
+                    <span class="ee-eyebrow">OUR EXPERTISE</span>
+
+                    <h2 class="ee-heading">
+                        Infrastructure Work
+                        <span>From Ground to Completion.</span>
+                    </h2>
+
+                    <p class="ee-text">
+                        We undertake a range of civil and infrastructure
+                        activities, with a focus on coordinated execution
+                        and project-specific requirements.
+                    </p>
+
+                    <p class="ee-text">
+                        From preliminary site preparation to civil
+                        construction and finishing activities, our work
+                        approach emphasizes planning, coordination and
+                        attention to detail.
+                    </p>
+
+                    <div class="ee-check-list">
+
+                        <div class="ee-check-item">
+                            <span class="ee-check">✓</span>
+                            <p>Railway-related civil and infrastructure works.</p>
+                        </div>
+
+                        <div class="ee-check-item">
+                            <span class="ee-check">✓</span>
+                            <p>Precast and conventional compound wall construction.</p>
+                        </div>
+
+                        <div class="ee-check-item">
+                            <span class="ee-check">✓</span>
+                            <p>Building and general civil construction activities.</p>
+                        </div>
+
+                        <div class="ee-check-item">
+                            <span class="ee-check">✓</span>
+                            <p>Earthwork, excavation and site preparation.</p>
+                        </div>
+
+                        <div class="ee-check-item">
+                            <span class="ee-check">✓</span>
+                            <p>Drainage, concrete and associated infrastructure works.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="ee-expertise-image ee-reveal">
+                    <img
+                        src="{% static 'images/engineering-expertise.png' %}"
+                        alt="Infrastructure engineering project execution"
+                        loading="lazy">
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 4. SERVICES -->
+
+    <section class="ee-section ee-services" id="ee-services">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">OUR SERVICES</span>
+
+                <h2 class="ee-heading">
+                    Engineering & Civil
+                    <span>Infrastructure Services.</span>
+                </h2>
+
+                <p class="ee-text">
+                    A broad range of infrastructure and civil works
+                    capabilities to support construction, connectivity
+                    and site development requirements.
+                </p>
+            </div>
+
+            <div class="ee-services-grid">
+
+                <!-- Railway Works -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="5" y="2" width="14" height="15" rx="3"/>
+                            <path d="M8 17l-3 5M16 17l3 5M5 11h14M8 6h.01M16 6h.01"/>
+                            <path d="M3 22h18M8 19h8"/>
+                        </svg>
+                    </div>
+
+                    <h3>Railway Works</h3>
+
+                    <p>
+                        Railway-related civil and infrastructure works,
+                        including supporting structures, site development,
+                        associated concrete works and project-specific
+                        civil activities.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Compound Walls -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21V7l4-3 4 3v14"/>
+                            <path d="M11 21V7l4-3 4 3v14"/>
+                            <path d="M3 12h8M11 12h8M3 17h8M11 17h8"/>
+                            <path d="M2 21h20"/>
+                        </svg>
+                    </div>
+
+                    <h3>Compound Wall Construction</h3>
+
+                    <p>
+                        Construction of boundary and compound walls
+                        for residential, commercial, industrial and
+                        infrastructure properties, based on site
+                        and design requirements.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Civil Works -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V9l7-6 7 6v12"/>
+                            <path d="M9 21v-7h6v7"/>
+                            <path d="M8 10h2M14 10h2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Civil Construction Works</h3>
+
+                    <p>
+                        General civil construction, structural work,
+                        concrete activities, masonry, foundations and
+                        associated construction requirements.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Earthwork -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 19h20M4 19l4-7 4 4 4-9 4 12"/>
+                            <path d="M14 5h6M17 2v6"/>
+                        </svg>
+                    </div>
+
+                    <h3>Earthwork & Excavation</h3>
+
+                    <p>
+                        Site clearing, excavation, soil cutting,
+                        filling, leveling and earthwork activities
+                        for infrastructure and construction projects.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Drainage -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 6h18M3 12h18M3 18h18"/>
+                            <path d="M7 3v18M17 3v18"/>
+                            <path d="m10 9 2 2 2-2M10 15l2 2 2-2"/>
+                        </svg>
+                    </div>
+
+                    <h3>Drainage & Water Management</h3>
+
+                    <p>
+                        Drainage channels, stormwater management,
+                        culvert-related civil activities and
+                        water-flow management infrastructure.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Roads -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M8 22 11 2M16 22 13 2"/>
+                            <path d="M12 5v3M12 11v3M12 17v3"/>
+                        </svg>
+                    </div>
+
+                    <h3>Roads & Pavement Works</h3>
+
+                    <p>
+                        Road development support, paving, concrete
+                        pathways, access roads and associated
+                        site infrastructure activities.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Foundation -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V9h14v12"/>
+                            <path d="M3 9h18M7 9V5h10v4"/>
+                            <path d="M9 13h6M9 17h6"/>
+                        </svg>
+                    </div>
+
+                    <h3>Foundation & Structural Works</h3>
+
+                    <p>
+                        Foundation preparation, reinforced concrete
+                        activities and supporting structural works
+                        in accordance with project specifications.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Precast -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="3" y="3" width="8" height="8"/>
+                            <rect x="13" y="3" width="8" height="8"/>
+                            <rect x="3" y="13" width="8" height="8"/>
+                            <rect x="13" y="13" width="8" height="8"/>
+                        </svg>
+                    </div>
+
+                    <h3>Precast Concrete Works</h3>
+
+                    <p>
+                        Precast concrete elements and installation
+                        support for suitable boundary, structural
+                        and infrastructure applications.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+
+                <!-- Site Development -->
+
+                <article class="ee-service-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M4 17l5-5 4 3 7-9"/>
+                            <path d="M15 6h5v5"/>
+                        </svg>
+                    </div>
+
+                    <h3>Site Development</h3>
+
+                    <p>
+                        Site preparation, land leveling, internal
+                        development and supporting civil activities
+                        for construction and infrastructure sites.
+                    </p>
+
+                    <a href="#ee-contact" class="ee-read-more">
+                        Enquire Now <span>↗</span>
+                    </a>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 5. KEY WORK AREAS -->
+
+    <section class="ee-section ee-works">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">OUR WORK AREAS</span>
+
+                <h2 class="ee-heading">
+                    Supporting Essential
+                    <span>Infrastructure Development.</span>
+                </h2>
+
+                <p class="ee-text">
+                    Our engineering capabilities cover important
+                    infrastructure activities that support connectivity,
+                    safety, site development and long-term usability.
+                </p>
+            </div>
+
+            <div class="ee-works-grid">
+
+                <article class="ee-work-card ee-reveal">
+                    <img
+                        src="{% static 'images/railway-works.png' %}"
+                        alt="Railway infrastructure civil works"
+                        loading="lazy">
+
+                    <div class="ee-work-overlay">
+                        <span class="ee-work-tag">Infrastructure</span>
+                        <h3>Railway Civil Works</h3>
+                        <p>
+                            Civil infrastructure activities supporting
+                            railway-related construction and development
+                            requirements.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ee-work-card ee-reveal">
+                    <img
+                        src="{% static 'images/compound-wall.png' %}"
+                        alt="Compound wall and boundary construction"
+                        loading="lazy">
+
+                    <div class="ee-work-overlay">
+                        <span class="ee-work-tag">Construction</span>
+                        <h3>Compound Walls</h3>
+                        <p>
+                            Boundary wall construction for properties,
+                            facilities and infrastructure sites.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ee-work-card ee-reveal">
+                    <img
+                        src="{% static 'images/civil-construction.png' %}"
+                        alt="Civil engineering construction work"
+                        loading="lazy">
+
+                    <div class="ee-work-overlay">
+                        <span class="ee-work-tag">Civil Engineering</span>
+                        <h3>General Civil Works</h3>
+                        <p>
+                            Construction, concrete, masonry and
+                            structural activities based on project scope.
+                        </p>
+                    </div>
+                </article>
+
+                <article class="ee-work-card ee-reveal">
+                    <img
+                        src="{% static 'images/earthwork.png' %}"
+                        alt="Earthwork and infrastructure site preparation"
+                        loading="lazy">
+
+                    <div class="ee-work-overlay">
+                        <span class="ee-work-tag">Site Development</span>
+                        <h3>Earthwork & Site Preparation</h3>
+                        <p>
+                            Excavation, filling, leveling and other
+                            site preparation activities.
+                        </p>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. WHY CHOOSE US -->
+
+    <section class="ee-section ee-why">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">WHY CHOOSE US</span>
+
+                <h2 class="ee-heading">
+                    A Practical Partner for
+                    <span>Engineering Execution.</span>
+                </h2>
+
+                <p class="ee-text">
+                    We emphasize clear coordination, quality-oriented
+                    execution and project-specific engineering
+                    requirements throughout the work process.
+                </p>
+            </div>
+
+            <div class="ee-why-grid">
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                            <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+                        </svg>
+                    </div>
+                    <h3>Engineering Approach</h3>
+                    <p>
+                        Work planned around project specifications,
+                        site conditions and practical execution needs.
+                    </p>
+                </article>
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                    </div>
+                    <h3>Quality Focus</h3>
+                    <p>
+                        Attention to workmanship, materials and
+                        project requirements throughout execution.
+                    </p>
+                </article>
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"/>
+                            <path d="M12 7v5l4 2"/>
+                        </svg>
+                    </div>
+                    <h3>Planned Execution</h3>
+                    <p>
+                        Coordinated work planning with attention to
+                        milestones, resources and site requirements.
+                    </p>
+                </article>
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="4"/>
+                            <path d="M2 21v-2a7 7 0 0 1 14 0v2"/>
+                            <path d="M16 4a4 4 0 0 1 0 8M19 14a5 5 0 0 1 3 5v2"/>
+                        </svg>
+                    </div>
+                    <h3>Team Coordination</h3>
+                    <p>
+                        Collaboration with clients, contractors,
+                        consultants and project stakeholders.
+                    </p>
+                </article>
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M4 4h16v16H4z"/>
+                            <path d="M8 8h8M8 12h8M8 16h5"/>
+                        </svg>
+                    </div>
+                    <h3>Project Transparency</h3>
+                    <p>
+                        Clear communication regarding work scope,
+                        progress and execution requirements.
+                    </p>
+                </article>
+
+                <article class="ee-why-card ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 2v20M2 12h20"/>
+                            <circle cx="12" cy="12" r="9"/>
+                        </svg>
+                    </div>
+                    <h3>Flexible Capabilities</h3>
+                    <p>
+                        Support across multiple civil and infrastructure
+                        work categories based on project scope.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 7. INDUSTRIES -->
+
+    <section class="ee-section ee-industries">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">SECTORS WE SUPPORT</span>
+
+                <h2 class="ee-heading">
+                    Infrastructure for
+                    <span>Different Sectors.</span>
+                </h2>
+
+                <p class="ee-text">
+                    Our civil and engineering capabilities can support
+                    a range of infrastructure, industrial and property
+                    development requirements.
+                </p>
+            </div>
+
+            <div class="ee-industries-grid">
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <rect x="5" y="2" width="14" height="15" rx="3"/>
+                            <path d="M8 17l-3 5M16 17l3 5M5 11h14M3 22h18"/>
+                        </svg>
+                    </div>
+                    <h3>Railway Infrastructure</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V7l7-4 7 4v14"/>
+                            <path d="M9 10h2M14 10h2M9 15h2M14 15h2"/>
+                        </svg>
+                    </div>
+                    <h3>Industrial Facilities</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V9l7-6 7 6v12"/>
+                            <path d="M9 21v-7h6v7"/>
+                        </svg>
+                    </div>
+                    <h3>Real Estate & Property</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 19h20M4 19l4-7 4 4 4-9 4 12"/>
+                        </svg>
+                    </div>
+                    <h3>Infrastructure Development</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V8h14v13"/>
+                            <path d="M8 8V4h8v4M9 13h6M9 17h6"/>
+                        </svg>
+                    </div>
+                    <h3>Commercial Projects</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V7h14v14"/>
+                            <path d="M8 11h8M8 15h8"/>
+                        </svg>
+                    </div>
+                    <h3>Public Infrastructure</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 20h20M4 20V9l8-6 8 6v11"/>
+                            <path d="M9 20v-6h6v6"/>
+                        </svg>
+                    </div>
+                    <h3>Residential Development</h3>
+                </article>
+
+                <article class="ee-industry ee-reveal">
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M3 21h18M5 21V9h14v12"/>
+                            <path d="M8 9V5h8v4M9 13h6M9 17h6"/>
+                        </svg>
+                    </div>
+                    <h3>Site Development</h3>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 8. WORK PROCESS -->
+
+    <section class="ee-section ee-process">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">HOW WE WORK</span>
+
+                <h2 class="ee-heading">
+                    A Structured Approach to
+                    <span>Project Delivery.</span>
+                </h2>
+
+                <p class="ee-text">
+                    We follow a coordinated approach to understand
+                    project requirements, plan resources and execute
+                    work in line with the agreed scope.
+                </p>
+            </div>
+
+            <div class="ee-process-grid">
+
+                <article class="ee-process-card ee-reveal">
+                    <span class="ee-process-number">01</span>
+                    <h3>Understand Requirements</h3>
+                    <p>
+                        Review the project scope, site conditions,
+                        specifications and client expectations.
+                    </p>
+                </article>
+
+                <article class="ee-process-card ee-reveal">
+                    <span class="ee-process-number">02</span>
+                    <h3>Plan & Coordinate</h3>
+                    <p>
+                        Organize work activities, resources, materials
+                        and execution requirements.
+                    </p>
+                </article>
+
+                <article class="ee-process-card ee-reveal">
+                    <span class="ee-process-number">03</span>
+                    <h3>Execute & Monitor</h3>
+                    <p>
+                        Carry out agreed activities while monitoring
+                        workmanship, progress and site coordination.
+                    </p>
+                </article>
+
+                <article class="ee-process-card ee-reveal">
+                    <span class="ee-process-number">04</span>
+                    <h3>Review & Handover</h3>
+                    <p>
+                        Review completed work against the applicable
+                        project requirements and handover process.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 9. SAFETY AND QUALITY -->
+
+    <section class="ee-section ee-safety">
+        <div class="ee-container">
+
+            <div class="ee-safety-grid">
+
+                <div class="ee-safety-image ee-reveal">
+                    <img
+                        src="{% static 'images/engineering-safety.png' %}"
+                        alt="Construction site safety and quality practices"
+                        loading="lazy">
+                </div>
+
+                <div class="ee-reveal">
+
+                    <span class="ee-eyebrow">QUALITY & SAFETY</span>
+
+                    <h2 class="ee-heading">
+                        Responsible Work.
+                        <span>Reliable Outcomes.</span>
+                    </h2>
+
+                    <p class="ee-text">
+                        Quality and safety are important considerations
+                        in infrastructure and civil engineering activities.
+                        Our approach emphasizes following applicable
+                        project specifications, site procedures and
+                        safety requirements.
+                    </p>
+
+                    <p class="ee-text">
+                        Work planning and execution should account for
+                        site conditions, coordination requirements,
+                        workmanship and appropriate quality checks.
+                    </p>
+
+                    <div class="ee-safety-points">
+
+                        <div class="ee-safety-point">
+                            <i class="fas fa-check-circle"></i>
+                            Quality-focused execution
+                        </div>
+
+                        <div class="ee-safety-point">
+                            <i class="fas fa-hard-hat"></i>
+                            Site safety awareness
+                        </div>
+
+                        <div class="ee-safety-point">
+                            <i class="fas fa-clipboard-check"></i>
+                            Specification-based work
+                        </div>
+
+                        <div class="ee-safety-point">
+                            <i class="fas fa-users"></i>
+                            Team coordination
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 10. VISION AND MISSION -->
+
+    <section class="ee-section ee-purpose">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">OUR PURPOSE</span>
+
+                <h2 class="ee-heading">
+                    Our Vision & <span>Our Mission.</span>
+                </h2>
+            </div>
+
+            <div class="ee-purpose-grid">
+
+                <article class="ee-purpose-card ee-reveal">
+
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Vision</h3>
+
+                    <p>
+                        To contribute to the development of dependable
+                        infrastructure through practical engineering
+                        solutions, quality-oriented work and a commitment
+                        to building lasting value for communities and
+                        project stakeholders.
+                    </p>
+
+                </article>
+
+                <article class="ee-purpose-card ee-reveal">
+
+                    <div class="ee-icon">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M12 3 3 8l9 5 9-5-9-5Z"/>
+                            <path d="m3 12 9 5 9-5M3 16l9 5 9-5"/>
+                        </svg>
+                    </div>
+
+                    <h3>Our Mission</h3>
+
+                    <p>
+                        To deliver civil and infrastructure works
+                        through organized execution, responsible
+                        construction practices, effective coordination
+                        and attention to project specifications and
+                        client requirements.
+                    </p>
+
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 11. FREQUENTLY ASKED QUESTIONS -->
+
+    <section class="ee-section ee-faq" id="ee-faq">
+        <div class="ee-container">
+
+            <div class="ee-section-heading ee-reveal">
+                <span class="ee-eyebrow">FREQUENTLY ASKED QUESTIONS</span>
+
+                <h2 class="ee-heading">
+                    Everything You Need to
+                    <span>Know About Our Services.</span>
+                </h2>
+
+                <p class="ee-text">
+                    Find answers to common questions about our railway,
+                    compound wall, civil construction and infrastructure
+                    services.
+                </p>
+            </div>
+
+            <div class="ee-faq-layout">
+
+                <div class="ee-faq-info ee-reveal">
+                    <div class="ee-faq-info-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+
+                    <h3>Have a Project in Mind?</h3>
+
+                    <p>
+                        Need more information about our engineering
+                        services? Share your requirements with our team
+                        and let's discuss your project.
+                    </p>
+
+                    <div class="ee-faq-contact">
+                        <div class="ee-faq-contact-icon">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <div>
+                            <small>Have a specific question?</small>
+                            <a href="{% url 'main:contact' %}">Contact Our Team</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="ee-faq-list">
+
+                    <details class="ee-faq-item ee-reveal" open>
+                        <summary>
+                            <span class="ee-faq-question">
+                                <span class="ee-faq-number">01</span>
+                                What services does Eternal Engineering Solutions provide?
+                            </span>
+                            <span class="ee-faq-toggle"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <p>
+                            Our service areas include railway-related civil
+                            works, compound wall construction, general civil
+                            construction, earthwork, excavation, drainage,
+                            roads, concrete and site development activities.
+                        </p>
+                    </details>
+
+                    <details class="ee-faq-item ee-reveal">
+                        <summary>
+                            <span class="ee-faq-question">
+                                <span class="ee-faq-number">02</span>
+                                Do you undertake railway infrastructure works?
+                            </span>
+                            <span class="ee-faq-toggle"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <p>
+                            Railway-related civil and infrastructure works
+                            are among our stated service areas. The exact
+                            scope is assessed against project requirements,
+                            specifications and applicable approvals.
+                        </p>
+                    </details>
+
+                    <details class="ee-faq-item ee-reveal">
+                        <summary>
+                            <span class="ee-faq-question">
+                                <span class="ee-faq-number">03</span>
+                                Can you undertake compound wall construction?
+                            </span>
+                            <span class="ee-faq-toggle"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <p>
+                            Yes. Compound and boundary wall construction
+                            can be considered for residential, commercial,
+                            industrial and infrastructure properties,
+                            depending on the design and project scope.
+                        </p>
+                    </details>
+
+                    <details class="ee-faq-item ee-reveal">
+                        <summary>
+                            <span class="ee-faq-question">
+                                <span class="ee-faq-number">04</span>
+                                Do you handle general civil construction?
+                            </span>
+                            <span class="ee-faq-toggle"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <p>
+                            Our civil work categories include construction
+                            support, concrete activities, masonry,
+                            foundations, drainage and related infrastructure
+                            activities based on the agreed scope.
+                        </p>
+                    </details>
+
+                    <details class="ee-faq-item ee-reveal">
+                        <summary>
+                            <span class="ee-faq-question">
+                                <span class="ee-faq-number">05</span>
+                                How can I request a project quotation?
+                            </span>
+                            <span class="ee-faq-toggle"><i class="fas fa-plus"></i></span>
+                        </summary>
+                        <p>
+                            Contact our team with your project location,
+                            drawings or scope of work, approximate quantities
+                            and expected timeline. Our team can review the
+                            information and discuss the next steps.
+                        </p>
+                    </details>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 12. CTA -->
+
+    <section class="ee-cta">
+        <div class="ee-container">
+
+            <div class="ee-cta-box">
+
+                <div>
+                    <span class="ee-eyebrow">
+                        LET'S BUILD TOGETHER
+                    </span>
+
+                    <h2 class="ee-heading">
+                        Have an Infrastructure
+                        <span>Project in Mind?</span>
+                    </h2>
+
+                    <p class="ee-text">
+                        Discuss your railway, compound wall, civil
+                        construction or infrastructure requirements
+                        with our team.
+                    </p>
+                </div>
+
+                <a href="#ee-contact" class="ee-btn">
+                    Discuss Your Project <span>↗</span>
+                </a>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- 13. CONTACT -->
+
+    <section class="ee-contact" id="ee-contact">
+        <div class="ee-container">
+
+            <div class="ee-contact-grid">
+
+                <div class="ee-reveal">
+
+                    <span class="ee-eyebrow">GET IN TOUCH</span>
+
+                    <h2 class="ee-heading">
+                        Let's Discuss Your
+                        <span>Next Project.</span>
+                    </h2>
+
+                    <p class="ee-text">
+                        Have a requirement for railway civil works,
+                        compound walls, general construction or
+                        infrastructure development? Reach out to
+                        discuss your project scope and requirements.
+                    </p>
+
+                    <!-- Replace the email address with the confirmed company email. -->
+
+                    <a href="mailto:info@eternalgroup.com"
+                       class="ee-btn">
+                        Email Our Team <span>↗</span>
+                    </a>
+
+                </div>
+
+                <div class="ee-contact-info ee-reveal">
+
+                    <div class="ee-contact-item">
+                        <div class="ee-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/>
+                                <circle cx="12" cy="10" r="2.5"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Company</strong>
+                            <span>Eternal Engineering Solutions</span>
+                        </div>
+                    </div>
+
+                    <div class="ee-contact-item">
+                        <div class="ee-icon">
+                            <svg viewBox="0 0 24 24">
+                                <path d="M22 16.9v3a2 2 0 0 1-2.2 2
+                                19.8 19.8 0 0 1-8.6-3.1
+                                19.4 19.4 0 0 1-6-6
+                                19.8 19.8 0 0 1-3.1-8.6
+                                A2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Call Us</strong>
+                            <a href="tel:+919075423456">+91 90754 23456</a>
+                        </div>
+                    </div>
+
+                    <div class="ee-contact-item">
+                        <div class="ee-icon">
+                            <svg viewBox="0 0 24 24">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="m22 7-10 6L2 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <strong>Email</strong>
+                            <a href="mailto:info@eternalgroup.com">
+                               info@eternalgroup.com 
+                            </a>
+                        </div>
+                    </div>
+
+                    
+
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+</div>
+
+{% endblock %}
+
+
+{% block extra_js %}
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const page = document.querySelector(".ee-page");
+
+    if (!page) return;
+
+    const reduceMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (reduceMotion) {
+        return;
+    }
+
+    const elements = page.querySelectorAll(".ee-reveal");
+
+    page.classList.add("motion-ready");
+
+    elements.forEach(function (element, index) {
+        element.style.setProperty(
+            "--delay",
+            (index % 4) * 80 + "ms"
+        );
+    });
+
+    if (!("IntersectionObserver" in window)) {
+        elements.forEach(function (element) {
+            element.classList.add("ee-visible");
+        });
+        return;
+    }
+
+    const observer = new IntersectionObserver(
+        function (entries, observerInstance) {
+
+            entries.forEach(function (entry) {
+
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("ee-visible");
+                    observerInstance.unobserve(entry.target);
+                }
+
+            });
+
+        },
+        {
+            threshold: 0.12,
+            rootMargin: "0px 0px -35px 0px"
+        }
+    );
+
+    elements.forEach(function (element) {
+        observer.observe(element);
+    });
+
+});
+</script>
+{% endblock %}

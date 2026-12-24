@@ -1,3 +1,4 @@
+
 {% extends "base.html" %}
 {% load static %}
 
@@ -26,7 +27,7 @@ Explore projects and achievements from Eternal Group and its companies.
     margin-bottom: 38px;
 }
 
-.projects-heading span {
+.projects-heading > span {
     color: #a9211d;
     font-size: 12px;
     font-weight: 800;
@@ -65,6 +66,7 @@ Explore projects and achievements from Eternal Group and its companies.
     text-decoration: none;
     font-size: 13px;
     font-weight: 700;
+    transition: .25s ease;
 }
 
 .project-filter:hover,
@@ -85,7 +87,7 @@ Explore projects and achievements from Eternal Group and its companies.
     border: 1px solid #e7ebf0;
     border-radius: 15px;
     overflow: hidden;
-    transition: .3s;
+    transition: .3s ease;
 }
 
 .project-card:hover {
@@ -93,21 +95,60 @@ Explore projects and achievements from Eternal Group and its companies.
     box-shadow: 0 18px 38px rgba(11,31,53,.10);
 }
 
+/* PROJECT IMAGE */
+
 .project-image {
     height: 245px;
     background: #e9edf2;
     overflow: hidden;
+    position: relative;
+}
+
+.project-image-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    position: relative;
+    overflow: hidden;
 }
 
 .project-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .4s;
+    transition: transform .5s ease;
 }
 
 .project-card:hover .project-image img {
     transform: scale(1.05);
+}
+
+/* Image hover overlay */
+
+.project-image-button::after {
+    content: "VIEW IMAGE";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: rgba(6, 25, 45, .48);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.project-image-button:hover::after,
+.project-image-button:focus-visible::after {
+    opacity: 1;
 }
 
 .project-placeholder {
@@ -150,6 +191,13 @@ Explore projects and achievements from Eternal Group and its companies.
     font-size: 13px;
     font-weight: 800;
     text-decoration: none;
+    display: inline-block;
+    transition: .25s ease;
+}
+
+.project-read-more:hover {
+    color: #0b1f35;
+    transform: translateX(4px);
 }
 
 .project-empty {
@@ -160,6 +208,101 @@ Explore projects and achievements from Eternal Group and its companies.
     border-radius: 14px;
     color: #718096;
 }
+
+/* =====================================
+   IMAGE LIGHTBOX POPUP
+===================================== */
+
+.project-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: rgba(0, 0, 0, .92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.project-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.project-lightbox-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.project-lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    transform: scale(.96);
+    transition: transform .3s ease;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, .3);
+}
+
+.project-lightbox.active .project-lightbox-image {
+    transform: scale(1);
+}
+
+/* Close button */
+
+.project-lightbox-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(255,255,255,.12);
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    transition: .25s ease;
+}
+
+.project-lightbox-close:hover {
+    background: #a9211d;
+    border-color: #a9211d;
+    transform: rotate(90deg);
+}
+
+/* Image caption */
+
+.project-lightbox-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: #ffffff;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 10px;
+    background: rgba(0,0,0,.45);
+    border-radius: 0 0 5px 5px;
+}
+
+/* Responsive */
 
 @media(max-width: 950px) {
     .projects-grid {
@@ -177,23 +320,58 @@ Explore projects and achievements from Eternal Group and its companies.
     }
 
     .project-image {
-        height: 220px;
+        height: 230px;
+    }
+
+    .project-lightbox {
+        padding: 15px;
+    }
+
+    .project-lightbox-image {
+        max-width: 100%;
+        max-height: 78vh;
+    }
+
+    .project-lightbox-close {
+        width: 40px;
+        height: 40px;
+        top: 5px;
+        right: 5px;
+    }
+
+    .project-lightbox-caption {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .project-lightbox,
+    .project-lightbox-image,
+    .project-card,
+    .project-image img {
+        transition: none;
     }
 }
 </style>
 
+
 <section class="projects-page">
     <div class="projects-container">
 
+        <!-- PAGE HEADING -->
         <div class="projects-heading">
             <span>Our Portfolio</span>
+
             <h1>Projects That Reflect Our Expertise</h1>
+
             <p>
                 Explore the projects, solutions and achievements
                 delivered across the companies of Eternal Group.
             </p>
         </div>
 
+
+        <!-- COMPANY FILTERS -->
         <div class="project-filters">
 
             <a href="{% url 'main:project_index' %}"
@@ -210,47 +388,63 @@ Explore projects and achievements from Eternal Group and its companies.
 
         </div>
 
+
+        <!-- PROJECT CARDS -->
         <div class="projects-grid">
 
             {% for project in projects %}
 
                 <article class="project-card">
 
-                    <a href="{% url 'main:project_detail' project.company.slug project.slug %}"
-                       style="text-decoration:none;">
+                    <!-- PROJECT IMAGE -->
+                    <div class="project-image">
 
-                        <div class="project-image">
+                        {% if project.featured_image %}
 
-                            {% if project.featured_image %}
-                                <img src="{{ project.featured_image.url }}"
-                                     alt="{{ project.title }}">
-                            {% else %}
-                                <div class="project-placeholder">
-                                    {{ project.title|slice:":1"|upper }}
-                                </div>
-                            {% endif %}
+                            <button
+                                type="button"
+                                class="project-image-button"
+                                data-image="{{ project.featured_image.url }}"
+                                data-title="{{ project.title }}"
+                                aria-label="View image of {{ project.title }}">
 
-                        </div>
+                                <img
+                                    src="{{ project.featured_image.url }}"
+                                    alt="{{ project.title }}"
+                                    loading="lazy">
 
-                        <div class="project-content">
+                            </button>
 
-                            <span class="project-company">
-                                {{ project.company.name }}
-                            </span>
+                        {% else %}
 
-                            <h2>{{ project.title }}</h2>
+                            <div class="project-placeholder">
+                                {{ project.title|slice:":1"|upper }}
+                            </div>
 
-                            <p>
-                                {{ project.short_description|truncatewords:24 }}
-                            </p>
+                        {% endif %}
 
-                            <span class="project-read-more">
-                                Explore Project →
-                            </span>
+                    </div>
 
-                        </div>
 
-                    </a>
+                    <!-- PROJECT DETAILS -->
+                    <div class="project-content">
+
+                        <span class="project-company">
+                            {{ project.company.name }}
+                        </span>
+
+                        <h2>{{ project.title }}</h2>
+
+                        <p>
+                            {{ project.short_description|truncatewords:24 }}
+                        </p>
+
+                        <a href="{% url 'main:project_detail' project.company.slug project.slug %}"
+                           class="project-read-more">
+                            Explore Project →
+                        </a>
+
+                    </div>
 
                 </article>
 
@@ -267,5 +461,124 @@ Explore projects and achievements from Eternal Group and its companies.
 
     </div>
 </section>
+
+
+<!-- =====================================
+     IMAGE LIGHTBOX
+===================================== -->
+
+<div class="project-lightbox"
+     id="projectLightbox"
+     aria-hidden="true">
+
+    <div class="project-lightbox-content">
+
+        <button
+            type="button"
+            class="project-lightbox-close"
+            id="projectLightboxClose"
+            aria-label="Close image popup">
+            &times;
+        </button>
+
+        <img
+            src=""
+            alt=""
+            class="project-lightbox-image"
+            id="projectLightboxImage">
+
+        <div class="project-lightbox-caption"
+             id="projectLightboxCaption">
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.getElementById("projectLightbox");
+    const lightboxImage = document.getElementById("projectLightboxImage");
+    const lightboxCaption = document.getElementById("projectLightboxCaption");
+    const closeButton = document.getElementById("projectLightboxClose");
+
+    const imageButtons = document.querySelectorAll(".project-image-button");
+
+    let previouslyFocusedElement = null;
+
+    function openLightbox(imageUrl, title) {
+
+        previouslyFocusedElement = document.activeElement;
+
+        lightboxImage.src = imageUrl;
+        lightboxImage.alt = title;
+        lightboxCaption.textContent = title;
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+    }
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        lightboxImage.src = "";
+        lightboxImage.alt = "";
+        lightboxCaption.textContent = "";
+
+        if (previouslyFocusedElement) {
+            previouslyFocusedElement.focus();
+        }
+    }
+
+    // Open image popup
+    imageButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const imageUrl = this.getAttribute("data-image");
+            const title = this.getAttribute("data-title");
+
+            openLightbox(imageUrl, title);
+
+        });
+
+    });
+
+    // Close button
+    closeButton.addEventListener("click", closeLightbox);
+
+    // Close when clicking outside image
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+    // Close with Escape key
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("active")
+        ) {
+            closeLightbox();
+        }
+
+    });
+
+});
+</script>
 
 {% endblock %}

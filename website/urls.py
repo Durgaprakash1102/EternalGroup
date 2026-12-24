@@ -230,6 +230,11 @@ path(
         {'action': 'delete'},
         name='blog_delete'
     ),
+    path(
+    "about/eternal-engineering-solutions/",
+    views.eternal_engineering_solutions,
+    name="eternal_engineering_solutions"
+),
     path("privacy-policy/", views.privacy_policy, name="privacy_policy"),
     path("terms-and-conditions/", views.terms_conditions, name="terms_conditions"),
     path("cookie-policy/", views.cookie_policy, name="cookie_policy"),

@@ -75,14 +75,12 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin: 0;
 }
 
-/* ======================================
-   HERO
-====================================== */
-
+/* HERO */
 .ind-hero {
     position: relative;
     background: var(--digi-ivory);
     padding: 75px 0 82px;
+    overflow: hidden;
 }
 
 .ind-hero::before {
@@ -197,7 +195,6 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 }
 
 /* HERO VISUAL */
-
 .ind-hero-art {
     min-height: 445px;
     position: relative;
@@ -211,7 +208,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     border-radius: 9px;
     background:
         linear-gradient(180deg, rgba(6,25,45,.05), rgba(6,25,45,.78)),
-        url("{% static 'images/industries.avif' %}") center/cover;
+        url("{% static 'images/industries.avif' %}") center/cover no-repeat;
     box-shadow: var(--digi-shadow);
 }
 
@@ -323,10 +320,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin-top: 4px;
 }
 
-/* ======================================
-   INTRODUCTION
-====================================== */
-
+/* INTRODUCTION */
 .ind-intro {
     padding: 88px 0;
     background: #fff;
@@ -372,10 +366,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     line-height: 1.8;
 }
 
-/* ======================================
-   INDUSTRY CARDS
-====================================== */
-
+/* INDUSTRY CARDS */
 .ind-industries {
     background: var(--digi-ivory);
     padding: 90px 0 100px;
@@ -439,6 +430,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     height: 100%;
     object-fit: cover;
     display: block;
+    cursor: zoom-in;
     transition: transform .65s cubic-bezier(.22,.7,.2,1);
 }
 
@@ -451,6 +443,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     position: absolute;
     inset: 0;
     background: linear-gradient(0deg, rgba(6,25,45,.38), transparent 55%);
+    pointer-events: none;
 }
 
 .industry-content {
@@ -508,10 +501,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin: 0;
 }
 
-/* ======================================
-   DARK EXPERTISE SECTION
-====================================== */
-
+/* DARK EXPERTISE SECTION */
 .ind-expertise {
     position: relative;
     overflow: hidden;
@@ -519,26 +509,26 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     padding: 90px 0;
 }
 
-.ind-expertise::before {
+.ind-expertise::before,
+.ind-expertise::after {
     content: "";
     position: absolute;
+    border: 1px solid rgba(255,255,255,.08);
+    border-radius: 50%;
+}
+
+.ind-expertise::before {
     width: 470px;
     height: 470px;
     right: -190px;
     top: -240px;
-    border: 1px solid rgba(255,255,255,.09);
-    border-radius: 50%;
 }
 
 .ind-expertise::after {
-    content: "";
-    position: absolute;
     width: 340px;
     height: 340px;
     right: -120px;
     top: -170px;
-    border: 1px solid rgba(255,255,255,.07);
-    border-radius: 50%;
 }
 
 .ind-expertise-grid {
@@ -614,10 +604,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin: 0;
 }
 
-/* ======================================
-   OUR APPROACH
-====================================== */
-
+/* OUR APPROACH */
 .ind-approach {
     padding: 90px 0;
     background: #fff;
@@ -689,10 +676,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin: 0;
 }
 
-/* ======================================
-   GROUP MESSAGE
-====================================== */
-
+/* GROUP MESSAGE */
 .ind-group-message {
     background: var(--digi-ivory);
     padding: 75px 0;
@@ -725,10 +709,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     margin: 0;
 }
 
-/* ======================================
-   CTA
-====================================== */
-
+/* CTA */
 .ind-contact {
     padding: 80px 0;
     background: #fff;
@@ -746,26 +727,26 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     border-radius: 7px;
 }
 
-.ind-contact-box::before {
+.ind-contact-box::before,
+.ind-contact-box::after {
     content: "";
     position: absolute;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 50%;
+}
+
+.ind-contact-box::before {
     right: 100px;
     top: -160px;
     width: 340px;
     height: 340px;
-    border: 1px solid rgba(255,255,255,.16);
-    border-radius: 50%;
 }
 
 .ind-contact-box::after {
-    content: "";
-    position: absolute;
     right: 0;
     bottom: -190px;
     width: 320px;
     height: 320px;
-    border: 1px solid rgba(255,255,255,.15);
-    border-radius: 50%;
 }
 
 .ind-contact-copy {
@@ -820,10 +801,62 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     transform: translateY(-3px);
 }
 
-/* ======================================
-   RESPONSIVE
-====================================== */
+/* IMAGE POPUP */
+.ind-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    background: rgba(3,12,23,.93);
+}
 
+.ind-lightbox.active {
+    display: flex;
+}
+
+.ind-lightbox img {
+    display: block;
+    max-width: 92%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 8px;
+    box-shadow: 0 15px 60px rgba(0,0,0,.35);
+}
+
+.ind-lightbox-close {
+    position: absolute;
+    top: 20px;
+    right: 25px;
+    width: 44px;
+    height: 44px;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    color: #fff;
+    background: rgba(255,255,255,.13);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 50%;
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    transition: var(--digi-ease);
+}
+
+.ind-lightbox-close:hover {
+    background: var(--digi-red);
+    transform: rotate(90deg);
+}
+
+body.ind-lightbox-open {
+    overflow: hidden;
+}
+
+/* RESPONSIVE */
 @media(max-width:1050px) {
     .ind-hero-grid {
         gap: 35px;
@@ -885,6 +918,10 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
     .ind-step:nth-child(4) {
         border-top: 1px solid var(--digi-border);
+    }
+
+    .industries-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
@@ -1018,18 +1055,28 @@ Discover the industries served by Eternal Group through its diverse businesses, 
         align-items: flex-start;
         flex-direction: column;
     }
+
+    .ind-lightbox {
+        padding: 15px;
+    }
+
+    .ind-lightbox img {
+        max-width: 100%;
+        max-height: 82vh;
+    }
+
+    .ind-lightbox-close {
+        top: 12px;
+        right: 12px;
+    }
 }
 </style>
-
 
 <div class="industries-page">
 
     <!-- HERO -->
-
     <section class="ind-hero">
-
         <div class="ind-container">
-
             <div class="ind-hero-grid">
 
                 <div class="ind-hero-copy">
@@ -1066,7 +1113,6 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
                 </div>
 
-
                 <div class="ind-hero-art">
 
                     <div class="ind-art-main">
@@ -1090,7 +1136,6 @@ Discover the industries served by Eternal Group through its diverse businesses, 
                     </div>
 
                     <div class="ind-art-side">
-
                         <i class="fas fa-building"></i>
 
                         <strong>
@@ -1100,7 +1145,6 @@ Discover the industries served by Eternal Group through its diverse businesses, 
                         <small>
                             A shared vision for growth
                         </small>
-
                     </div>
 
                     <div class="ind-art-bottom">
@@ -1117,16 +1161,11 @@ Discover the industries served by Eternal Group through its diverse businesses, 
                 </div>
 
             </div>
-
         </div>
-
     </section>
 
-
     <!-- INTRODUCTION -->
-
     <section class="ind-intro">
-
         <div class="ind-container">
 
             <div class="ind-intro-grid">
@@ -1176,12 +1215,9 @@ Discover the industries served by Eternal Group through its diverse businesses, 
             </div>
 
         </div>
-
     </section>
 
-
     <!-- DYNAMIC INDUSTRIES -->
-
     <section class="ind-industries" id="industries">
 
         <div class="ind-container">
@@ -1214,7 +1250,6 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
             </div>
 
-
             <div class="industries-grid">
 
                 {% for industry in industries %}
@@ -1228,13 +1263,13 @@ Discover the industries served by Eternal Group through its diverse businesses, 
                                 <img
                                     src="{{ industry.image.url }}"
                                     alt="{{ industry.name }}"
+                                    class="js-industry-image"
                                     loading="lazy"
                                 >
 
                             </div>
 
                         {% endif %}
-
 
                         <div class="industry-content">
 
@@ -1290,9 +1325,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
     </section>
 
-
     <!-- EXPERTISE -->
-
     <section class="ind-expertise">
 
         <div class="ind-container">
@@ -1320,62 +1353,42 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
                 </div>
 
-
                 <div class="ind-expertise-points">
 
                     <div class="ind-expertise-point">
-
                         <i class="fas fa-lightbulb"></i>
-
                         <h3>Innovation</h3>
-
                         <p>
                             Exploring new ideas and practical ways
                             to address changing requirements.
                         </p>
-
                     </div>
 
-
                     <div class="ind-expertise-point">
-
                         <i class="fas fa-handshake"></i>
-
                         <h3>Collaboration</h3>
-
                         <p>
                             Bringing together people and capabilities
                             to create stronger outcomes.
                         </p>
-
                     </div>
 
-
                     <div class="ind-expertise-point">
-
                         <i class="fas fa-bullseye"></i>
-
                         <h3>Purpose</h3>
-
                         <p>
                             Keeping business objectives and
                             stakeholder needs at the centre.
                         </p>
-
                     </div>
 
-
                     <div class="ind-expertise-point">
-
                         <i class="fas fa-shield-alt"></i>
-
                         <h3>Reliability</h3>
-
                         <p>
                             Maintaining a commitment to quality,
                             responsibility and consistency.
                         </p>
-
                     </div>
 
                 </div>
@@ -1386,9 +1399,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
     </section>
 
-
     <!-- APPROACH -->
-
     <section class="ind-approach">
 
         <div class="ind-container">
@@ -1411,62 +1422,42 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
             </div>
 
-
             <div class="ind-steps">
 
                 <div class="ind-step">
-
                     <div class="ind-step-number">01</div>
-
                     <h3>Understand</h3>
-
                     <p>
                         Understand the sector, its requirements,
                         challenges and opportunities.
                     </p>
-
                 </div>
 
-
                 <div class="ind-step">
-
                     <div class="ind-step-number">02</div>
-
                     <h3>Strategise</h3>
-
                     <p>
                         Identify the right approach based on
                         business needs and objectives.
                     </p>
-
                 </div>
 
-
                 <div class="ind-step">
-
                     <div class="ind-step-number">03</div>
-
                     <h3>Collaborate</h3>
-
                     <p>
                         Bring together relevant knowledge,
                         people and capabilities.
                     </p>
-
                 </div>
 
-
                 <div class="ind-step">
-
                     <div class="ind-step-number">04</div>
-
                     <h3>Deliver</h3>
-
                     <p>
                         Focus on quality, consistency and
                         meaningful business outcomes.
                     </p>
-
                 </div>
 
             </div>
@@ -1475,9 +1466,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
     </section>
 
-
     <!-- GROUP MESSAGE -->
-
     <section class="ind-group-message">
 
         <div class="ind-container">
@@ -1504,9 +1493,7 @@ Discover the industries served by Eternal Group through its diverse businesses, 
 
     </section>
 
-
     <!-- CONTACT CTA -->
-
     <section class="ind-contact">
 
         <div class="ind-container">
@@ -1541,5 +1528,80 @@ Discover the industries served by Eternal Group through its diverse businesses, 
     </section>
 
 </div>
+
+<!-- INDUSTRY IMAGE POPUP -->
+<div
+    class="ind-lightbox"
+    id="industryLightbox"
+    aria-hidden="true"
+>
+
+    <button
+        type="button"
+        class="ind-lightbox-close"
+        id="industryLightboxClose"
+        aria-label="Close image"
+    >&times;</button>
+
+    <img
+        src=""
+        alt="Expanded industry image"
+        id="industryLightboxImage"
+    >
+
+</div>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.getElementById("industryLightbox");
+    const lightboxImage = document.getElementById("industryLightboxImage");
+    const closeButton = document.getElementById("industryLightboxClose");
+
+    if (!lightbox || !lightboxImage || !closeButton) return;
+
+    const industryImages = document.querySelectorAll(".js-industry-image");
+
+    function openImage(image) {
+        lightboxImage.src = image.currentSrc || image.src;
+        lightboxImage.alt = image.alt || "Industry image";
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.classList.add("ind-lightbox-open");
+    }
+
+    function closeImage() {
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.classList.remove("ind-lightbox-open");
+        lightboxImage.src = "";
+    }
+
+    industryImages.forEach(function (image) {
+        image.addEventListener("click", function () {
+            openImage(image);
+        });
+    });
+
+    closeButton.addEventListener("click", closeImage);
+
+    lightbox.addEventListener("click", function (event) {
+        if (event.target === lightbox) {
+            closeImage();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("active")
+        ) {
+            closeImage();
+        }
+    });
+
+});
+</script>
 
 {% endblock %}

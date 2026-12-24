@@ -49,6 +49,8 @@ Explore projects and achievements delivered by {{ company.name }}.
     line-height: 1.8;
 }
 
+/* PROJECT GRID */
+
 .company-projects-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -60,7 +62,7 @@ Explore projects and achievements delivered by {{ company.name }}.
     border: 1px solid #e7ebf0;
     border-radius: 15px;
     overflow: hidden;
-    transition: .3s;
+    transition: .3s ease;
 }
 
 .company-project-card:hover {
@@ -68,21 +70,60 @@ Explore projects and achievements delivered by {{ company.name }}.
     box-shadow: 0 18px 38px rgba(11,31,53,.10);
 }
 
+/* PROJECT IMAGE */
+
 .company-project-image {
     height: 245px;
     background: #e9edf2;
     overflow: hidden;
+    position: relative;
+}
+
+.company-project-image-button {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+    position: relative;
+    overflow: hidden;
 }
 
 .company-project-image img {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
-    transition: .4s;
+    transition: transform .5s ease;
 }
 
-.company-project-card:hover img {
+.company-project-card:hover .company-project-image img {
     transform: scale(1.05);
+}
+
+/* IMAGE HOVER EFFECT */
+
+.company-project-image-button::after {
+    content: "VIEW IMAGE";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    background: rgba(6, 25, 45, .48);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    opacity: 0;
+    transition: opacity .3s ease;
+}
+
+.company-project-image-button:hover::after,
+.company-project-image-button:focus-visible::after {
+    opacity: 1;
 }
 
 .company-project-placeholder {
@@ -117,6 +158,13 @@ Explore projects and achievements delivered by {{ company.name }}.
     font-size: 13px;
     font-weight: 800;
     text-decoration: none;
+    display: inline-block;
+    transition: .25s ease;
+}
+
+.company-project-link:hover {
+    color: #0b1f35;
+    transform: translateX(4px);
 }
 
 .company-project-empty {
@@ -128,6 +176,8 @@ Explore projects and achievements delivered by {{ company.name }}.
     color: #718096;
 }
 
+/* BACK BUTTON */
+
 .company-project-back {
     display: inline-block;
     margin-top: 35px;
@@ -137,11 +187,108 @@ Explore projects and achievements delivered by {{ company.name }}.
     border-radius: 7px;
     text-decoration: none;
     font-weight: 700;
+    transition: .25s ease;
 }
 
 .company-project-back:hover {
     background: #861a17;
+    transform: translateY(-2px);
 }
+
+/* =====================================
+   IMAGE LIGHTBOX
+===================================== */
+
+.company-project-lightbox {
+    position: fixed;
+    inset: 0;
+    z-index: 99999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 35px;
+    background: rgba(0, 0, 0, .92);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .3s ease, visibility .3s ease;
+}
+
+.company-project-lightbox.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.company-project-lightbox-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.company-project-lightbox-image {
+    display: block;
+    max-width: 100%;
+    max-height: 88vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+    transform: scale(.96);
+    transition: transform .3s ease;
+    box-shadow: 0 15px 60px rgba(0, 0, 0, .3);
+}
+
+.company-project-lightbox.active .company-project-lightbox-image {
+    transform: scale(1);
+}
+
+/* CLOSE BUTTON */
+
+.company-project-lightbox-close {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 46px;
+    height: 46px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255,255,255,.3);
+    border-radius: 50%;
+    color: #ffffff;
+    background: rgba(255,255,255,.12);
+    font-size: 27px;
+    line-height: 1;
+    cursor: pointer;
+    z-index: 2;
+    transition: .25s ease;
+}
+
+.company-project-lightbox-close:hover {
+    background: #a9211d;
+    border-color: #a9211d;
+    transform: rotate(90deg);
+}
+
+/* CAPTION */
+
+.company-project-lightbox-caption {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    transform: translateX(-50%);
+    width: 100%;
+    text-align: center;
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    padding: 12px 10px;
+    background: rgba(0,0,0,.45);
+    border-radius: 0 0 5px 5px;
+}
+
+/* RESPONSIVE */
 
 @media(max-width: 950px) {
     .company-projects-grid {
@@ -161,12 +308,43 @@ Explore projects and achievements delivered by {{ company.name }}.
     .company-project-image {
         height: 220px;
     }
+
+    .company-project-lightbox {
+        padding: 15px;
+    }
+
+    .company-project-lightbox-image {
+        max-width: 100%;
+        max-height: 78vh;
+    }
+
+    .company-project-lightbox-close {
+        width: 40px;
+        height: 40px;
+        top: 5px;
+        right: 5px;
+    }
+
+    .company-project-lightbox-caption {
+        font-size: 12px;
+    }
+}
+
+@media(prefers-reduced-motion: reduce) {
+    .company-project-lightbox,
+    .company-project-lightbox-image,
+    .company-project-card,
+    .company-project-image img {
+        transition: none;
+    }
 }
 </style>
+
 
 <section class="company-projects-page">
     <div class="company-projects-container">
 
+        <!-- PAGE HEADING -->
         <div class="company-projects-heading">
             <span>Our Portfolio</span>
 
@@ -178,43 +356,59 @@ Explore projects and achievements delivered by {{ company.name }}.
             </p>
         </div>
 
+
+        <!-- PROJECT GRID -->
         <div class="company-projects-grid">
 
             {% for project in projects %}
 
             <article class="company-project-card">
 
-                <a href="{% url 'main:project_detail' company_slug=company.slug project_slug=project.slug %}"
-                   style="text-decoration:none;">
+                <!-- PROJECT IMAGE -->
+                <div class="company-project-image">
 
-                    <div class="company-project-image">
+                    {% if project.featured_image %}
 
-                        {% if project.featured_image %}
-                            <img src="{{ project.featured_image.url }}"
-                                 alt="{{ project.title }}">
-                        {% else %}
-                            <div class="company-project-placeholder">
-                                {{ project.title|slice:":1"|upper }}
-                            </div>
-                        {% endif %}
+                        <button
+                            type="button"
+                            class="company-project-image-button"
+                            data-image="{{ project.featured_image.url }}"
+                            data-title="{{ project.title }}"
+                            aria-label="View image of {{ project.title }}">
 
-                    </div>
+                            <img
+                                src="{{ project.featured_image.url }}"
+                                alt="{{ project.title }}"
+                                loading="lazy">
 
-                    <div class="company-project-content">
+                        </button>
 
-                        <h2>{{ project.title }}</h2>
+                    {% else %}
 
-                        <p>
-                            {{ project.short_description|truncatewords:24 }}
-                        </p>
+                        <div class="company-project-placeholder">
+                            {{ project.title|slice:":1"|upper }}
+                        </div>
 
-                        <span class="company-project-link">
-                            Explore Project →
-                        </span>
+                    {% endif %}
 
-                    </div>
+                </div>
 
-                </a>
+
+                <!-- PROJECT DETAILS -->
+                <div class="company-project-content">
+
+                    <h2>{{ project.title }}</h2>
+
+                    <p>
+                        {{ project.short_description|truncatewords:24 }}
+                    </p>
+
+                    <a href="{% url 'main:project_detail' company_slug=company.slug project_slug=project.slug %}"
+                       class="company-project-link">
+                        Explore Project →
+                    </a>
+
+                </div>
 
             </article>
 
@@ -222,6 +416,7 @@ Explore projects and achievements delivered by {{ company.name }}.
 
             <div class="company-project-empty">
                 <h3>No projects available</h3>
+
                 <p>
                     Projects from {{ company.name }} will appear here
                     once they are published.
@@ -232,6 +427,8 @@ Explore projects and achievements delivered by {{ company.name }}.
 
         </div>
 
+
+        <!-- BACK BUTTON -->
         <a href="{% url 'main:project_index' %}"
            class="company-project-back">
             ← View All Projects
@@ -239,5 +436,124 @@ Explore projects and achievements delivered by {{ company.name }}.
 
     </div>
 </section>
+
+
+<!-- =====================================
+     IMAGE LIGHTBOX POPUP
+===================================== -->
+
+<div class="company-project-lightbox"
+     id="companyProjectLightbox"
+     aria-hidden="true">
+
+    <div class="company-project-lightbox-content">
+
+        <button
+            type="button"
+            class="company-project-lightbox-close"
+            id="companyProjectLightboxClose"
+            aria-label="Close image popup">
+            &times;
+        </button>
+
+        <img
+            src=""
+            alt=""
+            class="company-project-lightbox-image"
+            id="companyProjectLightboxImage">
+
+        <div class="company-project-lightbox-caption"
+             id="companyProjectLightboxCaption">
+        </div>
+
+    </div>
+
+</div>
+
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const lightbox = document.getElementById("companyProjectLightbox");
+    const lightboxImage = document.getElementById("companyProjectLightboxImage");
+    const lightboxCaption = document.getElementById("companyProjectLightboxCaption");
+    const closeButton = document.getElementById("companyProjectLightboxClose");
+
+    const imageButtons = document.querySelectorAll(".company-project-image-button");
+
+    let previouslyFocusedElement = null;
+
+    function openLightbox(imageUrl, title) {
+
+        previouslyFocusedElement = document.activeElement;
+
+        lightboxImage.src = imageUrl;
+        lightboxImage.alt = title;
+        lightboxCaption.textContent = title;
+
+        lightbox.classList.add("active");
+        lightbox.setAttribute("aria-hidden", "false");
+
+        document.body.style.overflow = "hidden";
+
+        closeButton.focus();
+    }
+
+    function closeLightbox() {
+
+        lightbox.classList.remove("active");
+        lightbox.setAttribute("aria-hidden", "true");
+
+        document.body.style.overflow = "";
+
+        lightboxImage.src = "";
+        lightboxImage.alt = "";
+        lightboxCaption.textContent = "";
+
+        if (previouslyFocusedElement) {
+            previouslyFocusedElement.focus();
+        }
+    }
+
+    // Open image popup
+    imageButtons.forEach(function (button) {
+
+        button.addEventListener("click", function () {
+
+            const imageUrl = this.getAttribute("data-image");
+            const title = this.getAttribute("data-title");
+
+            openLightbox(imageUrl, title);
+
+        });
+
+    });
+
+    // Close button
+    closeButton.addEventListener("click", closeLightbox);
+
+    // Close by clicking outside image
+    lightbox.addEventListener("click", function (event) {
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+
+    });
+
+    // Close using Escape key
+    document.addEventListener("keydown", function (event) {
+
+        if (
+            event.key === "Escape" &&
+            lightbox.classList.contains("active")
+        ) {
+            closeLightbox();
+        }
+
+    });
+
+});
+</script>
 
 {% endblock %}
